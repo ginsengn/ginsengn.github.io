@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Dữ liệu Niên Biểu</title>
+</head>
+<body>
+<p>File dữ liệu — trang tra cứu sẽ đọc thẻ script bên dưới (không cần mở file này trực tiếp).</p>
+<script>
+/* Mỗi năm là một khóa trong window.NIENBIEU, cấu trúc y hệt bản mẫu cũ:
+   name, meta, cat, tamNguyenTuBach, caiSonHoangDao, thongThienKhieu, tauMaLucNham,
+   tuLoiTamNguyen, hung{chung,khaiSonHung,lapHuongHung,tuPhuongHung},
+   thangCat{..., "Tam Kỳ"}, khaiSonHungThang, tuPhuongHungThang
+   Dán lại 4 năm BinhThan, BinhNgo, DinhMui, MauThan vào đây, ví dụ:
+     BinhThan: { name: "Bính Thân", meta: "...", cat: {...}, ... },
+*/
+window.NIENBIEU = {
+  GiapTy: {
+    name: "Giáp Tý",
+    meta: "Can: Mộc - Chi: Thủy - Nạp âm thuộc: Kim",
+    cat: {
+      "Tuế đức": "Giáp", "Tuế đức hợp": "Kỷ", "Tuế chi đức": "Tỵ",
+      "Dương quý nhân": "Mùi", "Âm quý nhân": "Sửu", "Tuế Lộc": "Dần",
+      "Tuế Mã": "Dần", "Tấu thư": "Càn", "Bác sĩ": "Tốn"
+    },
+    tamNguyenTuBach: {
+      "Thượng": { "1 bạch": "Trung", "6 bạch": "Khảm", "8 bạch": "Chấn", "9 tử": "Tốn" },
+      "Trung": { "1 bạch": "Khôn", "6 bạch": "Đoài", "8 bạch": "Ly", "9 tử": "Khảm" },
+      "Hạ": { "1 bạch": "Cấn", "6 bạch": "Tốn", "8 bạch": "Càn", "9 tử": "Đoài" }
+    },
+    caiSonHoangDao: {
+      "Tham lang": "Chấn Canh Hợi Mùi", "Cự Môn": "Đoài Đinh Tỵ Sửu",
+      "Vũ khúc": "Tốn Tân", "Văn khúc": "Khôn Ất"
+    },
+    thongThienKhieu: {
+      "Trước phương tam hợp": "Cấn Dần Giáp Mão Ất Thìn",
+      "Sau phương tam hợp": "Khôn Thân Canh Dậu Tân Tuất",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Thân Tý Thìn, Dần Ngọ Tuất"
+    },
+    tauMaLucNham: {
+      "Thần hậu": "Nhâm Tý", "Công tào": "Cấn Dần", "Thiên cương": "Ất Thìn",
+      "Thắng quang": "Bính Ngọ", "Truyền tống": "Khôn Thân", "Hà khôi": "Tân Tuất",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Thân Tý Thìn, Dần Ngọ Tuất"
+    },
+    tuLoiTamNguyen: {
+      "Thái dương": "Sửu", "Thái âm": "Mão", "Long đức": "Mùi", "Phúc đức": "Dậu"
+    },
+    hung: {
+      chung: {
+        "Thái tuế": "Tý", "Tuế phá": "Ngọ", "Tam sát": "Tỵ Ngọ Mùi",
+        "Tọa sát hướng sát": "Bính Đinh Nhâm Quý", "Phù thiên không vong": "Ly Nhâm"
+      },
+      khaiSonHung: {
+        "Niên khắc sơn gia": "Giáp Dần, Thìn Tốn, Tuất Khảm, Tân Thân, Sửu, Quý, Khôn, Canh, Mùi sơn",
+        "Âm phủ Thái tuế": "Cấn Tốn",
+        "Lục hại": "Mùi", "Tử phù": "Tỵ", "Cứu thoái": "Mão"
+      },
+      lapHuongHung: {
+        "Tuần sơn La hầu": "Quý",
+        "Bệnh phù": "Hợi"
+      },
+      tuPhuongHung: {
+        "Thiên quan phù": "Hợi", "Địa quan phù": "Thìn", "Đại sát": "Tý",
+        "Đại tướng quân": "Dậu", "Lực sĩ": "Cấn", "Tàm thất": "Khôn",
+        "Tàm quan": "Mùi", "Tàm mệnh": "Thân", "Tuế hình": "Mão",
+        "Hoàng phan": "Thìn", "Cẩu vĩ": "Tuất", "Phi liêm": "Thân",
+        "Tang môn": "Dần", "Điếu khách": "Tuất", "Bạch hổ": "Thân",
+        "Kim thần": "Ngọ Mùi Thân Dậu", "Độc hỏa": "Cấn",
+        "Ngũ quỷ": "Thìn", "Phá bại ngũ quỷ": "Tốn"
+      }
+    },
+    thangCat: {
+      "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+      "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+      "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+      "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+      "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+      "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp"],
+      "Dương quý nhân": ["Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung"],
+      "Âm quý nhân": ["Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung"],
+      "Phi thiên Lộc": ["Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly"],
+      "Phi thiên Mã": ["Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly"],
+      "1 bạch": ["Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly"],
+      "6 bạch": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+      "8 bạch": ["Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài"],
+      "9 tử": ["Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn"],
+      "Tam Kỳ": {
+        "Lập Xuân": { "Ất": "Cấn", "Bính": "Cấn", "Đinh": "Ly" },
+        "Xuân Phân": { "Ất": "Chấn", "Bính": "Chấn", "Đinh": "Tốn" },
+        "Lập Hạ": { "Ất": "Tốn", "Bính": "Tốn", "Đinh": "Trung" },
+        "Hạ Chí": { "Ất": "Ly", "Bính": "Ly", "Đinh": "Cấn" },
+        "Lập Thu": { "Ất": "Khôn", "Bính": "Khôn", "Đinh": "Khảm" },
+        "Thu Phân": { "Ất": "Đoài", "Bính": "Đoài", "Đinh": "Càn" },
+        "Lập Đông": { "Ất": "Càn", "Bính": "Càn", "Đinh": "Trung" },
+        "Đông Chí": { "Ất": "Khảm", "Bính": "Khảm", "Đinh": "Khôn" }
+      }
+    },
+    khaiSonHungThang: {
+      "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+      "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+      "Nguyệt khắc sơn gia": ["Càn Đoài","Hợi Đinh","Chấn Tị","Cấn","","","Thủy sơn","Thổ","Càn Đoài","Hợi Đinh","Ly Bính","Nhâm Ất"],
+      "Âm phủ": ["Khảm","Càn","Khôn","Tốn","Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm","Càn"],
+      "Thái tuế": ["Khôn","Ly","Chấn","Cấn","Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn","Ly"]
+    },
+    tuPhuongHungThang: {
+      "Thiên quan phù": ["Trung","Thìn Tốn Tị","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Địa quan phù": ["Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tị","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần"],
+      "Tiểu Nguyệt kiến": ["Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tị","Trung","Tuất Càn Hợi","Canh Đoài Tân"],
+      "Đại Nguyệt kiến": ["Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tị","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Phi đại sát": ["Tuất Càn Hợi","Trung","Thìn Tốn Tị","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân"],
+      "Bính Đinh độc hỏa": ["Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài","Trung Càn","Trung"],
+      "Nguyệt du hỏa": ["Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm"],
+      "Kiếp sát": ["Hợi","Thân","Tị","Dần","Hợi","Thân","Tị","Dần","Hợi","Thân","Tị","Dần"],
+      "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+      "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+      "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+      "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+      "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+    }
+  },
+  BinhThan: {
+    name: "Bính Thân 2016",
+    meta: "Can: Hỏa - Chi: Kim - Nạp âm thuộc: Hỏa",
+    cat: {
+      "Tuế đức": "Bính", "Tuế đức hợp": "Tân", "Tuế chi đức": "Sửu",
+      "Dương quý nhân": "Dậu", "Âm quý nhân": "Hợi", "Tuế Lộc": "Tỵ",
+      "Tuế Mã": "Dần", "Tấu thư": "Khôn", "Bác sĩ": "Cấn"
+    },
+    tamNguyenTuBach: {
+      "Thượng": { "1 bạch": "Khảm", "6 bạch": "Càn", "8 bạch": "Cấn", "9 tử": "Ly" },
+      "Trung": { "1 bạch": "Đoài", "6 bạch": "Chấn", "8 bạch": "Trung", "9 tử": "Càn" },
+      "Hạ": { "1 bạch": "Tốn", "6 bạch": "Ly", "8 bạch": "Khôn", "9 tử": "Chấn" }
+    },
+    caiSonHoangDao: {
+      "Tham lang": "Khôn Ất", "Cự Môn": "Khảm Quý Thân Thìn",
+      "Vũ khúc": "Càn Giáp", "Văn khúc": "Chấn Canh Hợi Mùi"
+    },
+    thongThienKhieu: {
+      "Trước phương tam hợp": "Cấn Dần Giáp Mão Ất Thìn",
+      "Sau phương tam hợp": "Khôn Thân Canh Dậu Tân Tuất",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Thân Tý Thìn Dần Ngọ Tuất"
+    },
+    tauMaLucNham: {
+      "Thần hậu": "Ất Thìn", "Công tào": "Bính Ngọ", "Thiên cương": "Khôn Thân",
+      "Thắng quang": "Tân Tuất", "Truyền tổng": "Nhâm Tý", "Hà khôi": "Cấn Dần",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Thân Tý Thìn Dần Ngọ Tuất"
+    },
+    tuLoiTamNguyen: {
+      "Thái dương": "Dậu", "Thái âm": "Hợi", "Long đức": "Mão", "Phúc đức": "Tỵ"
+    },
+    hung: {
+      chung: {
+        "Thái tuế": "Thân", "Tuế phá": "Dần", "Tam sát": "Tỵ Ngọ Mùi",
+        "Tọa sát hướng sát": "Bính Đinh Nhâm Quý", "Phù thiên không vong": "Tốn Tân"
+      },
+      khaiSonHung: {
+        "Niên khắc sơn gia": "Chấn Cấn Tỵ sơn",
+        "Âm phủ Thái tuế": "Khảm Khôn",
+        "Lục hại": "Hợi", "Tử phủ": "Sửu", "Cứu thoái": "Mão"
+      },
+      lapHuongHung: {
+        "Tuần sơn La hầu": "Canh Mùi", "Bệnh phủ": "Mùi"
+      },
+      tuPhuongHung: {
+        "Thiên quan phù": "Hợi", "Địa quan phù": "Tý", "Đại sát": "Tý",
+        "Đại tướng quân": "Ngọ", "Lực sĩ": "Càn", "Tàm Thất": "Tốn",
+        "Tàm quan": "Thìn", "Tàm mệnh": "Tỵ", "Tuế hình": "Dần",
+        "Hoàng phan": "Thìn", "Cẩu vĩ": "Tuất", "Phi liêm": "Thìn",
+        "Tang môn": "Tuất", "Điếu khách": "Ngọ", "Bạch hổ": "Thìn",
+        "Kim thần": "Dần Mão Ngọ Mùi Tý Sửu", "Độc hỏa": "Ly",
+        "Ngũ quỷ": "Thân", "Phá bại ngũ quỷ": "Khôn"
+      }
+    },
+    thangCat: {
+      "Thiên đạo": ["Nam","Tây Nam","Bắc","Tây","Tây Bắc","Đông","Bắc","Đông Bắc","Nam","Đông","Đông Nam","Tây"],
+      "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+      "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+      "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+      "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+      "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp"],
+      "Dương quý nhân": ["Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài"],
+      "Âm quý nhân": ["Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly"],
+      "Phi thiên Lộc": ["Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+      "Phi thiên Mã": ["Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly"],
+      "1 bạch": ["Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn"],
+      "6 bạch": ["Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn"],
+      "8 bạch": ["Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn"],
+      "9 tử": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+      "Tam Kỳ": {
+        "Lập Xuân": { "Ất": "Ly", "Bính": "Khảm", "Đinh": "Khôn" },
+        "Xuân Phân": { "Ất": "Tốn", "Bính": "Trung", "Đinh": "Càn" },
+        "Lập Hạ": { "Ất": "Trung", "Bính": "Càn", "Đinh": "Đoài" },
+        "Hạ Chí": { "Ất": "Cấn", "Bính": "Đoài", "Đinh": "Càn" },
+        "Lập Thu": { "Ất": "Khảm", "Bính": "Ly", "Đinh": "Cấn" },
+        "Thu Phân": { "Ất": "Càn", "Bính": "Trung", "Đinh": "Tốn" },
+        "Lập Đông": { "Ất": "Trung", "Bính": "Tốn", "Đinh": "Chấn" },
+        "Đông Chí": { "Ất": "Khôn", "Bính": "Chấn", "Đinh": "Tốn" }
+      }
+    },
+    khaiSonHungThang: {
+      "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+      "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+      "Nguyệt khắc sơn gia": ["", "", "Càn Đoài", "Hợi Đinh", "Ly Bính", "Nhâm Ất", "Chấn Tỵ", "Cấn Tỵ", "", "", "Thủy", "Thổ"],
+      "Âm phủ": ["Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn"],
+      "Thái tuế": ["Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm"]
+    },
+    tuPhuongHungThang: {
+      "Thiên quan phù": ["Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Địa quan phù": ["Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân"],
+      "Tiểu Nguyệt kiến": ["Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân"],
+      "Đại Nguyệt kiến": ["Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh"],
+      "Phi đại sát": ["Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân"],
+      "Bính Đinh độc hỏa": ["Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài","Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn"],
+      "Nguyệt du hỏa": ["Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly"],
+      "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+      "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+      "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+      "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+      "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+      "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+    }
+  },
+  KyHoi: {
+  name: "Kỷ Hợi 2019",
+  meta: "Can: Thổ - Chi: Thuỷ - Nạp âm thuộc: Mộc",
+  cat: {
+    "Tuế đức": "Giáp", "Tuế đức hợp": "Kỷ", "Tuế chi đức": "Thìn",
+    "Dương quý nhân": "Tý", "Âm quý nhân": "Thân", "Tuế Lộc": "Ngọ",
+    "Tuế Mã": "Tị", "Tấu thư": "Càn", "Bác sĩ": "Tốn"
+  },
+  tamNguyenTuBach: {
+    "Thượng": { "1 bạch": "Tốn", "6 bạch": "Ly", "8 bạch": "Khôn", "9 tử": "Chấn" },
+    "Trung": { "1 bạch": "Khảm", "6 bạch": "Càn", "8 bạch": "Cấn", "9 tử": "Ly" },
+    "Hạ": { "1 bạch": "Đoài", "6 bạch": "Chấn", "8 bạch": "Trung", "9 tử": "Càn" }
+  },
+  caiSonHoangDao: {
+    "Tham lang": "Khảm Quý Thân Thìn", "Cự Môn": "Khôn Ất",
+    "Vũ khúc": "Ly Nhâm Dần Tuất", "Văn khúc": "Đoài Đinh Tị Sửu"
+  },
+  thongThienKhieu: {
+    "Trước phương tam hợp": "Tốn Tị Bính Ngọ Đinh Mùi",
+    "Sau phương tam hợp": "Càn Hợi Nhâm Tý Quý Sửu",
+    "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Hợi Mão Mùi, Tị Dậu Sửu"
+  },
+  tauMaLucNham: {
+    "Thần hậu": "Quý Sửu", "Công tào": "Giáp Mão", "Thiên cương": "Tốn Tị",
+    "Thắng quang": "Đinh Mùi", "Truyền tổng": "Canh Dậu", "Hà khôi": "Càn Hợi",
+    "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Hợi Mão Mùi, Tị Dậu Sửu"
+  },
+  tuLoiTamNguyen: {
+    "Thái dương": "Tý", "Thái âm": "Dần", "Long đức": "Ngọ", "Phúc đức": "Thân"
+  },
+  hung: {
+    chung: {
+      "Thái tuế": "Hợi", "Tuế phá": "Tị", "Tam sát": "Thân Dậu Tuất",
+      "Tọa sát hướng sát": "Canh Tân Giáp Ất", "Không vong": "Càn Giáp"
+    },
+    khaiSonHung: {
+      "Niên khắc sơn gia": "Chấn Cấn Tị",
+      "Niên khắc sơn gia (Sau Đông Chí)": "",
+      "Ghi chú Niên khắc": "Khắc xuyên suốt cả năm tại: Chấn, Cấn, Tị sơn.",
+      "Âm phủ Thái tuế": "Tốn Cấn",
+      "Lục hại": "Thân", "Tử phù": "Thìn", "Cứu thoái": "Ngọ"
+    },
+    lapHuongHung: {
+      "Tuần sơn La hầu": "Nhâm", "Bệnh phù": "Tuất"
+    },
+    tuPhuongHung: {
+      "Thiên quan phù": "Dần", "Địa quan phù": "Mão", "Đại sát": "Mão",
+      "Đại tướng quân": "Dậu", "Lực sĩ": "Cấn", "Tàm thất": "Khôn",
+      "Tàm quan": "Mùi", "Tàm mệnh": "Thân", "Tuế hình": "Hợi",
+      "Hoàng phan": "Mùi", "Cẩu vĩ": "Sửu", "Phi liêm": "Sửu",
+      "Tang môn": "Sửu", "Điếu khách": "Dậu", "Bạch hổ": "Mùi",
+      "Kim thần": "Ngọ Mùi Thân Dậu", "Độc hỏa": "Càn",
+      "Ngũ quỷ": "Tị", "Phá bại ngũ quỷ": "Khảm"
+    }
+  },
+  thangCat: {
+    "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+    "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+    "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+    "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+    "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+    "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp"],
+    "Dương quý nhân": ["Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm"],
+    "Âm quý nhân": ["Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn"],
+    "Phi thiên Lộc": ["Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn"],
+    "Phi thiên Mã": ["Càn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+    "1 bạch": ["Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn"],
+    "6 bạch": ["Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn"],
+    "8 bạch": ["Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn"],
+    "9 tử": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+    "Tam Kỳ": {
+      "Lập Xuân": { "Ất": "Đoài", "Bính": "Đoài", "Đinh": "Chấn" },
+      "Xuân Phân": { "Ất": "Khôn", "Bính": "Khôn", "Đinh": "Cấn" },
+      "Lập Hạ": { "Ất": "Chấn", "Bính": "Chấn", "Đinh": "Tốn" },
+      "Hạ Chí": { "Ất": "Khảm", "Bính": "Khảm", "Đinh": "Ly" },
+      "Lập Thu": { "Ất": "Chấn", "Bính": "Chấn", "Đinh": "Khôn" },
+      "Thu Phân": { "Ất": "Cấn", "Bính": "Cấn", "Đinh": "Đoài" },
+      "Lập Đông": { "Ất": "Đoài", "Bính": "Đoài", "Đinh": "Càn" },
+      "Đông Chí": { "Ất": "Ly", "Bính": "Ly", "Đinh": "Khảm" }
+    }
+  },
+  khaiSonHungThang: {
+    "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+    "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+    "Nguyệt khắc sơn gia": ["Càn Đoài", "Hợi Đinh", "Chấn Tỵ", "Cấn", "", "", "Thủy", "Thổ", "Càn Đoài", "Hợi Đinh", "Ly Bính", "Nhâm Ất"],
+    "Âm phủ": ["Khảm Khôn", "Càn Ly", "Khôn Chấn", "Tốn Cấn", "Càn Đoài", "Khôn Khảm", "Ly Càn", "Chấn Khôn", "Cấn Tốn", "Đoài Càn", "Khảm Khôn", "Càn Ly"],
+    "Thái tuế": ["Khảm Khôn", "Càn Ly", "Khôn Chấn", "Tốn Cấn", "Càn Đoài", "Khôn Khảm", "Ly Càn", "Chấn Khôn", "Cấn Tốn", "Đoài Càn", "Khảm Khôn", "Càn Ly"]
+  },
+  tuPhuongHungThang: {
+    "Thiên quan phù": ["Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi"],
+    "Địa quan phù": ["Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân"],
+    "Tiểu Nguyệt kiến": ["Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân"],
+    "Đại Nguyệt kiến": ["Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh"],
+    "Phi đại sát": ["Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân"],
+    "Bính Đinh độc hỏa": ["Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài","Trung Càn","Trung"],
+    "Nguyệt du hỏa": ["Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn"],
+    "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+    "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+    "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+    "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+    "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+    "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+  }
+},
+  BinhNgo: {
+    name: "Bính Ngọ 2026",
+    meta: "Can: Hỏa - Chi: Hỏa - Nạp âm thuộc: Thủy",
+    cat: {
+      "Tuế đức": "Bính", "Tuế đức hợp": "Tân", "Tuế chi đức": "Hợi",
+      "Dương quý nhân": "Dậu", "Âm quý nhân": "Hợi", "Tuế Lộc": "Tỵ",
+      "Tuế Mã": "Thân", "Tấu thư": "Tốn", "Bác sĩ": "Càn"
+    },
+    tamNguyenTuBach: {
+      "Thượng": { "1 bạch": "Khôn", "6 bạch": "Đoài", "8 bạch": "Ly", "9 tử": "Khảm" },
+      "Trung": { "1 bạch": "Cấn", "6 bạch": "Tốn", "8 bạch": "Càn", "9 tử": "Đoài" },
+      "Hạ": { "1 bạch": "Trung", "6 bạch": "Khảm", "8 bạch": "Chấn", "9 tử": "Tốn" }
+    },
+    caiSonHoangDao: {
+      "Tham lang": "Tốn Tân", "Cự Môn": "Cấn Bính",
+      "Vũ khúc": "Chấn Canh Hợi Mùi", "Văn khúc": "Càn Giáp"
+    },
+    thongThienKhieu: {
+      "Trước phương tam hợp": "Khôn Thân Canh Dậu Tân Tuất",
+      "Sau phương tam hợp": "Cấn Dần Giáp Mão Ất Thìn",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Dần Ngọ Tuất Thân Tý Thìn"
+    },
+    tauMaLucNham: {
+      "Thần hậu": "Bính Ngọ", "Công tào": "Khôn Thân", "Thiên cương": "Tân Tuất",
+      "Thắng quang": "Nhâm Tý", "Truyền tổng": "Cấn Dần", "Hà khôi": "Tỵ Thìn",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Dần Ngọ Tuất Thân Tý Thìn"
+    },
+    tuLoiTamNguyen: {
+      "Thái dương": "Mùi", "Thái âm": "Dậu", "Long đức": "Sửu", "Phúc đức": "Mão"
+    },
+    hung: {
+      chung: {
+        "Thái tuế": "Ngọ", "Tuế phá": "Tý", "Tam sát": "Hợi Tý Sửu",
+        "Tọa sát hướng sát": "Nhâm Quý Bính Đinh", "Không vong": "Tốn Tân"
+      },
+      khaiSonHung: {
+        "Niên khắc sơn gia": "Càn Hợi Đoài Đinh",
+        "Niên khắc sơn gia (Sau Đông Chí)": "",
+        "Ghi chú Niên khắc": "Khắc xuyên suốt cả năm tại: Càn, Hợi, Đoài (Canh-Dậu-Tân), Đinh.",
+        "Âm phủ Thái tuế": "Khảm Khôn",
+        "Lục hại": "Sửu", "Tử phù": "Hợi", "Cứu thoái": "Dậu"
+      },
+      lapHuongHung: {
+        "Tuần sơn La hầu": "Đinh", "Bệnh phù": "Thìn"
+      },
+      tuPhuongHung: {
+        "Thiên quan phù": "Tỵ", "Địa quan phù": "Tuất", "Đại sát": "Ngọ",
+        "Đại tướng quân": "Mão", "Lực sĩ": "Khôn", "Tàm thất": "Cấn",
+        "Tàm quan": "Sửu", "Tàm mệnh": "Dần", "Tuế hình": "Ngọ",
+        "Hoàng phan": "Tuất", "Cẩu vĩ": "Thìn", "Phi liêm": "Dần",
+        "Tang môn": "Thân", "Điếu khách": "Thìn", "Bạch hổ": "Dần",
+        "Kim thần": "Dần Mão Ngọ Mùi Tý Sửu", "Độc hỏa": "Đoài",
+        "Ngũ quỷ": "Tuất", "Phá bại ngũ quỷ": "Khôn"
+      }
+    },
+    thangCat: {
+      "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+      "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+      "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+      "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+      "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+      "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Ất"],
+      "Dương quý nhân": ["Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài"],
+      "Âm quý nhân": ["Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly"],
+      "Phi thiên Lộc": ["Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+      "Phi thiên Mã": ["Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn"],
+      "1 bạch": ["Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly"],
+      "6 bạch": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+      "8 bạch": ["Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài"],
+      "9 tử": ["Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn"],
+      "Tam Kỳ": {
+        "Lập Xuân": { "Ất": "Khảm", "Bính": "Khôn", "Đinh": "Chấn" },
+        "Xuân Phân": { "Ất": "Trung", "Bính": "Càn", "Đinh": "Đoài" },
+        "Lập Hạ": { "Ất": "Càn", "Bính": "Đoài", "Đinh": "Cấn" },
+        "Hạ Chí": { "Ất": "Đoài", "Bính": "Càn", "Đinh": "Trung" },
+        "Lập Thu": { "Ất": "Ly", "Bính": "Cấn", "Đinh": "Đoài" },
+        "Thu Phân": { "Ất": "Trung", "Bính": "Tốn", "Đinh": "Chấn" },
+        "Lập Đông": { "Ất": "Tốn", "Bính": "Chấn", "Đinh": "Khôn" },
+        "Đông Chí": { "Ất": "Chấn", "Bính": "Tốn", "Đinh": "Trung" }
+      }
+    },
+    khaiSonHungThang: {
+      "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+      "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+      "Nguyệt khắc sơn gia": ["", "", "Càn Đoài", "Hợi Đinh", "Ly Bính", "Nhâm Ất", "Chấn Tỵ", "Cấn Tỵ", "", "", "Thủy", "Thổ"],
+      "Âm phủ": ["Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn"],
+      "Thái tuế": ["Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm"]
+    },
+    tuPhuongHungThang: {
+      "Thiên quan phù": ["Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh"],
+      "Địa quan phù": ["Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung"],
+      "Tiểu Nguyệt kiến": ["Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân"],
+      "Đại Nguyệt kiến": ["Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Phi đại sát": ["Bính Ly Đinh","Sửu Cấn Dần","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý"],
+      "Bính Đinh độc hỏa": ["Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài","Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn"],
+      "Nguyệt du hỏa": ["Khôn","Chấn","Khảm","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn"],
+      "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+      "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+      "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+      "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+      "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+      "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+    }
+  },
+  DinhMui: {
+    name: "Đinh Mùi 2027",
+    meta: "Can: Hỏa - Chi: Thổ - Nạp âm thuộc: Thủy",
+    cat: {
+      "Tuế đức": "Nhâm", "Tuế đức hợp": "Đinh", "Tuế chi đức": "Tý",
+      "Dương quý nhân": "Hợi", "Âm quý nhân": "Dậu", "Tuế Lộc": "Ngọ",
+      "Tuế Mã": "Tỵ", "Tấu thư": "Tốn", "Bác sĩ": "Càn"
+    },
+    tamNguyenTuBach: {
+      "Thượng": { "1 bạch": "Chấn", "6 bạch": "Cấn", "8 bạch": "Khảm", "9 tử": "Khôn" },
+      "Trung": { "1 bạch": "Ly", "6 bạch": "Trung", "8 bạch": "Đoài", "9 tử": "Cấn" },
+      "Hạ": { "1 bạch": "Càn", "6 bạch": "Khôn", "8 bạch": "Tốn", "9 tử": "Trung" }
+    },
+    caiSonHoangDao: {
+      "Tham lang": "Khôn Ất", "Cự Môn": "Khảm Quý Thân Thìn",
+      "Vũ khúc": "Càn Giáp", "Văn khúc": "Chấn Canh Hợi Mùi"
+    },
+    thongThienKhieu: {
+      "Trước phương tam hợp": "Tốn Tỵ Bính Ngọ Đinh Mùi",
+      "Sau phương tam hợp": "Càn Hợi Nhâm Tý Quý Sửu",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Hợi Mão Mùi Tỵ Dậu Sửu"
+    },
+    tauMaLucNham: {
+      "Thần hậu": "Tốn Tỵ", "Công tào": "Đinh Mùi", "Thiên cương": "Canh Dậu",
+      "Thắng quang": "Càn Hợi", "Truyền tống": "Quý Sửu", "Hà khôi": "Giáp Mão",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Hợi Mão Mùi Tỵ Dậu Sửu"
+    },
+    tuLoiTamNguyen: {
+      "Thái dương": "Thân", "Thái âm": "Tuất", "Long đức": "Dần", "Phúc đức": "Thìn"
+    },
+    hung: {
+      chung: {
+        "Thái tuế": "Mùi", "Tuế phá": "Sửu", "Tam sát": "Thân Dậu Tuất",
+        "Tọa sát hướng sát": "Canh Tân Giáp Ất", "Phù thiên không vong": "Chấn Canh"
+      },
+      khaiSonHung: {
+        "Niên khắc sơn gia": "Giáp Dần Thìn Tốn Tuất Khảm Tân Thân Sửu Quý Khôn Canh Mùi",
+        "Niên khắc sơn gia (Sau Đông Chí)": "",
+        "Ghi chú Niên khắc": "Khắc xuyên suốt cả năm tại 13 sơn: Giáp, Dần, Thìn, Tốn, Tuất, Khảm (Nhâm-Tý-Quý), Tân, Thân, Sửu, Quý, Khôn, Canh, Mùi.",
+        "Âm phủ Thái tuế": "Càn Ly",
+        "Lục hại": "Tý", "Tử phù": "Tý", "Cứu thoái": "Ngọ"
+      },
+      lapHuongHung: {
+        "Tuần sơn La hầu": "Khôn", "Bệnh phù": "Ngọ"
+      },
+      tuPhuongHung: {
+        "Thiên quan phù": "Dần", "Địa quan phù": "Hợi", "Đại sát": "Mão",
+        "Đại tướng quân": "Mão", "Lực sĩ": "Khôn", "Tàm Thất": "Cấn",
+        "Tàm quan": "Sửu", "Tàm mệnh": "Dần", "Tuế hình": "Sửu",
+        "Hoàng phan": "Mùi", "Cẩu vĩ": "Sửu", "Phi liêm": "Mão",
+        "Tang môn": "Dậu", "Điếu khách": "Tỵ", "Bạch hổ": "Mão",
+        "Kim thần": "Dần Mão Tuất Hợi", "Độc hỏa": "Ly",
+        "Ngũ quỷ": "Dậu", "Phá bại ngũ quỷ": "Chấn"
+      }
+    },
+    thangCat: {
+      "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+      "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+      "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+      "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+      "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+      "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Ất"],
+      "Dương quý nhân": ["Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly"],
+      "Âm quý nhân": ["Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài"],
+      "Phi thiên Lộc": ["Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn"],
+      "Phi thiên Mã": ["Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+      "1 bạch": ["Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn"],
+      "6 bạch": ["Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn"],
+      "8 bạch": ["Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm"],
+      "9 tử": ["Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn"],
+      "Tam Kỳ": {
+        "Lập Xuân": { "Ất": "Ly", "Bính": "Khảm", "Đinh": "Khôn" },
+        "Xuân Phân": { "Ất": "Tốn", "Bính": "Trung", "Đinh": "Càn" },
+        "Lập Hạ": { "Ất": "Trung", "Bính": "Càn", "Đinh": "Đoài" },
+        "Hạ Chí": { "Ất": "Cấn", "Bính": "Đoài", "Đinh": "Càn" },
+        "Lập Thu": { "Ất": "Khảm", "Bính": "Ly", "Đinh": "Cấn" },
+        "Thu Phân": { "Ất": "Càn", "Bính": "Trung", "Đinh": "Tốn" },
+        "Lập Đông": { "Ất": "Trung", "Bính": "Tốn", "Đinh": "Chấn" },
+        "Đông Chí": { "Ất": "Khôn", "Bính": "Chấn", "Đinh": "Tốn" }
+      }
+    },
+    khaiSonHungThang: {
+      "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+      "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+      "Nguyệt khắc sơn gia": ["", "", "Ly Bính", "Nhâm Ất", "Thủy", "Thổ", "Chấn Tỵ", "Cấn Tỵ", "", "", "", ""],
+      "Âm phủ": ["Ly","Chấn","Cấn","Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn","Ly","Chấn"],
+      "Thái tuế": ["Càn","Khôn","Tốn","Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm","Càn","Khôn"]
+    },
+    tuPhuongHungThang: {
+      "Thiên quan phù": ["Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Địa quan phù": ["Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Tiểu Nguyệt kiến": ["Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân"],
+      "Đại Nguyệt kiến": ["Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất"],
+      "Phi đại sát": ["Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân"],
+      "Bính Đinh độc hỏa": ["Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài","Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly"],
+      "Nguyệt du hỏa": ["Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn"],
+      "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+      "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+      "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+      "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+      "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+      "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+    }
+  },
+   MauThan: {
+    name: "Mậu Thân 2028",
+    meta: "Can: Thổ - Chi: Kim - Nạp âm thuộc: Thổ",
+    cat: {
+      "Tuế đức": "Mậu", "Tuế đức hợp": "Quý", "Tuế chi đức": "Sửu",
+      "Dương quý nhân": "Sửu", "Âm quý nhân": "Mùi", "Tuế Lộc": "Tỵ",
+      "Tuế Mã": "Dần", "Tấu thư": "Khôn", "Bác sĩ": "Cấn"
+    },
+    tamNguyenTuBach: {
+      "Thượng": { "1 bạch": "Tốn", "6 bạch": "Ly", "8 bạch": "Khôn", "9 tử": "Chấn" },
+      "Trung": { "1 bạch": "Khảm", "6 bạch": "Càn", "8 bạch": "Cấn", "9 tử": "Ly" },
+      "Hạ": { "1 bạch": "Đoài", "6 bạch": "Chấn", "8 bạch": "Trung", "9 tử": "Càn" }
+    },
+    caiSonHoangDao: {
+      "Tham lang": "Khôn Ất", "Cự Môn": "Khảm Quý Thân Thìn",
+      "Vũ khúc": "Càn Giáp", "Văn khúc": "Chấn Canh Hợi Mùi"
+    },
+    thongThienKhieu: {
+      "Trước phương tam hợp": "Cấn Dần Giáp Mão Ất Thìn",
+      "Sau phương tam hợp": "Khôn Thân Canh Dậu Tân Tuất",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Thân Tý Thìn, Dần Ngọ Tuất"
+    },
+    tauMaLucNham: {
+      "Thần hậu": "Ất Thìn", "Công tào": "Bính Ngọ", "Thiên cương": "Khôn Thân",
+      "Thắng quang": "Tân Tuất", "Truyền tổng": "Nhâm Tý", "Hà khôi": "Cấn Dần",
+      "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Thân Tý Thìn, Dần Ngọ Tuất"
+    },
+    tuLoiTamNguyen: {
+      "Thái dương": "Dậu", "Thái âm": "Hợi", "Long đức": "Mão", "Phúc đức": "Tỵ"
+    },
+    hung: {
+      chung: {
+        "Thái tuế": "Thân", "Tuế phá": "Dần", "Tam sát": "Tỵ Ngọ Mùi",
+        "Tọa sát hướng sát": "Bính Đinh", "Phù thiên không vong": "Khôn Ất"
+      },
+      khaiSonHung: {
+        "Niên khắc sơn gia": "Ly Nhâm, Bính Ất sơn",
+        "Âm phủ Thái tuế": "Khôn Chấn",
+        "Lục hại": "Hợi", "Tử phù": "Sửu", "Cứu thoái": "Mão"
+      },
+      lapHuongHung: {
+        "Tuần sơn La hầu": "Canh",
+        "Bệnh phù": "Mùi"
+      },
+      tuPhuongHung: {
+        "Thiên quan phù": "Hợi", "Địa quan phù": "Tý", "Đại sát": "Tý",
+        "Đại tướng quân": "Ngọ", "Lực sĩ": "Càn", "Tàm thất": "Tốn",
+        "Tàm quan": "Thìn", "Tàm mệnh": "Tỵ", "Tuế hình": "Dần",
+        "Hoàng phan": "Thìn", "Cẩu vĩ": "Tuất", "Phi liêm": "Thìn",
+        "Tang môn": "Tuất", "Điếu khách": "Ngọ", "Bạch hổ": "Thìn",
+        "Kim thần": "Thân Dậu Tý Sửu", "Độc hỏa": "Ly",
+        "Ngũ quỷ": "Thân", "Phá bại ngũ quỷ": "Ly"
+      }
+    },
+    thangCat: {
+      "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+      "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+      "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+      "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+      "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+      "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp"],
+      "Dương quý nhân": ["Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung"],
+      "Âm quý nhân": ["Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung"],
+      "Phi thiên Lộc": ["Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+      "Phi thiên Mã": ["Khôn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm"],
+      "1 bạch": ["Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn"],
+      "6 bạch": ["Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn"],
+      "8 bạch": ["Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài"],
+      "9 tử": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+      "Tam Kỳ": {
+        "Lập Xuân": { "Ất": "Cấn", "Bính": "Ly", "Đinh": "Khảm" },
+        "Xuân Phân": { "Ất": "Chấn", "Bính": "Tốn", "Đinh": "Trung" },
+        "Lập Hạ": { "Ất": "Tốn", "Bính": "Trung", "Đinh": "Càn" },
+        "Hạ Chí": { "Ất": "Ly", "Bính": "Cấn", "Đinh": "Đoài" },
+        "Lập Thu": { "Ất": "Khôn", "Bính": "Khảm", "Đinh": "Ly" },
+        "Thu Phân": { "Ất": "Đoài", "Bính": "Càn", "Đinh": "Trung" },
+        "Lập Đông": { "Ất": "Càn", "Bính": "Trung", "Đinh": "Tốn" },
+        "Đông Chí": { "Ất": "Khảm", "Bính": "Khôn", "Đinh": "Chấn" }
+      }
+    },
+    khaiSonHungThang: {
+      "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+      "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+      "Nguyệt khắc sơn gia": ["Chấn Tỵ","Cấn Tỵ","Ly Bính","Nhâm Ất","","","Thủy","Thổ","Chấn Tỵ","Cấn Tỵ","",""],
+      "Âm phủ": ["Cấn","Đoài","Khảm","Càn","Khôn","Tốn","Càn","Khôn","Ly","Chấn","Cấn","Đoài"],
+      "Thái tuế": ["Tốn","Càn","Khôn","Ly","Chấn","Cấn","Đoài","Khảm","Càn","Khôn","Tốn","Càn"]
+    },
+    tuPhuongHungThang: {
+      "Thiên quan phù": ["Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi"],
+      "Địa quan phù": ["Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ"],
+      "Tiểu Nguyệt kiến": ["Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân"],
+      "Đại Nguyệt kiến": ["Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh"],
+      "Phi đại sát": ["Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân"],
+      "Bính Đinh độc hỏa": ["Đoài Cấn","Càn Đoài","Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài"],
+      "Nguyệt du hỏa": ["Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn"],
+      "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+      "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+      "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+      "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+      "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+      "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+    }
+  },
+  KyDau: {
+  name: "Kỷ Dậu 2029",
+  meta: "Can: Thổ - Chi: Kim - Nạp âm thuộc: Thổ",
+  cat: {
+    "Tuế đức": "Giáp", "Tuế đức hợp": "Kỷ", "Tuế chi đức": "Dần",
+    "Dương quý nhân": "Tý", "Âm quý nhân": "Thân", "Tuế Lộc": "Ngọ",
+    "Tuế Mã": "Hợi", "Tấu thư": "Khôn", "Bác sĩ": "Cấn"
+  },
+  tamNguyenTuBach: {
+    "Thượng": { "1 bạch": "Trung", "6 bạch": "Khảm", "8 bạch": "Chấn", "9 tử": "Tốn" },
+    "Trung": { "1 bạch": "Khôn", "6 bạch": "Đoài", "8 bạch": "Ly", "9 tử": "Khảm" },
+    "Hạ": { "1 bạch": "Cấn", "6 bạch": "Tốn", "8 bạch": "Càn", "9 tử": "Đoài" }
+  },
+  caiSonHoangDao: {
+    "Tham lang": "Ly Nhâm Dần Tuất", "Cự Môn": "Càn Giáp",
+    "Vũ khúc": "Khảm Quý Thân Thìn", "Văn khúc": "Cấn Bính"
+  },
+  thongThienKhieu: {
+    "Trước phương tam hợp": "Càn Hợi Nhâm Tý Quý Sửu",
+    "Sau phương tam hợp": "Tốn Tị Bính Ngọ Đinh Mùi",
+    "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Tị Dậu Sửu, Hợi Mão Mùi"
+  },
+  tauMaLucNham: {
+    "Thần hậu": "Giáp Mão", "Công tào": "Tốn Tị", "Thiên cương": "Đinh Mùi",
+    "Thắng quang": "Canh Dậu", "Truyền tổng": "Càn Hợi", "Hà khôi": "Quý Sửu",
+    "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Tị Dậu Sửu, Hợi Mão Mùi"
+  },
+  tuLoiTamNguyen: {
+    "Thái dương": "Tuất", "Thái âm": "Tý", "Long đức": "Thìn", "Phúc đức": "Ngọ"
+  },
+  hung: {
+    chung: {
+      "Thái tuế": "Dậu", "Tuế phá": "Mão", "Tam sát": "Dần Mão Thìn",
+      "Tọa sát hướng sát": "Giáp Ất Canh Tân", "Không vong": "Càn Giáp"
+    },
+    khaiSonHung: {
+      "Niên khắc sơn gia": "",
+      "Niên khắc sơn gia (Sau Đông Chí)": "Càn Hợi Đoài Đinh",
+      "Ghi chú Niên khắc": "24 sơn đều không khắc. Sau Đông chí khắc: Càn, Hợi, Đoài, Đinh sơn.",
+      "Âm phủ Thái tuế": "Tốn Cấn",
+      "Lục hại": "Tuất", "Tử phù": "Dần", "Cứu thoái": "Tý"
+    },
+    lapHuongHung: {
+      "Tuần sơn La hầu": "Tân", "Bệnh phù": "Thân"
+    },
+    tuPhuongHung: {
+      "Thiên quan phù": "Thân", "Địa quan phù": "Sửu", "Đại sát": "Dậu",
+      "Đại tướng quân": "Ngọ", "Lực sĩ": "Càn", "Tàm thất": "Tốn",
+      "Tàm quan": "Thìn", "Tàm mệnh": "Tị", "Tuế hình": "Dậu",
+      "Hoàng phan": "Sửu", "Cẩu vĩ": "Mùi", "Phi liêm": "Hợi",
+      "Tang môn": "Hợi", "Điếu khách": "Mùi", "Bạch hổ": "Tị",
+      "Kim thần": "Ngọ Mùi Thân Dậu", "Độc hỏa": "Khôn",
+      "Ngũ quỷ": "Mùi", "Phá bại ngũ quỷ": "Khảm"
+    }
+  },
+  thangCat: {
+    "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+    "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+    "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+    "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+    "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+    "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp"],
+    "Dương quý nhân": ["Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm"],
+    "Âm quý nhân": ["Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn"],
+    "Phi thiên Lộc": ["Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn"],
+    "Phi thiên Mã": ["Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm","Ly"],
+    "1 bạch": ["Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly"],
+    "6 bạch": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+    "8 bạch": ["Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài"],
+    "9 tử": ["Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn"],
+    "Tam Kỳ": {
+      "Lập Xuân": { "Ất": "Cấn", "Bính": "Cấn", "Đinh": "Ly" },
+      "Xuân Phân": { "Ất": "Chấn", "Bính": "Chấn", "Đinh": "Tốn" },
+      "Lập Hạ": { "Ất": "Tốn", "Bính": "Tốn", "Đinh": "Trung" },
+      "Hạ Chí": { "Ất": "Ly", "Bính": "Ly", "Đinh": "Cấn" },
+      "Lập Thu": { "Ất": "Khôn", "Bính": "Khôn", "Đinh": "Khảm" },
+      "Thu Phân": { "Ất": "Đoài", "Bính": "Đoài", "Đinh": "Càn" },
+      "Lập Đông": { "Ất": "Càn", "Bính": "Càn", "Đinh": "Trung" },
+      "Đông Chí": { "Ất": "Khảm", "Bính": "Khảm", "Đinh": "Khôn" }
+    }
+  },
+  khaiSonHungThang: {
+    "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+    "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+    "Nguyệt khắc sơn gia": ["Càn Hợi", "Đoài Đinh", "Chấn Tỵ", "Cấn", "", "", "Thủy", "Thổ", "Càn Đoài", "Hợi Đinh", "Ly Bính", "Nhâm Ất"],
+    "Âm phủ": ["Khảm Khôn", "Càn Ly", "Khôn Chấn", "Tốn Cấn", "Càn Đoài", "Khôn Khảm", "Ly Càn", "Chấn Khôn", "Cấn Tốn", "Đoài Càn", "Khảm Khôn", "Càn Ly"],
+    "Thái tuế": ["Khảm Khôn", "Càn Ly", "Khôn Chấn", "Tốn Cấn", "Càn Đoài", "Khôn Khảm", "Ly Càn", "Chấn Khôn", "Cấn Tốn", "Đoài Càn", "Khảm Khôn", "Càn Ly"]
+  },
+  tuPhuongHungThang: {
+    "Thiên quan phù": ["Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất"],
+    "Địa quan phù": ["Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung"],
+    "Tiểu Nguyệt kiến": ["Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân"],
+    "Đại Nguyệt kiến": ["Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi"],
+    "Phi đại sát": ["Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ"],
+    "Bính Đinh độc hỏa": ["Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài","Trung Càn","Trung"],
+    "Nguyệt du hỏa": ["Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn"],
+    "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+    "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+    "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+    "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+    "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+    "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+  }
+},
+  // CanhTuat:  { ... },
+  // TanHoi:  { ... },
+  QuyHoi: {
+  name: "Quý Hợi 2043",
+  meta: "Can: Thuỷ - Chi: Thuỷ - Nạp âm thuộc: Thuỷ",
+  cat: {
+    "Tuế đức": "Mậu", "Tuế đức hợp": "Quý", "Tuế chi đức": "Thìn",
+    "Dương quý nhân": "Tị", "Âm quý nhân": "Mão", "Tuế Lộc": "Tý",
+    "Tuế Mã": "Tị", "Tấu thư": "Càn", "Bác sĩ": "Tốn"
+  },
+  tamNguyenTuBach: {
+    "Thượng": { "1 bạch": "Khảm", "6 bạch": "Càn", "8 bạch": "Cấn", "9 tử": "Ly" },
+    "Trung": { "1 bạch": "Đoài", "6 bạch": "Chấn", "8 bạch": "Trung", "9 tử": "Càn" },
+    "Hạ": { "1 bạch": "Tốn", "6 bạch": "Ly", "8 bạch": "Khôn", "9 tử": "Chấn" }
+  },
+  caiSonHoangDao: {
+    "Tham lang": "Khảm Quý Thân Thìn", "Cự Môn": "Khôn Ất",
+    "Vũ khúc": "Ly Nhâm Dần Tuất", "Văn khúc": "Đoài Đinh Tị Sửu"
+  },
+  thongThienKhieu: {
+    "Trước phương tam hợp": "Tốn Tị Bính Ngọ Đinh Mùi",
+    "Sau phương tam hợp": "Càn Hợi Nhâm Tý Quý Sửu",
+    "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Hợi Mão Mùi, Tị Dậu Sửu"
+  },
+  tauMaLucNham: {
+    "Thần hậu": "Quý Sửu", "Công tào": "Giáp Mão", "Thiên cương": "Tốn Tị",
+    "Thắng quang": "Đinh Mùi", "Truyền tổng": "Canh Dậu", "Hà khôi": "Càn Hợi",
+    "12 cát sơn nên dùng năm, tháng, ngày, giờ": "Hợi Mão Mùi, Tị Dậu Sửu"
+  },
+  tuLoiTamNguyen: {
+    "Thái dương": "Tý", "Thái âm": "Dần", "Long đức": "Ngọ", "Phúc đức": "Thân"
+  },
+  hung: {
+    chung: {
+      "Thái tuế": "Hợi", "Tuế phá": "Tị", "Tam sát": "Thân Dậu Tuất",
+      "Tọa sát hướng sát": "Canh Tân Giáp Ất", "Không vong": "Khôn Ất"
+    },
+    khaiSonHung: {
+      "Niên khắc sơn gia": "Chấn Cấn Tị",
+      "Niên khắc sơn gia (Sau Đông Chí)": "",
+      "Ghi chú Niên khắc": "Khắc xuyên suốt cả năm tại: Chấn, Cấn, Tị sơn.",
+      "Âm phủ Thái tuế": "Chấn Khôn",
+      "Lục hại": "Thân", "Tử phù": "Thìn", "Cứu thoái": "Ngọ"
+    },
+    lapHuongHung: {
+      "Tuần sơn La hầu": "Nhâm", "Bệnh phù": "Tuất"
+    },
+    tuPhuongHung: {
+      "Thiên quan phù": "Dần", "Địa quan phù": "Mão", "Đại sát": "Mão",
+      "Đại tướng quân": "Dậu", "Lực sĩ": "Cấn", "Tàm thất": "Khôn",
+      "Tàm quan": "Mùi", "Tàm mệnh": "Thân", "Tuế hình": "Hợi",
+      "Hoàng phan": "Mùi", "Cẩu vĩ": "Sửu", "Phi liêm": "Sửu",
+      "Tang môn": "Sửu", "Điếu khách": "Dậu", "Bạch hổ": "Mùi",
+      "Kim thần": "Thân Dậu Tý Sửu", "Độc hỏa": "Càn",
+      "Ngũ quỷ": "Tị", "Phá bại ngũ quỷ": "Cấn"
+    }
+  },
+  thangCat: {
+    "Thiên đạo": ["Nam","Tây nam","Bắc","Tây","Tây bắc","Đông","Bắc","Đông bắc","Nam","Đông","Đông nam","Tây"],
+    "Thiên đức": ["Đinh","Khôn","Nhâm","Tân","Càn","Giáp","Quý","Cấn","Bính","Ất","Tốn","Canh"],
+    "Thiên đức hợp": ["Nhâm","","Đinh","Bính","","Kỷ","Mậu","","Tân","Canh","","Ất"],
+    "Nguyệt đức": ["Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh"],
+    "Nguyệt đức hợp": ["Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất","Tân","Kỷ","Đinh","Ất"],
+    "Nguyệt không": ["Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp","Nhâm","Canh","Bính","Giáp"],
+    "Dương quý nhân": ["Càn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+    "Âm quý nhân": ["Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn","Khôn","Khảm"],
+    "Phi thiên Lộc": ["Càn","Trung","Tốn","Chấn","Khôn","Khảm","Ly","Cấn","Đoài","Càn","Trung","Khảm"],
+    "Phi thiên Mã": ["Càn","Đoài","Càn","Trung","Khảm","Ly","Cấn","Đoài","Càn","Trung","Tốn","Chấn"],
+    "1 bạch": ["Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn"],
+    "6 bạch": ["Ly","Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn"],
+    "8 bạch": ["Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn"],
+    "9 tử": ["Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn","Tốn","Trung"],
+    "Tam Kỳ": {
+      "Lập Xuân": { "Ất": "Trung", "Bính": "Càn", "Đinh": "Đoài" },
+      "Xuân Phân": { "Ất": "Ly", "Bính": "Khảm", "Đinh": "Khôn" },
+      "Lập Hạ": { "Ất": "Khảm", "Bính": "Khôn", "Đinh": "Chấn" },
+      "Hạ Chí": { "Ất": "Chấn", "Bính": "Khôn", "Đinh": "Khảm" },
+      "Lập Thu": { "Ất": "Trung", "Bính": "Tốn", "Đinh": "Chấn" },
+      "Thu Phân": { "Ất": "Khảm", "Bính": "Ly", "Đinh": "Cấn" },
+      "Lập Đông": { "Ất": "Ly", "Bính": "Cấn", "Đinh": "Đoài" },
+      "Đông Chí": { "Ất": "Đoài", "Bính": "Cấn", "Đinh": "Ly" }
+    }
+  },
+  khaiSonHungThang: {
+    "Nguyệt kiến": ["Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi","Tý","Sửu"],
+    "Nguyệt phá": ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"],
+    "Nguyệt khắc sơn gia": ["Chấn Tỵ", "Cấn", "Ly Bính", "Nhâm Ất", "", "", "Thủy", "Thổ", "Chấn Tỵ", "Cấn", "", ""],
+    "Âm phủ": ["Cấn Tốn", "Đoài Càn", "Khảm Khôn", "Càn Ly", "Khôn Chấn", "Tốn Cấn", "Càn Đoài", "Khôn Khảm", "Ly Càn", "Chấn Khôn", "Cấn Tốn", "Đoài Càn"],
+    "Thái tuế": ["Cấn Tốn", "Đoài Càn", "Khảm Khôn", "Càn Ly", "Khôn Chấn", "Tốn Cấn", "Càn Đoài", "Khôn Khảm", "Ly Càn", "Chấn Khôn", "Cấn Tốn", "Đoài Càn"]
+  },
+  tuPhuongHungThang: {
+    "Thiên quan phù": ["Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi"],
+    "Địa quan phù": ["Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân"],
+    "Tiểu Nguyệt kiến": ["Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân","Giáp Chấn Ất","Thìn Tốn Tỵ","Trung","Tuất Càn Hợi","Canh Đoài Tân","Sửu Cấn Dần","Bính Ly Đinh","Nhâm Khảm Quý","Mùi Khôn Thân"],
+    "Đại Nguyệt kiến": ["Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh"],
+    "Phi đại sát": ["Tuất Càn Hợi","Trung","Canh Đoài Tân","Tuất Càn Hợi","Trung","Thìn Tốn Tỵ","Giáp Chấn Ất","Mùi Khôn Thân","Nhâm Khảm Quý","Bính Ly Đinh","Sửu Cấn Dần","Canh Đoài Tân"],
+    "Bính Đinh độc hỏa": ["Đoài Cấn","Càn Đoài","Trung Càn","Trung","Tốn Trung","Chấn Tốn","Khôn Chấn","Khảm Khôn","Ly Khảm","Cấn Ly","Đoài Cấn","Càn Đoài"],
+    "Nguyệt du hỏa": ["Khảm","Khôn","Chấn","Tốn","Trung","Càn","Đoài","Cấn","Ly","Khảm","Khôn","Chấn"],
+    "Kiếp sát": ["Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần","Hợi","Thân","Tỵ","Dần"],
+    "Tai sát": ["Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão","Tý","Dậu","Ngọ","Mão"],
+    "Nguyệt sát": ["Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn","Sửu","Tuất","Mùi","Thìn"],
+    "Nguyệt hình": ["Tỵ","Tý","Thìn","Thân","Ngọ","Sửu","Dần","Dậu","Mùi","Hợi","Mão","Tuất"],
+    "Nguyệt hại": ["Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi","Tuất","Dậu","Thân","Mùi","Ngọ"],
+    "Nguyệt yếm": ["Tuất","Dậu","Thân","Mùi","Ngọ","Tỵ","Thìn","Mão","Dần","Sửu","Tý","Hợi"]
+  }
+},
+};
+</script>
+</body>
+</html>
