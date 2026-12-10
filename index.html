@@ -853,11 +853,10 @@ var TraCuuApp = (function () {
   };
 })();
 
-// ====================== PI NETWORK AUTH (APP STUDIO) ======================
-const PI_APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
-let piSessionToken = null;
+// ====================== PI NETWORK AUTH (DEVELOPER PORTAL) ======================
 let piVerifiedUser = null;
 let piSdkInitialized = false;
+let piAuthInProgress = false;
 
 function updatePiAuthUi(statusText, isAuthenticated) {
   const statusEl = document.getElementById("piAuthStatus");
@@ -869,59 +868,67 @@ function updatePiAuthUi(statusText, isAuthenticated) {
   if (loginBtn) loginBtn.style.display = isAuthenticated ? "none" : "inline-block";
   if (logoutBtn) logoutBtn.style.display = isAuthenticated ? "inline-block" : "none";
 }
+
 function onIncompletePaymentFound(payment) {
   console.warn("Incomplete Pi payment:", payment);
 }
+
 async function initPiSdkOnce() {
   if (piSdkInitialized) return true;
   if (!window.Pi || typeof window.Pi.init !== "function") {
     updatePiAuthUi(
       APP_LANG === "en"
-        ? "Pi SDK: Web Mode (Open in Pi Browser to sign in)"
-        : "Pi Network: Chế độ Web (Mở trong Pi Browser để xác thực)",
+        ? "Pi SDK: Web Mode (Open in Pi Browser)"
+        : "Pi Network: Chế độ Web (Mở trong Pi Browser)",
       false
     );
     return false;
   }
-  await window.Pi.init({ version: "2.0" });
+  await window.Pi.init({ version: "2.0", sandbox: false });
   piSdkInitialized = true;
+  updatePiAuthUi(
+    APP_LANG === "en"
+      ? "Pi Network: Ready (Tap Sign In)"
+      : "Pi Network: Sẵn sàng (Bấm Đăng nhập)",
+    false
+  );
   return true;
 }
-async function exchangePiAccessToken(accessToken) {
-  const res = await fetch(PI_APP_STUDIO_LOGIN_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ accessToken })
-  });
-  if (!res.ok) {
-    throw new Error("App Studio HTTP " + res.status);
-  }
-  const data = await res.json();
-  if (!data || !data.sessionToken || !data.user) {
-    throw new Error("Missing sessionToken");
-  }
-  piSessionToken = data.sessionToken;
-  piVerifiedUser = { uid: data.user.uid, username: data.user.username };
-  return piVerifiedUser;
-}
+
 async function signInWithPi() {
+  if (piAuthInProgress) return;
+  piAuthInProgress = true;
+  const loginBtn = document.getElementById("piLoginBtn");
+  if (loginBtn) loginBtn.disabled = true;
+
   try {
     updatePiAuthUi(APP_LANG === "en" ? "Pi Network: Connecting..." : "Pi Network: Đang kết nối...", false);
     const ready = await initPiSdkOnce();
     if (!ready || typeof window.Pi.authenticate !== "function") return;
+
     const authResult = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
-    const accessToken = authResult && authResult.accessToken;
-    if (!accessToken) throw new Error("No accessToken");
-    const verifiedUser = await exchangePiAccessToken(accessToken);
-    updatePiAuthUi("Pi: @" + verifiedUser.username, true);
+    if (!authResult || !authResult.user || !authResult.user.username) {
+      throw new Error(APP_LANG === "en" ? "Authentication cancelled" : "Chưa cấp quyền đăng nhập");
+    }
+
+    piVerifiedUser = {
+      uid: authResult.user.uid,
+      username: authResult.user.username
+    };
+    updatePiAuthUi("Pi: @" + piVerifiedUser.username, true);
   } catch (err) {
-    piSessionToken = null;
     piVerifiedUser = null;
-    updatePiAuthUi("Pi: " + (err && err.message ? err.message : (APP_LANG === "en" ? "Not signed in" : "Chưa đăng nhập")), false);
+    updatePiAuthUi(
+      "Pi: " + (err && err.message ? err.message : (APP_LANG === "en" ? "Not signed in" : "Chưa đăng nhập")),
+      false
+    );
+  } finally {
+    piAuthInProgress = false;
+    if (loginBtn) loginBtn.disabled = false;
   }
 }
+
 function signOutPi() {
-  piSessionToken = null;
   piVerifiedUser = null;
   updatePiAuthUi(APP_LANG === "en" ? "Pi: Signed out" : "Pi: Đã đăng xuất", false);
 }
@@ -939,7 +946,7 @@ window.addEventListener("DOMContentLoaded", function () {
   applyLanguageUi();
   initRawToggleState();
   prefillCurrentDateTime();
-  signInWithPi();
+  initPiSdkOnce();
 });
 
 // ====================== BẢNG QUY ĐỔI ======================
