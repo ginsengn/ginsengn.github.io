@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#161936">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sdk.minepi.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://socialchain.app https://*.minepi.com; frame-ancestors 'self' https://*.pinet.com https://*.minepi.com;">
 <title>Geomancy — Hướng Dẫn &amp; Giới Thiệu Cổ Pháp Trạch Cát (Guide &amp; Introduction)</title>
 <style>
 :root{
@@ -145,6 +146,36 @@ h1{
   line-height:1.55;
   max-width:820px;
 }
+
+/* ===== ETHICS & TRANSPARENCY CARD ===== */
+.ethics-card{
+  background:linear-gradient(135deg, #fff8f9 0%, #fffdf8 100%);
+  border:2px solid #fecdd3;
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.ethics-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:1.03rem;
+  font-weight:800;
+  color:#9f1239;
+  margin-bottom:10px;
+}
+.ethics-list{
+  padding-left:18px;
+  margin:0;
+}
+.ethics-list li{
+  font-size:.89rem;
+  margin-bottom:7px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.ethics-list li:last-child{margin-bottom:0}
 
 /* ===== QUICK 30-SEC SUMMARY CARD ===== */
 .tldr-card{
@@ -432,6 +463,8 @@ h1{
   body{background-image:none}
   .topbar{background:rgba(27,29,56,.92)}
   .lang-switch{background:#262950}
+  .ethics-card{background:linear-gradient(135deg,#2e1622,#221c38);border-color:#881337}
+  .ethics-title{color:#fda4af}
   .tldr-card{background:linear-gradient(135deg,#1d2040,#25224a);border-color:#44488a}
   .tldr-title,.part-title,.concept-box h4,.pillar-item h4{color:#eef0ff}
   .tldr-item,.concept-box,.pillar-item{background:#222547;border-color:#34386e}
@@ -448,7 +481,7 @@ h1{
 
 <!-- TOP NAVIGATION -->
 <div class="topbar">
-  <a href="https://ginsengn.github.io/index.html" class="btn-back" data-i18n="btnBack">← Quay lại Tra cứu</a>
+  <a href="index.html" class="btn-back" data-i18n="btnBack">← Quay lại Tra cứu</a>
   <div class="lang-switch" role="group" aria-label="Language">
     <button type="button" class="lang-btn active" id="btnLangVi" onclick="setLang('vi')">VI</button>
     <button type="button" class="lang-btn" id="btnLangEn" onclick="setLang('en')">EN</button>
@@ -457,11 +490,21 @@ h1{
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-badge" data-i18n="badge">☯ Geomancy · Classical Knowledge Base</div>
+  <div class="hero-badge" data-i18n="badge">☯ Geomancy · Non-Commercial Classical Knowledge Base</div>
   <h1 data-i18n="heroTitle">Cẩm Nang Cổ Pháp Trạch Cát &amp; Hướng Dẫn Sử Dụng DApp</h1>
   <p class="hero-lead" data-i18n="heroLead">
     Tài liệu giải thích hệ thống thuật toán từ điển tịch <strong>Hiệp Kỷ Biện Phương Thư</strong> — giúp Pioneer hiểu rõ bản chất Phong Thủy chính thống, phạm vi ứng dụng thực tiễn và cách đọc các tầng dữ liệu Cát – Hung trong ứng dụng.
   </p>
+</div>
+
+<!-- TRANSPARENCY & NON-COMMERCIAL DECLARATION -->
+<div class="ethics-card">
+  <div class="ethics-title" data-i18n="ethTitle">🛡️ Nguyên Tắc Minh Bạch &amp; Ranh Giới Ứng Dụng (Phi Thương Mại)</div>
+  <ul class="ethics-list">
+    <li data-i18n="eth1"><strong>Thuần túy tham khảo tri thức cổ xưa:</strong> Ứng dụng chỉ hệ thống hóa các bảng lịch pháp, tiết khí và phương vị Cát – Hung từ cổ thư để người quan tâm dễ đối chiếu, chiêm nghiệm.</li>
+    <li data-i18n="eth2"><strong>Không mê tín, không hù dọa, không bán vật phẩm "hóa giải":</strong> Các cảnh báo Hung tinh chỉ nhằm nhắc nhở sự thận trọng (nhận diện rủi ro để tránh động chạm); tuyệt đối không gieo rắc hoang mang, không cung cấp bùa chú, cúng lễ hay vật phẩm trấn yểm.</li>
+    <li data-i18n="eth3"><strong>Không kinh doanh, không chèo kéo &amp; không quảng cáo trá hình:</strong> Dự án hoàn toàn phi thương mại — không bán khóa học, không thu phí dịch vụ xem bói, không tự xưng danh hiệu "master" hay ba hoa kinh nghiệm, và không giới thiệu, quảng bá cho bất kỳ cá nhân hay trường phái cổ thuật nào.</li>
+  </ul>
 </div>
 
 <!-- 30-SECOND TL;DR SUMMARY -->
@@ -687,7 +730,7 @@ h1{
 <div class="cta-footer">
   <h3 data-i18n="ctaTitle">Sẵn Sàng Trải Nghiệm Tra Cứu Thực Tế?</h3>
   <p data-i18n="ctaDesc">Quay lại màn hình chính, chọn Năm Hoa Giáp, Phương/Sơn và Thời điểm dự kiến để hệ thống phân tích tự động trong 1 giây.</p>
-  <a href="https://ginsengn.github.io/index.html" class="btn-cta-main" data-i18n="ctaBtn">🧭 Mở Công Cụ Tra Cứu Geomancy Ngay</a>
+  <a href="index.html" class="btn-cta-main" data-i18n="ctaBtn">🧭 Mở Công Cụ Tra Cứu Geomancy Ngay</a>
 </div>
 
 <!-- FLOATING ZOOM -->
@@ -730,9 +773,13 @@ try {
 const GUIDE_I18N = {
   vi: {
     btnBack: "← Quay lại Tra cứu",
-    badge: "☯ Geomancy · Classical Knowledge Base",
+    badge: "☯ Geomancy · Non-Commercial Classical Knowledge Base",
     heroTitle: "Cẩm Nang Cổ Pháp Trạch Cát & Hướng Dẫn Sử Dụng DApp",
     heroLead: "Tài liệu giải thích hệ thống thuật toán từ điển tịch <strong>Hiệp Kỷ Biện Phương Thư</strong> — giúp Pioneer hiểu rõ bản chất Phong Thủy chính thống, phạm vi ứng dụng thực tiễn và cách đọc các tầng dữ liệu Cát – Hung trong ứng dụng.",
+    ethTitle: "🛡️ Nguyên Tắc Minh Bạch & Ranh Giới Ứng Dụng (Phi Thương Mại)",
+    eth1: "<strong>Thuần túy tham khảo tri thức cổ xưa:</strong> Ứng dụng chỉ hệ thống hóa các bảng lịch pháp, tiết khí và phương vị Cát – Hung từ cổ thư để người quan tâm dễ đối chiếu, chiêm nghiệm.",
+    eth2: "<strong>Không mê tín, không hù dọa, không bán vật phẩm \"hóa giải\":</strong> Các cảnh báo Hung tinh chỉ nhằm nhắc nhở sự thận trọng (nhận diện rủi ro để tránh động chạm); tuyệt đối không gieo rắc hoang mang, không cung cấp bùa chú, cúng lễ hay vật phẩm trấn yểm.",
+    eth3: "<strong>Không kinh doanh, không chèo kéo & không quảng cáo trá hình:</strong> Dự án hoàn toàn phi thương mại — không bán khóa học, không thu phí dịch vụ xem bói, không tự xưng danh hiệu \"master\" hay ba hoa kinh nghiệm, và không giới thiệu, quảng bá cho bất kỳ cá nhân hay trường phái cổ thuật nào.",
     tldrTitle: "⚡ Tóm Tắt Nhanh Trong 30 Giây (Dành cho người bận rộn)",
     tldr1Title: "1. DApp này làm gì?",
     tldr1Desc: "Kiểm tra xem một <strong>Phương vị / Sơn hướng</strong> (như hướng nhà, vị trí sửa chữa, huyệt mộ) trong <strong>Năm – Tháng – Tiết Khí</strong> cụ thể đang hội tụ <strong>Cát khí</strong> hay phạm <strong>Hung sát</strong>.",
@@ -810,9 +857,13 @@ const GUIDE_I18N = {
 
   en: {
     btnBack: "← Back to Almanac Tool",
-    badge: "☯ Geomancy · Classical Knowledge Base",
+    badge: "☯ Geomancy · Non-Commercial Classical Knowledge Base",
     heroTitle: "Classical Feng Shui Almanac & DApp User Guide",
     heroLead: "A complete guide to the calculation system derived from <strong>Xieji Bianfang Shu (欽定協紀辨方書)</strong> — helping Pioneers understand orthodox Feng Shui principles, practical scope, and how to interpret Auspicious & Inauspicious layers in this DApp.",
+    ethTitle: "🛡️ Core Principles & Ethical Boundaries (Strictly Non-Commercial)",
+    eth1: "<strong>Pure Classical Reference:</strong> This application solely digitizes traditional calendrical, solar-term, and directional tables from classical texts for independent study and cross-referencing.",
+    eth2: "<strong>No Superstition, Fear-Mongering, or Commercial \"Remedies\":</strong> Inauspicious indicators serve strictly as risk-awareness markers to encourage prudence—never offering charms, talismans, rituals, or fate-altering cures.",
+    eth3: "<strong>Strictly Non-Commercial & Unaffiliated:</strong> No business solicitation, no paid courses, no personal fortune-telling fees, no self-proclaimed \"master\" titles, and no covert promotion of any practitioner or school.",
     tldrTitle: "⚡ 30-Second Quick Summary (For Busy Pioneers)",
     tldr1Title: "1. What does this DApp do?",
     tldr1Desc: "Evaluates whether a specific <strong>Direction or Mountain</strong> (house facing, renovation sector, burial site) in a given <strong>Year, Month & Solar Term</strong> gathers <strong>Auspicious Qi</strong> or triggers <strong>Inauspicious Afflictions</strong>.",
