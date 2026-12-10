@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#161936">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sdk.minepi.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://socialchain.app https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com; frame-ancestors 'self' https://*.pinet.com https://*.minepi.com;">
+<title>Geomancy — Feng Shui Directional &amp; Date Almanac (Hiệp Kỷ Biện Phương Thư)</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+:root{
+  --fs:16px;
+  --cat:#15803d; --cat-bg:#dcfce7;
+  --hung:#be123c; --hung-bg:#ffe4e9;
+  --warn:#b45309; --warn-bg:#fef3c7;
+  --info:#0369a1; --info-bg:#e0f2fe;
+  --bg:#f2efe9; --card:#fffefa; --border:#e2dccd;
+  --ink:#1e1c2a; --muted:#636073;
+  --primary:#3b3fd8; --primary-d:#282bb5;
+  --gold:#c59124; --gold-soft:#fdf6e7;
+  --navy:#161936;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(22,25,54,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(59,63,216,.09) 0%, transparent 42%),
+    radial-gradient(circle at 95% 15%, rgba(197,145,36,.12) 0%, transparent 38%);
+  background-attachment:fixed;
+  color:var(--ink);
+  line-height:1.55;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  max-width:1180px;
+  margin:auto;
+}
+
+/* ===== TOP APP BAR (PI AUTH + LANGUAGE SWITCH) ===== */
+.app-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,254,250,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:8px 12px;
+  margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+  position:sticky;
+  top:max(6px,env(safe-area-inset-top));
+  z-index:40;
+}
+.pi-status-wrap{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  flex:1;
+}
+.pi-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#94a3b8;flex-shrink:0;
+}
+.pi-dot.ok{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+#piAuthStatus{
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+.lang-switch{
+  display:inline-flex;
+  background:#ece8f6;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+}
+.lang-btn{
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:.76rem;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:999px;
+  min-height:30px;
+  cursor:pointer;
+  box-shadow:none;
+  transition:all .18s ease;
+}
+.lang-btn.active{
+  background:var(--navy);
+  color:#fff;
+  box-shadow:0 2px 6px rgba(22,25,54,.25);
+}
+.btn-pi-mini{
+  min-height:34px;
+  padding:5px 12px;
+  font-size:.78rem;
+  border-radius:999px;
+}
+
+/* ===== HERO BANNER & GUIDE CTA ===== */
+.hero{
+  background:linear-gradient(135deg, #131633 0%, #2b309e 58%, #5b3ec4 100%);
+  color:#fff;
+  border-radius:18px;
+  padding:20px 18px;
+  margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(22,25,54,.18);
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+}
+.hero::after{
+  content:"☯";
+  position:absolute;
+  right:-12px;
+  bottom:-34px;
+  font-size:8.5rem;
+  opacity:.07;
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fde68a;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.4px;
+  padding:4px 11px;
+  border-radius:999px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(1.22rem,4.6vw,1.72rem);
+  line-height:1.28;
+  margin-bottom:6px;
+  color:#fff;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+.hero-sub{
+  color:#e0e2ff;
+  font-size:.88rem;
+  line-height:1.5;
+  margin-bottom:14px;
+  max-width:780px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.btn-guide-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:linear-gradient(135deg, #f59e0b, #fbbf24);
+  color:#181304;
+  text-decoration:none;
+  font-weight:800;
+  font-size:.86rem;
+  padding:10px 16px;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(245,158,11,.35);
+  transition:transform .15s ease, filter .15s ease;
+  min-height:42px;
+}
+.btn-guide-link:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-guide-link:active{transform:scale(.98)}
+.hero-scope-pill{
+  font-size:.78rem;
+  color:#cbd5ff;
+  background:rgba(15,18,45,.45);
+  border:1px solid rgba(255,255,255,.14);
+  padding:7px 12px;
+  border-radius:10px;
+}
+
+/* ===== CARDS & FORM ELEMENTS ===== */
+h2{
+  font-size:1.1rem;
+  margin:0 0 12px;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:800;
+}
+h2::before{
+  content:"";
+  width:5px;
+  height:1.15em;
+  background:linear-gradient(180deg, var(--gold), #eab308);
+  border-radius:3px;
+  flex-shrink:0;
+}
+h3{font-size:1.02rem;margin:4px 0 8px;color:var(--navy);font-weight:700}
+h4{font-size:.93rem;margin:2px 0 8px;color:#2c2a3b;font-weight:700}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.form-group{display:flex;flex-direction:column;flex:1 1 200px;min-width:0}
+label{font-weight:700;font-size:.82rem;margin-bottom:5px;color:#464356}
+select,input,button{
+  font:inherit;
+  font-size:.94rem;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  min-height:46px;
+  width:100%;
+  transition:border-color .15s, box-shadow .15s;
+}
+select:focus,input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(59,63,216,.18);
+}
+button{
+  width:auto;
+  background:linear-gradient(135deg,var(--primary),#6347d1);
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  padding:11px 18px;
+  transition:transform .12s,box-shadow .2s;
+  box-shadow:0 4px 12px rgba(59,63,216,.28);
+}
+button:hover{box-shadow:0 6px 18px rgba(59,63,216,.38)}
+button:active{transform:scale(.97)}
+button.secondary{background:#646273;box-shadow:none}
+.btn-outline-sm{
+  background:#f4f2fc;
+  color:var(--primary);
+  border:1px solid #d4d1f5;
+  box-shadow:none;
+  min-height:36px;
+  padding:6px 12px;
+  font-size:.8rem;
+  border-radius:10px;
+}
+
+/* ===== TAGS & BANNERS ===== */
+.tag{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:.79rem;
+  font-weight:700;
+  margin:3px 3px 3px 0;
+  line-height:1.35;
+}
+.tag-cat{background:var(--cat-bg);color:var(--cat)}
+.tag-hung{background:var(--hung-bg);color:var(--hung)}
+.tag-warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f59e0b}
+.tag-info{background:var(--info-bg);color:var(--info)}
+.tag-tamky{background:#dcfce7;color:#15803d;border:1px solid #22c55e}
+.tag-neutral{background:#ece9f3;color:#4a4757}
+
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:.82rem;
+  margin-top:8px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+th,td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:center}
+th{background:#ece9f8;font-weight:700;color:var(--navy)}
+tr:nth-child(even) td{background:#faf8f2}
+
+.result-box{border:2px solid var(--primary);display:none}
+.result-header-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.result-header-bar h2{margin:0}
+.ratio{
+  font-size:1rem;
+  font-weight:700;
+  margin:10px 0;
+  padding:12px 14px;
+  background:linear-gradient(135deg,#f6f5ff,#fffaf0);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.nien-khac-banner{
+  background:#fff6e6;
+  border-left:5px solid #d97706;
+  padding:10px 12px;
+  margin:10px 0;
+  border-radius:8px;
+  font-size:.9rem;
+  color:#78350f;
+}
+.tamky-banner{
+  background:#effcf3;
+  border-left:5px solid #16a34a;
+  padding:10px 12px;
+  margin:10px 0;
+  border-radius:8px;
+  font-size:.9rem;
+  color:#14532d;
+}
+.section-box{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  margin:12px 0;
+  background:#fff;
+}
+.section-box.ks{border-left:5px solid #3b3fd8}
+.section-box.lh{border-left:5px solid #198754}
+.section-box.tp{border-left:5px solid #7c3aed}
+.section-box.ml{border-left:5px solid #c9972b;background:#fffcf3}
+.warning{color:var(--hung);font-weight:700}
+.good{color:var(--cat);font-weight:700}
+.note{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.empty-notice{
+  background:#fff3cd;
+  color:#664d03;
+  border:1px solid #ffecb5;
+  padding:12px;
+  border-radius:10px;
+  font-weight:500;
+  margin-top:8px;
+  font-size:.88rem;
+}
+.tietkhi-info{
+  background:#e9efff;
+  border:1px solid #c3d3fb;
+  padding:10px 14px;
+  border-radius:10px;
+  margin:10px 0;
+  font-size:.9rem;
+}
+#quetResult{overflow-x:auto}
+
+/* ===== MENU ON/OFF & TRÌNH BÀY DATA NIÊN BIỂU THUẦN (DẠNG SÁCH GIẤY) ===== */
+.nb-header-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.nb-header-bar h2{margin:0}
+.nb-toggle-wrap{display:inline-flex;align-items:center;gap:10px;background:#f4f2fc;border:1px solid var(--border);padding:6px 12px;border-radius:999px;cursor:pointer;user-select:none;font-size:.83rem;font-weight:700;color:var(--navy)}
+.nb-toggle-wrap input{display:none}
+.nb-switch{position:relative;width:44px;height:24px;background:#cbd5e1;border-radius:999px;transition:background .2s;flex-shrink:0}
+.nb-switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.nb-toggle-wrap input:checked + .nb-switch{background:var(--primary)}
+.nb-toggle-wrap input:checked + .nb-switch::after{transform:translateX(20px)}
+.nb-state-badge{font-size:.73rem;padding:2px 8px;border-radius:10px;background:#e2e8f0;color:#475569;font-weight:700}
+.nb-toggle-wrap input:checked ~ .nb-state-badge{background:#dcfce7;color:var(--cat)}
+
+.nb-book-sheet{margin-top:12px;border:1px solid #d5cfc0;border-radius:12px;background:#fffef9;padding:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.nb-sheet-title{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:14px}
+.nb-sheet-title .tt-main{font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--navy);text-transform:uppercase}
+.nb-sheet-title .tt-sub{font-size:.9rem;font-weight:600;color:#4a4757;margin-top:3px}
+.nb-sec{margin-bottom:16px}
+.nb-sec-head{font-weight:700;font-size:.94rem;color:var(--navy);margin-bottom:6px;padding:5px 9px;background:#f3f0e6;border-left:4px solid var(--gold);border-radius:4px}
+.nb-sec-head.cat-head{border-left-color:var(--cat);background:#f0fdf4;color:#14532d}
+.nb-sec-head.hung-head{border-left-color:var(--hung);background:#fff1f2;color:#881337}
+.nb-grid-3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #cfc9b8;border-radius:8px;overflow:hidden;background:#fff}
+.nb-grid-3 .nb-cell{padding:7px 10px;border-right:1px solid #e2ddd0;border-bottom:1px solid #e2ddd0;font-size:.86rem}
+.nb-grid-3 .nb-cell:nth-child(3n){border-right:none}
+.nb-grid-3 .nb-cell strong{color:var(--navy)}
+.nb-text-block{background:#fff;border:1px solid #e2ddd0;border-radius:8px;padding:10px 12px;font-size:.88rem;line-height:1.6}
+.nb-text-block p{margin-bottom:5px}
+.nb-text-block p:last-child{margin-bottom:0}
+.nb-table-wrap{overflow-x:auto;border:1px solid #cfc9b8;border-radius:8px;background:#fff}
+.nb-table{margin-top:0;border:none;border-radius:0;font-size:.8rem}
+.nb-table th,.nb-table td{border-right:1px solid #e2ddd0;border-bottom:1px solid #e2ddd0;padding:6px 7px;vertical-align:middle}
+.nb-table th:last-child,.nb-table td:last-child{border-right:none}
+.nb-table th{background:#efece2;color:var(--navy);font-weight:700;white-space:nowrap}
+.nb-table td.row-label{text-align:left;font-weight:700;background:#faf8f2;color:var(--navy);white-space:nowrap;position:sticky;left:0;z-index:1;border-right:2px solid #cfc9b8}
+.nb-table.cat-tbl th{background:#e6f4ea;color:#14532d}
+.nb-table.hung-tbl th{background:#ffe4e9;color:#881337}
+.nb-empty-cell{color:#a8a29e;font-style:italic;font-size:.75rem}
+
+/* ===== FLOATING ACTION DOCK ===== */
+.fab-dock{
+  position:fixed;
+  right:max(12px,env(safe-area-inset-right));
+  bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+  z-index:50;
+}
+.fab-zoom{
+  display:flex;
+  gap:3px;
+  background:rgba(22,25,54,.94);
+  backdrop-filter:blur(8px);
+  padding:4px;
+  border-radius:999px;
+  box-shadow:0 6px 20px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.14);
+}
+.fab-zoom button{
+  min-height:40px;
+  min-width:40px;
+  padding:0 10px;
+  border-radius:999px;
+  background:transparent;
+  box-shadow:none;
+  font-size:.95rem;
+}
+.fab-zoom button:hover{background:rgba(255,255,255,.18)}
+#floatingModuleRoot{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+
+@media (max-width:640px){
+  body{padding-left:10px;padding-right:10px}
+  .card{padding:13px}
+  .hero{padding:16px 14px}
+  .btn-guide-link{width:100%}
+  .form-group{flex:1 1 100%}
+  .row>button{width:100%}
+  table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .nb-grid-3{grid-template-columns:1fr}
+  .nb-grid-3 .nb-cell{border-right:none}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121326;--card:#1b1d38;--border:#313466;--ink:#ecebf5;--muted:#a6a5c2}
+  body{background-image:none}
+  .app-topbar{background:rgba(27,29,56,.92)}
+  .lang-switch{background:#262950}
+  h2,h3,h4,th{color:#e7e5ff}
+  th{background:#282b59}
+  tr:nth-child(even) td{background:#21244a}
+  select,input,.section-box{background:#25284e;color:var(--ink)}
+  .section-box.ml,.ratio{background:#272950}
+  label{color:#c8c6e0}
+  .btn-outline-sm{background:#262950;color:#c7d2fe;border-color:#3f4380}
+  .nb-toggle-wrap{background:#262950;color:#e7e5ff}
+  .nb-book-sheet{background:#171932;border-color:#313466}
+  .nb-sheet-title{border-bottom-color:#6d72d6}
+  .nb-sheet-title .tt-main{color:#fff}
+  .nb-sheet-title .tt-sub{color:#c8c6e0}
+  .nb-sec-head{background:#262950;color:#e7e5ff}
+  .nb-sec-head.cat-head{background:#163325;color:#86efac}
+  .nb-sec-head.hung-head{background:#3b1824;color:#fda4af}
+  .nb-grid-3,.nb-text-block,.nb-table-wrap{background:#1f2242;border-color:#313466}
+  .nb-grid-3 .nb-cell,.nb-table th,.nb-table td{border-color:#313466}
+  .nb-grid-3 .nb-cell strong,.nb-table td.row-label{color:#e7e5ff}
+  .nb-table td.row-label{background:#262950;border-right-color:#4b4f8f}
+  .nb-table.cat-tbl th{background:#183a2b;color:#86efac}
+  .nb-table.hung-tbl th{background:#421927;color:#fda4af}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR: PI NETWORK + VI/EN SWITCHER -->
+<div class="app-topbar">
+  <div class="pi-status-wrap">
+    <span class="pi-dot" id="piStatusDot"></span>
+    <div id="piAuthStatus">Pi Network: Đang khởi tạo SDK...</div>
+  </div>
+  <div class="topbar-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnLangVi" onclick="setAppLang('vi')">VI</button>
+      <button type="button" class="lang-btn" id="btnLangEn" onclick="setAppLang('en')">EN</button>
+    </div>
+    <button type="button" id="piLoginBtn" class="btn-pi-mini" onclick="signInWithPi()">Đăng nhập Pi</button>
+    <button type="button" id="piLogoutBtn" class="btn-pi-mini secondary" onclick="signOutPi()" style="display:none;">Đăng xuất</button>
+  </div>
+</div>
+
+<!-- HERO HEADER + GUIDE BUTTON -->
+<div class="hero">
+  <div class="hero-badge" data-i18n="heroBadge">☯ Geomancy · Xieji Bianfang Shu</div>
+  <h1 data-i18n="heroTitle">Geomancy — Tra Cứu Niên Biểu &amp; Phương Vị Trạch Cát</h1>
+  <p class="hero-sub" data-i18n="heroSub">
+    Công cụ tra cứu Cát – Hung theo 24 Sơn hướng, Niên biểu 60 Hoa Giáp và Tiết khí dành cho Khai Sơn, Lập Hướng, Tu Phương theo cổ pháp Hiệp Kỷ Biện Phương Thư.
+  </p>
+  <div class="hero-actions">
+    <a href="https://ginsengn.github.io/testcode/gioithieu.html" class="btn-guide-link" data-i18n="btnGuide">
+      📖 Hướng dẫn &amp; Giới thiệu DApp (Bấm xem)
+    </a>
+    <span class="hero-scope-pill" data-i18n="heroScope">
+      ✨ Khai Sơn · Lập Hướng · Tu Phương · Mộ Long Biến Vận
+    </span>
+  </div>
+</div>
+
+<!-- MAIN LOOKUP CARD -->
+<div class="card">
+  <h2 data-i18n="secLookup">Tra cứu Phương vị &amp; Thời điểm</h2>
+  <div class="row">
+    <div class="form-group">
+      <label for="yearSelect" data-i18n="lblYear">1. Chọn Năm (60 Hoa Giáp):</label>
+      <select id="yearSelect" onchange="renderYearData(this.value)"></select>
+    </div>
+    <div class="form-group">
+      <label for="huongSelect" data-i18n="lblDir">2. Chọn Phương (8) hoặc Sơn (24):</label>
+      <select id="huongSelect">
+        <option value="" data-i18n="optDirDefault">-- Chọn phương hoặc sơn --</option>
+        <optgroup label="8 Phương (Bát Quái)" data-i18n-label="grp8Dir">
+          <option value="Bắc" data-i18n="dir_Bac">Bắc (Khảm)</option>
+          <option value="Đông Bắc" data-i18n="dir_DongBac">Đông Bắc (Cấn)</option>
+          <option value="Đông" data-i18n="dir_Dong">Đông (Chấn)</option>
+          <option value="Đông Nam" data-i18n="dir_DongNam">Đông Nam (Tốn)</option>
+          <option value="Nam" data-i18n="dir_Nam">Nam (Ly)</option>
+          <option value="Tây Nam" data-i18n="dir_TayNam">Tây Nam (Khôn)</option>
+          <option value="Tây" data-i18n="dir_Tay">Tây (Đoài)</option>
+          <option value="Tây Bắc" data-i18n="dir_TayBac">Tây Bắc (Càn)</option>
+        </optgroup>
+        <optgroup label="24 Sơn Hướng" data-i18n-label="grp24Son">
+          <option value="Nhâm">Nhâm (Ren)</option><option value="Tý">Tý (Zi)</option><option value="Quý">Quý (Gui)</option>
+          <option value="Sửu">Sửu (Chou)</option><option value="Cấn">Cấn (Gen)</option><option value="Dần">Dần (Yin)</option>
+          <option value="Giáp">Giáp (Jia)</option><option value="Mão">Mão (Mao)</option><option value="Ất">Ất (Yi)</option>
+          <option value="Thìn">Thìn (Chen)</option><option value="Tốn">Tốn (Xun)</option><option value="Tỵ">Tỵ (Si)</option>
+          <option value="Bính">Bính (Bing)</option><option value="Ngọ">Ngọ (Wu)</option><option value="Đinh">Đinh (Ding)</option>
+          <option value="Mùi">Mùi (Wei)</option><option value="Khôn">Khôn (Kun)</option><option value="Thân">Thân (Shen)</option>
+          <option value="Canh">Canh (Geng)</option><option value="Dậu">Dậu (You)</option><option value="Tân">Tân (Xin)</option>
+          <option value="Tuất">Tuất (Xu)</option><option value="Càn">Càn (Qian)</option><option value="Hợi">Hợi (Hai)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="thangSelect" data-i18n="lblMonth">3. Tháng Âm (Tùy chọn):</label>
+      <select id="thangSelect">
+        <option value="0" data-i18n="optMonthYearOnly">-- Chỉ xem theo Năm --</option>
+        <option value="1" data-i18n="m1">Tháng Giêng (Tháng 1)</option>
+        <option value="2" data-i18n="m2">Tháng Hai (Tháng 2)</option>
+        <option value="3" data-i18n="m3">Tháng Ba (Tháng 3)</option>
+        <option value="4" data-i18n="m4">Tháng Tư (Tháng 4)</option>
+        <option value="5" data-i18n="m5">Tháng Năm (Tháng 5)</option>
+        <option value="6" data-i18n="m6">Tháng Sáu (Tháng 6)</option>
+        <option value="7" data-i18n="m7">Tháng Bảy (Tháng 7)</option>
+        <option value="8" data-i18n="m8">Tháng Tám (Tháng 8)</option>
+        <option value="9" data-i18n="m9">Tháng Chín (Tháng 9)</option>
+        <option value="10" data-i18n="m10">Tháng Mười (Tháng 10)</option>
+        <option value="11" data-i18n="m11">Tháng Một (Tháng 11)</option>
+        <option value="12" data-i18n="m12">Tháng Chạp (Tháng 12)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="nguyenSelect" data-i18n="lblCycle">4. Nguyên (Tam Nguyên Tử Bạch):</label>
+      <select id="nguyenSelect">
+        <option value="Thượng" data-i18n="cycUpper">Thượng Nguyên (Upper Cycle)</option>
+        <option value="Trung" data-i18n="cycMiddle">Trung Nguyên (Middle Cycle)</option>
+        <option value="Hạ" data-i18n="cycLower">Hạ Nguyên (Lower Cycle)</option>
+      </select>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px;">
+    <div class="form-group">
+      <label for="dateInput" data-i18n="lblDate">5. Ngày giờ Dương lịch (tính Tiết Khí, Tam Kỳ &amp; Mộ Long):</label>
+      <input type="datetime-local" id="dateInput">
+    </div>
+    <button onclick="traCuu()" data-i18n="btnAnalyze">🔍 Phân Tích &amp; Tra Cứu Chi Tiết</button>
+  </div>
+</div>
+
+<!-- ADVANCED SCANNER CARD -->
+<div class="card">
+  <h2 data-i18n="secAdvanced">Phân tích nâng cao: Mộ – Long Biến Vận</h2>
+  <p class="note" data-i18n="noteAdvanced">
+    Các tùy chọn này áp dụng cho kết quả Mộ Long (nhập Ngày giờ ở mục 5) và cho nút tìm thời gian. Phương/Sơn lấy từ mục 2, Nguyên lấy từ mục 4.
+  </p>
+  <div class="row">
+    <div class="form-group">
+      <label for="loaiSelect" data-i18n="lblPurpose">Loại dụng sự:</label>
+      <select id="loaiSelect">
+        <option value="all" data-i18n="purpAll">Tất cả (Khai Sơn + Lập Hướng + Tu Phương)</option>
+        <option value="khaiSon" data-i18n="purpKs">Khai Sơn (Động thổ / Khai phá)</option>
+        <option value="lapHuong" data-i18n="purpLh">Lập Hướng (Định hướng nhà / Cửa)</option>
+        <option value="tuPhuong" data-i18n="purpTp">Tu Phương (Sửa chữa phương vị)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="nguongInput" data-i18n="lblThreshold">Ngưỡng bình hòa (% cát):</label>
+      <input type="number" id="nguongInput" value="60" min="0" max="100" inputmode="numeric">
+    </div>
+    <div class="form-group">
+      <label for="namTu" data-i18n="lblFromYear">Từ năm Dương lịch:</label>
+      <input type="number" id="namTu" inputmode="numeric">
+    </div>
+    <div class="form-group">
+      <label for="namDen" data-i18n="lblToYear">Đến năm Dương lịch:</label>
+      <input type="number" id="namDen" inputmode="numeric">
+    </div>
+    <button onclick="quetThoiGian()" data-i18n="btnScanTime">🔎 Tìm thời gian thỏa mãn (1 &amp; 2)</button>
+  </div>
+  <div id="quetResult"></div>
+</div>
+
+<!-- ANALYSIS RESULT CARD -->
+<div id="analysisResult" class="card result-box">
+  <div class="result-header-bar">
+    <h2 data-i18n="secResult">Kết Quả Phân Tích Dụng Sự</h2>
+    <button type="button" class="btn-outline-sm" id="btnCopySummary" onclick="copySummaryResult()" data-i18n="btnCopy">📋 Sao chép tóm tắt</button>
+  </div>
+  <div id="tietKhiBox" class="tietkhi-info" style="display:none;"></div>
+  <div id="analysisContent"></div>
+</div>
+
+<!-- RAW ALMANAC DATA CARD -->
+<div class="card">
+  <div class="nb-header-bar">
+    <h2><span data-i18n="secRawData">Dữ Liệu Gốc Năm:</span> <span id="currentYearName">—</span></h2>
+    <label class="nb-toggle-wrap" title="Toggle Classical Almanac Table">
+      <span data-i18n="lblToggleRaw">📖 Xem Data Niên Biểu</span>
+      <input type="checkbox" id="toggleRawNienBieu" onchange="toggleRawView(this.checked)">
+      <span class="nb-switch"></span>
+      <span class="nb-state-badge" id="rawToggleStateText">OFF</span>
+    </label>
+  </div>
+  <p class="note" id="yearMeta"></p>
+  <div id="detailDataContainer"></div>
+</div>
+
+<!-- FLOATING DOCK -->
+<div class="fab-dock">
+  <div id="floatingModuleRoot"></div>
+  <div class="fab-zoom" role="group" aria-label="Font size">
+    <button type="button" onclick="TraCuuApp.setFont(-1)" aria-label="Decrease font">A−</button>
+    <button type="button" onclick="TraCuuApp.setFont(0)" aria-label="Default font">A</button>
+    <button type="button" onclick="TraCuuApp.setFont(1)" aria-label="Increase font">A+</button>
+  </div>
+</div>
+
+<!-- ===== CORE MODULES ===== -->
+<script src="tietkhi_core.js"></script>
+<script src="mtrachcat.js"></script>
+<script>
+// ====================== BILINGUAL ENGINE (VI / EN) ======================
+var APP_LANG = "vi";
+try {
+  var savedLang = localStorage.getItem("tc_lang");
+  if (savedLang === "en" || savedLang === "vi") APP_LANG = savedLang;
+} catch (e) {}
+
+const I18N_UI = {
+  vi: {
+    heroBadge: "☯ Geomancy · Hiệp Kỷ Biện Phương Thư",
+    heroTitle: "Geomancy — Tra Cứu Niên Biểu & Phương Vị Trạch Cát",
+    heroSub: "Công cụ tra cứu Cát – Hung theo 24 Sơn hướng, Niên biểu 60 Hoa Giáp và Tiết khí dành cho Khai Sơn, Lập Hướng, Tu Phương theo cổ pháp Hiệp Kỷ Biện Phương Thư.",
+    btnGuide: "📖 Hướng dẫn & Giới thiệu DApp (Bấm xem)",
+    heroScope: "✨ Khai Sơn · Lập Hướng · Tu Phương · Mộ Long Biến Vận",
+    secLookup: "Tra cứu Phương vị & Thời điểm",
+    lblYear: "1. Chọn Năm (60 Hoa Giáp):",
+    lblDir: "2. Chọn Phương (8) hoặc Sơn (24):",
+    optDirDefault: "-- Chọn phương hoặc sơn --",
+    grp8Dir: "8 Phương (Bát Quái)",
+    grp24Son: "24 Sơn Hướng",
+    dir_Bac: "Bắc (Khảm)", dir_DongBac: "Đông Bắc (Cấn)", dir_Dong: "Đông (Chấn)", dir_DongNam: "Đông Nam (Tốn)",
+    dir_Nam: "Nam (Ly)", dir_TayNam: "Tây Nam (Khôn)", dir_Tay: "Tây (Đoài)", dir_TayBac: "Tây Bắc (Càn)",
+    lblMonth: "3. Tháng Âm (Tùy chọn):",
+    optMonthYearOnly: "-- Chỉ xem theo Năm --",
+    m1: "Tháng Giêng (Tháng 1)", m2: "Tháng Hai (Tháng 2)", m3: "Tháng Ba (Tháng 3)", m4: "Tháng Tư (Tháng 4)",
+    m5: "Tháng Năm (Tháng 5)", m6: "Tháng Sáu (Tháng 6)", m7: "Tháng Bảy (Tháng 7)", m8: "Tháng Tám (Tháng 8)",
+    m9: "Tháng Chín (Tháng 9)", m10: "Tháng Mười (Tháng 10)", m11: "Tháng Một (Tháng 11)", m12: "Tháng Chạp (Tháng 12)",
+    lblCycle: "4. Nguyên (Tam Nguyên Tử Bạch):",
+    cycUpper: "Thượng Nguyên (Upper Cycle)", cycMiddle: "Trung Nguyên (Middle Cycle)", cycLower: "Hạ Nguyên (Lower Cycle)",
+    lblDate: "5. Ngày giờ Dương lịch (tính Tiết Khí, Tam Kỳ & Mộ Long):",
+    btnAnalyze: "🔍 Phân Tích & Tra Cứu Chi Tiết",
+    secAdvanced: "Phân tích nâng cao: Mộ – Long Biến Vận",
+    noteAdvanced: "Các tùy chọn này áp dụng cho kết quả Mộ Long (nhập Ngày giờ ở mục 5) và cho nút tìm thời gian. Phương/Sơn lấy từ mục 2, Nguyên lấy từ mục 4.",
+    lblPurpose: "Loại dụng sự:",
+    purpAll: "Tất cả (Khai Sơn + Lập Hướng + Tu Phương)",
+    purpKs: "Khai Sơn (Động thổ / Khai phá)",
+    purpLh: "Lập Hướng (Định hướng nhà / Cửa)",
+    purpTp: "Tu Phương (Sửa chữa phương vị)",
+    lblThreshold: "Ngưỡng bình hòa (% cát):",
+    lblFromYear: "Từ năm Dương lịch:",
+    lblToYear: "Đến năm Dương lịch:",
+    btnScanTime: "🔎 Tìm thời gian thỏa mãn (1 & 2)",
+    secResult: "Kết Quả Phân Tích Dụng Sự",
+    btnCopy: "📋 Sao chép tóm tắt",
+    btnCopied: "✅ Đã sao chép!",
+    secRawData: "Dữ Liệu Gốc Năm:",
+    lblToggleRaw: "📖 Xem Data Niên Biểu",
+    piLogin: "Đăng nhập Pi",
+    piLogout: "Đăng xuất"
+  },
+  en: {
+    heroBadge: "☯ Geomancy · Classical Feng Shui Almanac",
+    heroTitle: "Geomancy — Directional & Date Selection Almanac",
+    heroSub: "Classical Feng Shui calculator evaluating auspicious & inauspicious sectors across 24 Mountains, 60 Jiazi cycles, and 24 Solar Terms based on Xieji Bianfang Shu.",
+    btnGuide: "📖 App Guide & Introduction (Read More)",
+    heroScope: "✨ Groundbreaking · Facing · Renovation · Tomb-Dragon Cycles",
+    secLookup: "Sector & Time Analysis",
+    lblYear: "1. Select Year (60 Jiazi Cycle):",
+    lblDir: "2. Select Direction (8) or Mountain (24):",
+    optDirDefault: "-- Select Direction or Mountain --",
+    grp8Dir: "8 Directions (Bagua)",
+    grp24Son: "24 Mountains (24 Sectors)",
+    dir_Bac: "North (Kan)", dir_DongBac: "Northeast (Gen)", dir_Dong: "East (Zhen)", dir_DongNam: "Southeast (Xun)",
+    dir_Nam: "South (Li)", dir_TayNam: "Southwest (Kun)", dir_Tay: "West (Dui)", dir_TayBac: "Northwest (Qian)",
+    lblMonth: "3. Lunar Month (Optional):",
+    optMonthYearOnly: "-- Annual Overview Only --",
+    m1: "1st Lunar Month (Zhengyue)", m2: "2nd Lunar Month", m3: "3rd Lunar Month", m4: "4th Lunar Month",
+    m5: "5th Lunar Month", m6: "6th Lunar Month", m7: "7th Lunar Month", m8: "8th Lunar Month",
+    m9: "9th Lunar Month", m10: "10th Lunar Month", m11: "11th Lunar Month", m12: "12th Lunar Month (Layue)",
+    lblCycle: "4. Period Cycle (Three-Cycle Purple-White):",
+    cycUpper: "Upper Cycle (Shang Yuan)", cycMiddle: "Middle Cycle (Zhong Yuan)", cycLower: "Lower Cycle (Xia Yuan)",
+    lblDate: "5. Gregorian Date & Time (Solar Term, Three Wonders & Mo-Long):",
+    btnAnalyze: "🔍 Analyze & Inspect Details",
+    secAdvanced: "Advanced Analysis: Mo-Long (Tomb-Dragon) Transformation",
+    noteAdvanced: "Applies to Mo-Long evaluation (requires Date/Time in Step 5) and Time Scanner. Uses Sector from Step 2 and Cycle from Step 4.",
+    lblPurpose: "Activity Type:",
+    purpAll: "All Activities (Groundbreaking + Facing + Renovation)",
+    purpKs: "Khai Son (Groundbreaking / Earthwork)",
+    purpLh: "Lap Huong (Facing Alignment / Orientation)",
+    purpTp: "Tu Phuong (Sector Renovation / Repair)",
+    lblThreshold: "Harmony Threshold (% Auspicious):",
+    lblFromYear: "From Gregorian Year:",
+    lblToYear: "To Gregorian Year:",
+    btnScanTime: "🔎 Scan Qualifying Timeframes (1 & 2)",
+    secResult: "Auspiciousness Analysis Result",
+    btnCopy: "📋 Copy Summary",
+    btnCopied: "✅ Copied!",
+    secRawData: "Classical Almanac Data:",
+    lblToggleRaw: "📖 View Raw Almanac",
+    piLogin: "Pi Sign In",
+    piLogout: "Sign Out"
+  }
+};
+
+// Ánh xạ thuật ngữ chuyên ngành Việt -> Anh (giữ chuẩn Hán-Việt/Pinyin + nghĩa)
+const TERM_EN_MAP = {
+  // 8 Hướng & Quái
+  "Bắc": "North", "Đông Bắc": "Northeast", "Đông": "East", "Đông Nam": "Southeast",
+  "Nam": "South", "Tây Nam": "Southwest", "Tây": "West", "Tây Bắc": "Northwest",
+  "Khảm": "Kan (N)", "Cấn": "Gen (NE)", "Chấn": "Zhen (E)", "Tốn": "Xun (SE)",
+  "Ly": "Li (S)", "Khôn": "Kun (SW)", "Đoài": "Dui (W)", "Càn": "Qian (NW)", "Trung": "Center",
+  // Nguyên & Sao Tử Bạch
+  "Thượng": "Upper", "Trung": "Middle", "Hạ": "Lower",
+  "1 bạch": "1-White Star", "6 bạch": "6-White Star", "8 bạch": "8-White Star", "9 tử": "9-Purple Star",
+  // Cát tinh & Thần sát thường gặp
+  "Tuế đức": "Annual Virtue (Sui De)", "Tuế đức hợp": "Annual Virtue Combine", "Tuế chi đức": "Branch Virtue",
+  "Dương quý nhân": "Yang Nobleman", "Âm quý nhân": "Yin Nobleman",
+  "Tuế Lộc": "Annual Prosperity (Sui Lu)", "Tuế Mã": "Annual Sky Horse (Sui Ma)",
+  "Tấu thư": "Memorial Star (Zou Shu)", "Bác sĩ": "Scholar Star (Bo Shi)",
+  "Tham lang": "Tan Lang (1st Star)", "Cự Môn": "Ju Men (2nd Star)",
+  "Vũ khúc": "Wu Qu (6th Star)", "Văn khúc": "Wen Qu (4th Star)",
+  "Trước phương tam hợp": "Before Three-Harmony Sector", "Sau phương tam hợp": "After Three-Harmony Sector",
+  "Thần hậu": "Shen Hou", "Công tào": "Gong Cao", "Thiên cương": "Tian Gang",
+  "Thắng quang": "Sheng Guang", "Truyền tống": "Chuan Song", "Truyền tổng": "Chuan Song", "Hà khôi": "He Kui",
+  "Thái tuế": "Grand Duke (Tai Sui)", "Tuế phá": "Year Breaker (Sui Po)", "Tam sát": "Three Killings (San Sha)",
+  "Niên khắc sơn gia": "Annual Mountain Clash", "Âm phủ Thái tuế": "Yin-Realm Grand Duke",
+  "Nguyệt phá": "Month Breaker", "Tuần sơn La hầu": "Patrolling Rahu",
+  "Lục hại": "Six Harms", "Tử phù": "Death Talisman", "Cứu thoái": "Retreat Star",
+  "Thiên đức": "Heavenly Virtue", "Nguyệt đức": "Monthly Virtue", "Thiên đức hợp": "Heavenly Virtue Combine",
+  "Nguyệt đức hợp": "Monthly Virtue Combine", "Nguyệt không": "Monthly Void",
+  "Thiên giải": "Heavenly Relief", "Địa giải": "Earthly Relief",
+  "Hoàng Đạo": "Yellow Path (Auspicious)", "Thông Thiên": "Heaven-Connecting", "Tẩu Mã": "Galloping Horse",
+  "Tứ Lợi": "Four Benefits", "Tử Bạch": "Purple-White", "Tam Kỳ": "Three Wonders"
+};
+
+function trTerm(str) {
+  if (APP_LANG !== "en" || !str) return str;
+  var out = String(str);
+  Object.keys(TERM_EN_MAP).forEach(function (viKey) {
+    if (out.indexOf(viKey) !== -1) {
+      out = out.split(viKey).join(TERM_EN_MAP[viKey]);
+    }
+  });
+  return out;
+}
+
+function applyLanguageUi() {
+  var dict = I18N_UI[APP_LANG] || I18N_UI.vi;
+  document.documentElement.lang = APP_LANG;
+
+  var btnVi = document.getElementById("btnLangVi");
+  var btnEn = document.getElementById("btnLangEn");
+  if (btnVi) btnVi.classList.toggle("active", APP_LANG === "vi");
+  if (btnEn) btnEn.classList.toggle("active", APP_LANG === "en");
+
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n-label");
+    if (dict[key]) el.setAttribute("label", dict[key]);
+  });
+
+  var loginBtn = document.getElementById("piLoginBtn");
+  var logoutBtn = document.getElementById("piLogoutBtn");
+  if (loginBtn) loginBtn.textContent = dict.piLogin;
+  if (logoutBtn) logoutBtn.textContent = dict.piLogout;
+
+  // Cập nhật lại dropdown năm & kết quả nếu đang hiển thị
+  if (TraCuuApp && TraCuuApp.ready) {
+    var curYear = document.getElementById("yearSelect").value;
+    initYearDropdown(curYear);
+    if (document.getElementById("analysisResult").style.display === "block") {
+      traCuu(true);
+    }
+  }
+}
+
+function setAppLang(lang) {
+  if (lang !== "vi" && lang !== "en") return;
+  APP_LANG = lang;
+  try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+  applyLanguageUi();
+}
+
+// ====================== CỠ CHỮ (người mắt kém) ======================
+var TraCuuApp = (function () {
+  var MIN = 13, MAX = 26, DEF = 16, cur = DEF;
+  function apply() { document.documentElement.style.setProperty("--fs", cur + "px"); }
+  try { var s = parseInt(localStorage.getItem("tc_fs"), 10); if (s >= MIN && s <= MAX) cur = s; } catch (e) {}
+  apply();
+  return {
+    setFont: function (d) {
+      cur = d === 0 ? DEF : Math.min(MAX, Math.max(MIN, cur + d * 2));
+      apply();
+      try { localStorage.setItem("tc_fs", cur); } catch (e) {}
+    },
+    getLang: function () { return APP_LANG; },
+    ready: false
+  };
+})();
+
+// ====================== PI NETWORK AUTH (APP STUDIO) ======================
+const PI_APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
+let piSessionToken = null;
+let piVerifiedUser = null;
+let piSdkInitialized = false;
+
+function updatePiAuthUi(statusText, isAuthenticated) {
+  const statusEl = document.getElementById("piAuthStatus");
+  const dotEl = document.getElementById("piStatusDot");
+  const loginBtn = document.getElementById("piLoginBtn");
+  const logoutBtn = document.getElementById("piLogoutBtn");
+  if (statusEl) statusEl.textContent = statusText;
+  if (dotEl) dotEl.classList.toggle("ok", !!isAuthenticated);
+  if (loginBtn) loginBtn.style.display = isAuthenticated ? "none" : "inline-block";
+  if (logoutBtn) logoutBtn.style.display = isAuthenticated ? "inline-block" : "none";
+}
+function onIncompletePaymentFound(payment) {
+  console.warn("Incomplete Pi payment:", payment);
+}
+async function initPiSdkOnce() {
+  if (piSdkInitialized) return true;
+  if (!window.Pi || typeof window.Pi.init !== "function") {
+    updatePiAuthUi(
+      APP_LANG === "en"
+        ? "Pi SDK: Web Mode (Open in Pi Browser to sign in)"
+        : "Pi Network: Chế độ Web (Mở trong Pi Browser để xác thực)",
+      false
+    );
+    return false;
+  }
+  await window.Pi.init({ version: "2.0" });
+  piSdkInitialized = true;
+  return true;
+}
+async function exchangePiAccessToken(accessToken) {
+  const res = await fetch(PI_APP_STUDIO_LOGIN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ accessToken })
+  });
+  if (!res.ok) {
+    throw new Error("App Studio HTTP " + res.status);
+  }
+  const data = await res.json();
+  if (!data || !data.sessionToken || !data.user) {
+    throw new Error("Missing sessionToken");
+  }
+  piSessionToken = data.sessionToken;
+  piVerifiedUser = { uid: data.user.uid, username: data.user.username };
+  return piVerifiedUser;
+}
+async function signInWithPi() {
+  try {
+    updatePiAuthUi(APP_LANG === "en" ? "Pi Network: Connecting..." : "Pi Network: Đang kết nối...", false);
+    const ready = await initPiSdkOnce();
+    if (!ready || typeof window.Pi.authenticate !== "function") return;
+    const authResult = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+    const accessToken = authResult && authResult.accessToken;
+    if (!accessToken) throw new Error("No accessToken");
+    const verifiedUser = await exchangePiAccessToken(accessToken);
+    updatePiAuthUi("Pi: @" + verifiedUser.username, true);
+  } catch (err) {
+    piSessionToken = null;
+    piVerifiedUser = null;
+    updatePiAuthUi("Pi: " + (err && err.message ? err.message : (APP_LANG === "en" ? "Not signed in" : "Chưa đăng nhập")), false);
+  }
+}
+function signOutPi() {
+  piSessionToken = null;
+  piVerifiedUser = null;
+  updatePiAuthUi(APP_LANG === "en" ? "Pi: Signed out" : "Pi: Đã đăng xuất", false);
+}
+
+// Tự động điền ngày giờ hiện tại để Pioneer bấm tra cứu ngay
+function prefillCurrentDateTime() {
+  var inp = document.getElementById("dateInput");
+  if (!inp || inp.value) return;
+  var now = new Date();
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  inp.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":" + pad(now.getMinutes());
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+  applyLanguageUi();
+  initRawToggleState();
+  prefillCurrentDateTime();
+  signInWithPi();
+});
+
+// ====================== BẢNG QUY ĐỔI ======================
+const phuongToSon = {
+  "Bắc": ["Nhâm", "Tý", "Quý"], "Đông Bắc": ["Sửu", "Cấn", "Dần"], "Đông": ["Giáp", "Mão", "Ất"],
+  "Đông Nam": ["Thìn", "Tốn", "Tỵ"], "Nam": ["Bính", "Ngọ", "Đinh"], "Tây Nam": ["Mùi", "Khôn", "Thân"],
+  "Tây": ["Canh", "Dậu", "Tân"], "Tây Bắc": ["Tuất", "Càn", "Hợi"]
+};
+const quaiToSon = {
+  "Khảm": ["Nhâm", "Tý", "Quý"], "Cấn": ["Sửu", "Cấn", "Dần"], "Chấn": ["Giáp", "Mão", "Ất"],
+  "Tốn": ["Thìn", "Tốn", "Tỵ"], "Ly": ["Bính", "Ngọ", "Đinh"], "Khôn": ["Mùi", "Khôn", "Thân"],
+  "Đoài": ["Canh", "Dậu", "Tân"], "Càn": ["Tuất", "Càn", "Hợi"], "Trung": ["Trung"]
+};
+const tietKhiToTamKyKey = {
+  "lapxuan": "Lập Xuân", "vuthuy": "Lập Xuân", "kinhtrap": "Lập Xuân",
+  "xuanphan": "Xuân Phân", "thanhminh": "Xuân Phân", "cocvu": "Xuân Phân",
+  "lapha": "Lập Hạ", "tieuman": "Lập Hạ", "mangchung": "Lập Hạ",
+  "hachi": "Hạ Chí", "tieuthu": "Hạ Chí", "daithu": "Hạ Chí",
+  "lapthu": "Lập Thu", "xuthu": "Lập Thu", "bachlo": "Lập Thu",
+  "thuphan": "Thu Phân", "hanlo": "Thu Phân", "suonggiang": "Thu Phân",
+  "lapdong": "Lập Đông", "tieutuyet": "Lập Đông", "daituyet": "Lập Đông",
+  "dongchi": "Đông Chí", "tieuhan": "Đông Chí", "daihan": "Đông Chí"
+};
+
+// ====================== DỮ LIỆU NĂM: nạp từ nienbieu.html ======================
+var yearData = {};
+
+async function loadNienBieu() {
+  try {
+    var res = await fetch("nienbieu.html", { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var txt = await res.text();
+    var doc = new DOMParser().parseFromString(txt, "text/html");
+    var code = Array.prototype.map.call(doc.querySelectorAll("script:not([src])"), function (s) { return s.textContent; }).join("\n");
+    var el = document.createElement("script");
+    el.textContent = code;
+    document.head.appendChild(el);
+    el.remove();
+    if (window.NIENBIEU && typeof window.NIENBIEU === "object") yearData = window.NIENBIEU;
+    else throw new Error("nienbieu.html missing window.NIENBIEU");
+  } catch (err) {
+    document.getElementById("detailDataContainer").innerHTML =
+      '<div class="empty-notice">⚠️ ' + (APP_LANG === "en" ? "Unable to load <code>nienbieu.html</code>: " : "Không nạp được <code>nienbieu.html</code>: ") +
+      (err && err.message ? err.message : err) + '</div>';
+  }
+  initYearDropdown();
+  TraCuuApp.ready = true;
+  document.dispatchEvent(new CustomEvent("nienbieu:ready"));
+}
+
+// ====================== HÀM HỖ TRỢ ======================
+const CAN = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+function normalizeText(str) {
+  if (!str) return "";
+  return str.toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\s+/g, "");
+}
+function matchSon(dataStr, targetSon) {
+  if (!dataStr || !targetSon) return false;
+  var tokens = dataStr.toString().split(/[\s,]+/).map(function (t) { return t.trim(); }).filter(Boolean);
+  for (var i = 0; i < tokens.length; i++) {
+    var token = tokens[i];
+    if (token === targetSon) return true;
+    if (quaiToSon[token] && quaiToSon[token].indexOf(targetSon) !== -1) return true;
+  }
+  return false;
+}
+function getSons(huong) { return phuongToSon[huong] ? phuongToSon[huong] : [huong]; }
+function tagsHtml(arr, cls, prefix) {
+  return arr.map(function (x) {
+    return '<span class="tag ' + cls + '">' + (prefix || '') + trTerm(x) + '</span>';
+  }).join('');
+}
+function get12CatSonGuide(obj) {
+  if (!obj) return "";
+  for (var key in obj) { if (key.toLowerCase().indexOf("12 cát sơn") !== -1) return obj[key]; }
+  return "";
+}
+function resolveTamKyInfo(d, currentTietKhiName) {
+  if (!currentTietKhiName || !d || !d.thangCat || !d.thangCat["Tam Kỳ"]) return null;
+  var normTk = normalizeText(currentTietKhiName);
+  var tamKyKey = tietKhiToTamKyKey[normTk] || null;
+  if (!tamKyKey) return null;
+  var tkTable = d.thangCat["Tam Kỳ"], mapObj = null;
+  for (var key in tkTable) {
+    if (normalizeText(key) === normalizeText(tamKyKey)) { mapObj = tkTable[key]; break; }
+  }
+  if (!mapObj) return null;
+  return { tietGoc: tamKyKey, tietThucTe: currentTietKhiName, map: mapObj };
+}
+function getYearCanChi(year) {
+  var idx = (year - 4) % 60;
+  if (idx < 0) idx += 60;
+  return CAN[idx % 10] + " " + CHI[idx % 12];
+}
+function getHourChi(date) {
+  var h = date.getHours(), m = date.getMinutes();
+  var totalMin = h * 60 + m;
+  if (totalMin >= 23 * 60 || totalMin < 1 * 60) return CHI[0];
+  var idx = Math.floor(((totalMin - 60) / 120) + 1) % 12;
+  return CHI[idx];
+}
+function getDayCanChiApprox(date) {
+  var y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+  if (m <= 2) { y--; m += 12; }
+  var A = Math.floor(y / 100);
+  var B = 2 - A + Math.floor(A / 4);
+  var JD = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  var canIdx = Math.floor(JD + 9.5) % 10;
+  var chiIdx = Math.floor(JD + 1.5) % 12;
+  if (canIdx < 0) canIdx += 10;
+  if (chiIdx < 0) chiIdx += 12;
+  return CAN[canIdx] + " " + CHI[chiIdx];
+}
+function getCanChiInfo(date) {
+  if (!date || isNaN(date.getTime())) return null;
+  var y = date.getFullYear();
+  return { nam: getYearCanChi(y), thang: "(cần tháng âm lịch để tính chính xác)", ngay: getDayCanChiApprox(date), gio: getHourChi(date), gioFull: null };
+}
+function checkHungWithTietKhi(hungStr, son, currentTietKhiName) {
+  if (!hungStr) return { applies: false, reason: "" };
+  if (matchSon(hungStr, son)) return { applies: true, reason: APP_LANG === "en" ? "Applies per annual table" : "Áp dụng theo dữ liệu năm" };
+  var re = /Sau\s+([^\s:]+(?:\s+[^\s:]+)?)\s*khắc\s*:\s*([^.\n]+)/i;
+  var m = hungStr.match(re);
+  if (m) {
+    var tietTrigger = m[1].trim(), afterList = m[2].trim(), isAfter = false;
+    if (currentTietKhiName) {
+      if (normalizeText(currentTietKhiName).indexOf(normalizeText(tietTrigger)) !== -1) isAfter = true;
+    }
+    if (isAfter && matchSon(afterList, son)) {
+      return {
+        applies: true,
+        reason: APP_LANG === "en"
+          ? "After " + tietTrigger + " → Annual Mountain Clash applies"
+          : "Đã vào tiết " + tietTrigger + " → áp dụng Niên khắc sơn gia cho sơn này"
+      };
+    }
+    return {
+      applies: false,
+      reason: APP_LANG === "en"
+        ? "Before " + tietTrigger + " (no clash yet)"
+        : "Chưa đến tiết " + tietTrigger + " nên chưa khắc"
+    };
+  }
+  return { applies: false, reason: "" };
+}
+
+// ===== PHÂN TÍCH THEO MỘT SƠN =====
+function analyzeSonCore(d, son, thang, nguyen, tamKyInfo, currentTietKhiName) {
+  var thangNames = ["", "Giêng", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Một", "Chạp"];
+  var r = {
+    khaiSon: { cat: [], hung: [] }, lapHuong: { cat: [], hung: [] },
+    tuPhuong: { cat: [], hung: [] }, chung: { cat: [], hung: [], info: [] }
+  };
+  var k, e;
+  for (k in (d.cat || {})) if (matchSon(d.cat[k], son)) r.chung.cat.push(k);
+  for (k in (d.caiSonHoangDao || {})) if (matchSon(d.caiSonHoangDao[k], son)) r.chung.cat.push("[Hoàng Đạo] " + k);
+  if (tamKyInfo) {
+    for (var kyCan in tamKyInfo.map) {
+      var kyQuai = tamKyInfo.map[kyCan];
+      if (matchSon(kyQuai, son)) {
+        r.chung.cat.push("[Tam Kỳ " + tamKyInfo.tietGoc + "] " + kyCan + " Kỳ (" + kyQuai + ")");
+        r.chung.info.push(
+          APP_LANG === "en"
+            ? "✨ Sector gains <strong>Three Wonders " + kyCan + "</strong> (" + trTerm(kyQuai) + ") in <strong>" + tamKyInfo.tietThucTe + "</strong>"
+            : "✨ Sơn/Phương này đắc <strong>Tam Kỳ " + kyCan + "</strong> (phương " + kyQuai + ") trong tiết <strong>" + tamKyInfo.tietThucTe + "</strong>"
+        );
+      }
+    }
+  }
+  var hitThongThien = [];
+  for (k in (d.thongThienKhieu || {})) {
+    if (k.toLowerCase().indexOf("12 cát sơn") !== -1) continue;
+    if (matchSon(d.thongThienKhieu[k], son)) { r.chung.cat.push("[Thông Thiên] " + k); hitThongThien.push(k); }
+  }
+  if (hitThongThien.length > 0) {
+    var listCatTT = get12CatSonGuide(d.thongThienKhieu);
+    if (listCatTT) {
+      r.chung.info.push(
+        APP_LANG === "en"
+          ? "✓ Auspicious Mountain <strong>" + son + "</strong> belongs to Heaven-Connecting (" + trTerm(hitThongThien.join(", ")) + ") → Prefer Year/Month/Day/Hour in: <strong>" + listCatTT + "</strong>"
+          : "✓ Cát sơn <strong>" + son + "</strong> thuộc Thông Thiên Khiếu (" + hitThongThien.join(", ") + ") → Nên dùng năm / tháng / ngày / giờ thuộc: <strong>" + listCatTT + "</strong>"
+      );
+    }
+  }
+  var hitTauMa = [];
+  for (k in (d.tauMaLucNham || {})) {
+    if (k.toLowerCase().indexOf("12 cát sơn") !== -1) continue;
+    if (matchSon(d.tauMaLucNham[k], son)) { r.chung.cat.push("[Tẩu Mã] " + k); hitTauMa.push(k); }
+  }
+  if (hitTauMa.length > 0) {
+    var listCatTM = get12CatSonGuide(d.tauMaLucNham);
+    if (listCatTM) {
+      r.chung.info.push(
+        APP_LANG === "en"
+          ? "✓ Auspicious Mountain <strong>" + son + "</strong> belongs to Galloping Horse Liu Ren (" + trTerm(hitTauMa.join(", ")) + ") → Prefer Year/Month/Day/Hour in: <strong>" + listCatTM + "</strong>"
+          : "✓ Cát sơn <strong>" + son + "</strong> thuộc Tẩu Mã Lục Nhâm (" + hitTauMa.join(", ") + ") → Nên dùng năm / tháng / ngày / giờ thuộc: <strong>" + listCatTM + "</strong>"
+      );
+    }
+  }
+  for (k in (d.tuLoiTamNguyen || {})) if (matchSon(d.tuLoiTamNguyen[k], son)) r.chung.cat.push("[Tứ Lợi] " + k);
+  if (d.tamNguyenTuBach && d.tamNguyenTuBach[nguyen]) {
+    e = d.tamNguyenTuBach[nguyen];
+    for (k in e) if (matchSon(e[k], son)) r.chung.cat.push("[Tử Bạch " + nguyen + "] " + k);
+  }
+  var h = d.hung || {};
+  for (k in (h.chung || {})) if (matchSon(h.chung[k], son)) r.chung.hung.push(k);
+  for (k in (h.khaiSonHung || {})) {
+    var hungVal = h.khaiSonHung[k];
+    if (k === "Niên khắc sơn gia") {
+      var chk = checkHungWithTietKhi(hungVal, son, currentTietKhiName);
+      if (chk.applies) r.khaiSon.hung.push(k + (chk.reason ? " (" + chk.reason + ")" : ""));
+      else if (chk.reason && currentTietKhiName) r.chung.info.push("ℹ️ " + trTerm("Niên khắc sơn gia") + ": " + chk.reason);
+    } else {
+      if (matchSon(hungVal, son)) r.khaiSon.hung.push(k);
+    }
+  }
+  for (k in (h.lapHuongHung || {})) if (matchSon(h.lapHuongHung[k], son)) r.lapHuong.hung.push(k);
+  for (k in (h.tuPhuongHung || {})) if (matchSon(h.tuPhuongHung[k], son)) r.tuPhuong.hung.push(k);
+  if (thang >= 1 && thang <= 12) {
+    var idx = thang - 1;
+    var suffix = APP_LANG === "en" ? " (M." + thang + ")" : " (T. " + thangNames[thang] + ")";
+    if (d.thangCat) {
+      for (k in d.thangCat) {
+        var arr = d.thangCat[k];
+        if (Array.isArray(arr) && arr[idx] && matchSon(arr[idx], son)) r.chung.cat.push(k + suffix);
+      }
+    }
+    if (d.khaiSonHungThang) {
+      for (k in d.khaiSonHungThang) {
+        var a1 = d.khaiSonHungThang[k];
+        if (Array.isArray(a1) && a1[idx] && matchSon(a1[idx], son)) r.khaiSon.hung.push(k + suffix);
+      }
+    }
+    if (d.tuPhuongHungThang) {
+      for (k in d.tuPhuongHungThang) {
+        var a2 = d.tuPhuongHungThang[k];
+        if (Array.isArray(a2) && a2[idx] && matchSon(a2[idx], son)) r.tuPhuong.hung.push(k + suffix);
+      }
+    }
+  }
+  return r;
+}
+
+// ====================== TRA CỨU CHÍNH ======================
+function traCuu(silentScroll) {
+  var yearKey = document.getElementById("yearSelect").value;
+  var d = yearData[yearKey];
+  if (!d || d.status === "input here") {
+    alert(APP_LANG === "en" ? ("Data for year " + (d ? d.name : "") + " is not yet available!") : ("Năm " + (d ? d.name : "") + " chưa có dữ liệu!"));
+    return;
+  }
+  var huong = document.getElementById("huongSelect").value;
+  var thang = parseInt(document.getElementById("thangSelect").value, 10) || 0;
+  var nguyen = document.getElementById("nguyenSelect").value;
+  if (!huong) {
+    alert(APP_LANG === "en" ? "Please select a Direction or Mountain first!" : "Vui lòng chọn Phương hoặc Sơn!");
+    return;
+  }
+  var sons = getSons(huong);
+  var thangNames = ["", "Giêng", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Một", "Chạp"];
+  var dateInput = document.getElementById("dateInput").value;
+  var tkBox = document.getElementById("tietKhiBox");
+  tkBox.style.display = "none";
+  var currentTietKhiName = null;
+  var canChiInfo = null;
+  if (dateInput) {
+    if (typeof getTietKhi === "function") {
+      try {
+        var inputDate = new Date(dateInput);
+        var tk = getTietKhi(inputDate);
+        currentTietKhiName = typeof tk === "string" ? tk : (tk && (tk.name || tk.ten || tk.tietKhi)) || null;
+        canChiInfo = getCanChiInfo(inputDate);
+        var htmlTk = (APP_LANG === "en" ? "<strong>Solar Term (Tiết Khí):</strong> " : "<strong>Tiết Khí thời điểm nhập:</strong> ") + (currentTietKhiName || (APP_LANG === "en" ? "Unknown" : "Không xác định"));
+        if (tk && tk.start) htmlTk += (APP_LANG === "en" ? " (starts " : " (bắt đầu từ ") + tk.start + ")";
+        if (tk && tk.next) htmlTk += " &nbsp;|&nbsp; <strong>" + (APP_LANG === "en" ? "Next Term:" : "Tiết kế tiếp:") + "</strong> " + (tk.next.name || tk.next);
+        if (canChiInfo) {
+          htmlTk += "<br><strong>" + (APP_LANG === "en" ? "Date Pillars (Can-Chi):" : "Can Chi thời điểm nhập liệu:") + "</strong> ";
+          htmlTk += (APP_LANG === "en" ? "Year " : "Năm ") + "<span class='tag tag-info'>" + canChiInfo.nam + "</span> ";
+          htmlTk += (APP_LANG === "en" ? "Day " : "Ngày ") + "<span class='tag tag-info'>" + canChiInfo.ngay + "</span> ";
+          htmlTk += (APP_LANG === "en" ? "Hour " : "Giờ ") + "<span class='tag tag-info'>" + canChiInfo.gio + "</span> ";
+        }
+        tkBox.innerHTML = htmlTk;
+        tkBox.style.display = "block";
+      } catch (e) {
+        console.warn("Solar Term / Can Chi error:", e);
+      }
+    } else {
+      tkBox.innerHTML = APP_LANG === "en"
+        ? "⚠️ <code>getTietKhi()</code> not found — check <code>tietkhi_core.js</code>."
+        : "⚠️ Không tìm thấy hàm <code>getTietKhi()</code> — kiểm tra lại file <code>tietkhi_core.js</code>.";
+      tkBox.style.display = "block";
+    }
+  }
+  var tamKyInfo = resolveTamKyInfo(d, currentTietKhiName);
+  var html = "<p><strong>" + (APP_LANG === "en" ? "Year:" : "Năm:") + "</strong> " + d.name +
+    " &nbsp;|&nbsp; <strong>" + (APP_LANG === "en" ? "Target:" : "Đối tượng:") + "</strong> " + trTerm(huong) + " (" + sons.join(" - ") + ")" +
+    (thang > 0 ? " &nbsp;|&nbsp; <strong>" + (APP_LANG === "en" ? "Month:" : "Tháng:") + "</strong> " + (APP_LANG === "en" ? ("M." + thang) : thangNames[thang]) : "") +
+    " &nbsp;|&nbsp; <strong>" + (APP_LANG === "en" ? "Cycle:" : "Nguyên:") + "</strong> " + trTerm(nguyen) + "</p>";
+
+  var nk = (d.hung && d.hung.khaiSonHung && d.hung.khaiSonHung["Niên khắc sơn gia"]) || (APP_LANG === "en" ? "No data" : "Không có dữ liệu");
+  html += '<div class="nien-khac-banner"><strong>📌 ' + (APP_LANG === "en" ? "Annual Mountain Clash (" + d.name + "):" : "Niên Khắc Sơn Gia năm " + d.name + ":") + '</strong> ' + trTerm(nk) + '</div>';
+
+  if (tamKyInfo) {
+    var matchedTamKy = [];
+    for (var kyCan in tamKyInfo.map) {
+      var kyQuai = tamKyInfo.map[kyCan];
+      var isHitHuong = sons.some(function (s) { return matchSon(kyQuai, s); });
+      if (isHitHuong) {
+        matchedTamKy.push(
+          APP_LANG === "en"
+            ? "<strong>Three Wonders " + kyCan + "</strong> in <strong>" + trTerm(kyQuai) + "</strong>"
+            : "<strong>Tam Kỳ " + kyCan + "</strong> đóng tại phương <strong>" + kyQuai + "</strong>"
+        );
+      }
+    }
+    var allKyStr = Object.keys(tamKyInfo.map).map(function (c) { return c + " → " + trTerm(tamKyInfo.map[c]); }).join(" | ");
+    if (matchedTamKy.length > 0) {
+      html += '<div class="tamky-banner"><strong>✨ ' +
+        (APP_LANG === "en"
+          ? 'THREE WONDERS ACTIVATED (' + tamKyInfo.tietThucTe + '):</strong> ' + matchedTamKy.join("; ") + ' matches your selected sector! <br><span class="note">(Full ' + tamKyInfo.tietGoc + ' chart: ' + allKyStr + ')</span></div>'
+          : 'ĐẮC TAM KỲ (Tiết ' + tamKyInfo.tietThucTe + ' — mốc ' + tamKyInfo.tietGoc + '):</strong> ' + matchedTamKy.join("; ") + ' trùng với phương/sơn đang chọn! <br><span class="note">(Toàn cục tiết ' + tamKyInfo.tietGoc + ': ' + allKyStr + ')</span></div>');
+    } else {
+      html += '<div class="nien-khac-banner" style="background:#f8fafc;border-left-color:#64748b;color:#334155;"><strong>ℹ️ ' +
+        (APP_LANG === "en"
+          ? 'Three Wonders (' + tamKyInfo.tietThucTe + '):</strong> ' + allKyStr + ' <em>(Not in selected sector)</em></div>'
+          : 'Tam Kỳ tiết ' + tamKyInfo.tietThucTe + ' (mốc ' + tamKyInfo.tietGoc + '):</strong> ' + allKyStr + ' <em>(Không đóng tại phương/sơn đang chọn)</em></div>');
+    }
+  } else if (!dateInput) {
+    html += '<div class="nien-khac-banner" style="background:#f8fafc;border-left-color:#94a3b8;color:#475569;">ℹ️ ' +
+      (APP_LANG === "en"
+        ? 'Enter <strong>Date &amp; Time (Step 5)</strong> to evaluate <strong>Three Wonders (Tam Kỳ)</strong> by Solar Term.'
+        : 'Muốn xét <strong>Tam Kỳ</strong>, vui lòng nhập thêm <strong>Ngày giờ (mục 5)</strong> để đối chiếu Tiết Khí.') + '</div>';
+  }
+
+  function analyzeSon(son) { return analyzeSonCore(d, son, thang, nguyen, tamKyInfo, currentTietKhiName); }
+  function block(cls, title, obj, hungLabel) {
+    var noCat = APP_LANG === "en" ? "No specific auspicious stars" : "Không có cát đặc biệt";
+    var noHung = APP_LANG === "en" ? ("✓ No " + hungLabel + " afflictions") : ("✓ Không phạm hung " + hungLabel);
+    return '<div class="section-box ' + cls + '"><h4>🔹 ' + title + '</h4>' +
+      '<div>' + (obj.cat.length ? tagsHtml(obj.cat, "tag-cat") : "<span class='note'>" + noCat + "</span>") + '</div>' +
+      '<div style="margin-top:6px">' + (obj.hung.length ? tagsHtml(obj.hung, "tag-hung", "⛔ ") : "<span class='good'>" + noHung + "</span>") + '</div></div>';
+  }
+  sons.forEach(function (son) {
+    var r = analyzeSon(son);
+    html += '<div class="section-box"><h3>' + (APP_LANG === "en" ? "Mountain / Sector:" : "Sơn / Phương:") + ' <strong>' + son + '</strong></h3>';
+    html += block("ks", APP_LANG === "en" ? "Khai Son (Groundbreaking)" : "Khai Sơn", r.khaiSon, APP_LANG === "en" ? "Groundbreaking" : "Khai Sơn");
+    html += block("lh", APP_LANG === "en" ? "Lap Huong (Facing Alignment)" : "Lập Hướng", r.lapHuong, APP_LANG === "en" ? "Facing" : "Lập Hướng");
+    html += block("tp", APP_LANG === "en" ? "Tu Phuong (Sector Renovation)" : "Tu Phương", r.tuPhuong, APP_LANG === "en" ? "Renovation" : "Tu Phương");
+    html += '<div style="margin-top:10px"><strong>' +
+      (APP_LANG === "en"
+        ? "General Auspicious / Purple-White / Yellow Path / Heaven-Connecting / Galloping Horse / Three Wonders / Four Benefits:"
+        : "Cát chung / Tử Bạch / Hoàng Đạo / Thông Thiên / Tẩu Mã / Tam Kỳ / Tứ Lợi:") +
+      '</strong><br>' +
+      (r.chung.cat.length ? tagsHtml(r.chung.cat, "tag-cat") : "<span class='note'>" + (APP_LANG === "en" ? "None" : "Không có") + "</span>") +
+      (r.chung.info.length ? "<br>" + tagsHtml(r.chung.info, "tag-info") : "") +
+      (r.chung.hung.length ? "<br><strong>" + (APP_LANG === "en" ? "General Afflictions:" : "Hung chung:") + "</strong> " + tagsHtml(r.chung.hung, "tag-hung", "⛔ ") : "") +
+      '</div>' + mlBlock(son, r) + '</div>';
+  });
+  document.getElementById("analysisContent").innerHTML = html;
+  var box = document.getElementById("analysisResult");
+  box.style.display = "block";
+  if (!silentScroll) box.scrollIntoView({ behavior: "smooth" });
+}
+
+function copySummaryResult() {
+  var el = document.getElementById("analysisContent");
+  if (!el) return;
+  var text = "=== GEOMANCY (XIEJI BIANFANG SHU) ===\n" + el.innerText.replace(/\n{3,}/g, "\n\n").trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      var btn = document.getElementById("btnCopySummary");
+      if (btn) {
+        btn.textContent = I18N_UI[APP_LANG].btnCopied;
+        setTimeout(function () { btn.textContent = I18N_UI[APP_LANG].btnCopy; }, 2000);
+      }
+    });
+  }
+}
+
+// ====================== v4: MỘ LONG + CHẤM ĐIỂM + TÌM THỜI GIAN ======================
+var HUNG_NANG = ["Thái tuế", "Tuế phá", "Tam sát", "Niên khắc sơn gia", "Nguyệt phá", "Tuần sơn La hầu"];
+var MUC_DIEM = { DAC_BIET_CAT: 3, DAI_CAT: 2, CAT: 1, TIEU_HUNG: -1, DAI_HUNG: -3 };
+function laHungNang(t) { return HUNG_NANG.some(function (h) { return t.indexOf(h) !== -1; }); }
+function diemFeature1(r, loai) {
+  var ds = r.chung.hung.slice(), hung = 0, nang = [];
+  ["khaiSon", "lapHuong", "tuPhuong"].forEach(function (k) { if (loai === "all" || loai === k) ds = ds.concat(r[k].hung); });
+  ds.forEach(function (t) { if (laHungNang(t)) { hung += 3; nang.push(t); } else hung += 1; });
+  return { cat: r.chung.cat.length, hung: hung, nang: nang };
+}
+function diemMoLong(trus) {
+  var cat = 0, hung = 0, nang = [];
+  trus.forEach(function (t) {
+    var p = MUC_DIEM[t.muc];
+    if (p > 0) cat += p; else { hung -= p; if (t.muc === "DAI_HUNG") nang.push((APP_LANG === "en" ? "Clashes Tomb-Dragon (" : "Khắc Mộ vận (trụ ") + t.tru + ")"); }
+  });
+  return { cat: cat, hung: hung, nang: nang };
+}
+function gop(a, b) { return { cat: a.cat + b.cat, hung: a.hung + b.hung, nang: a.nang.concat(b.nang) }; }
+function ketLuan(x, nguong) {
+  var t = x.cat + x.hung, p = t === 0 ? 100 : Math.round(100 * x.cat / t);
+  if (x.nang.length) {
+    return {
+      good: false, cls: "warning", p: p,
+      txt: APP_LANG === "en" ? "⛔ Major affliction present – avoid if possible" : "⛔ Có hung sát nặng – nên tránh nếu có thể"
+    };
+  }
+  if (p >= nguong) {
+    return {
+      good: true, cls: "good", p: p,
+      txt: APP_LANG === "en" ? "✅ Favorable & Harmonious" : "✅ Ổn thỏa – bình hòa"
+    };
+  }
+  return {
+    good: false, cls: "warning", p: p,
+    txt: APP_LANG === "en" ? "⚠️ Inauspicious outweighs threshold" : "⚠️ Hung nhiều hơn mức bình hòa"
+  };
+}
+function boxKetLuan(tieuDe, x, nguong) {
+  var k = ketLuan(x, nguong);
+  var ratioLbl = APP_LANG === "en" ? ("Auspicious ≈ " + k.p + "% / Inauspicious ≈ " + (100 - k.p) + "%") : ("Cát ≈ " + k.p + "% / Hung ≈ " + (100 - k.p) + "%");
+  return '<div class="ratio"><strong>' + tieuDe + '</strong><br><span class="' + k.cls + '">' + k.txt + '</span> — ' + ratioLbl +
+    (x.nang.length ? '<br>' + tagsHtml(x.nang, "tag-hung", "⛔ ") : '') + '</div>';
+}
+function mlBlock(son, r) {
+  var loai = document.getElementById("loaiSelect").value;
+  var nguong = parseInt(document.getElementById("nguongInput").value, 10) || 60;
+  var A = diemFeature1(r, loai);
+  var titleMl = APP_LANG === "en"
+    ? "🏔️ Synthesis: Above-Ground Activity vs. Earthwork (Mo-Long Transformation)"
+    : "🏔️ Tổng hợp: dụng sự phía trên vs. động nền (Mộ – Long Biến Vận)";
+  var sub1 = APP_LANG === "en"
+    ? "(1) Above-ground activity only – no earth/foundation disturbance"
+    : "(1) Chỉ dụng sự phía trên – không động khí mạch nền đất";
+  var h = '<div class="section-box ml"><h4>' + titleMl + '</h4>';
+  h += boxKetLuan(sub1, A, nguong);
+  var v = document.getElementById("dateInput").value;
+  if (!v) {
+    return h + '<div class="note">' +
+      (APP_LANG === "en"
+        ? 'Enter <strong>Date &amp; Time (Step 5)</strong> to evaluate Mo-Long (for earthwork/foundation disturbance).'
+        : 'Nhập <strong>Ngày giờ (mục 5)</strong> để xét Mộ Long (trường hợp động nền).') + '</div></div>';
+  }
+  var dt = new Date(v), ml = TrachCat.danhGiaThoiDiem(son, dt, getHourChi(dt));
+  if (ml.loi) return h + '<div class="empty-notice">' + ml.loi + '</div></div>';
+  var mo = ml.moLong, trus = [ml.nien, ml.thang, ml.ngay, ml.gio];
+  if (APP_LANG === "en") {
+    h += '<p>Mountain <strong>' + ml.son + '</strong> (Element: ' + ml.hanhSon + ') → Transformed Tomb-Dragon: <strong>' + mo.canChi + ' – ' + mo.napAm + ' (' + mo.hanh + ')</strong>' +
+      (mo.daTrungBien ? ' <span class="tag tag-warn">After Winter Solstice: Metal double-shift → Stem ' + mo.canDungTinh + '</span>' : '') +
+      '<br><span class="warning">Avoid Year/Month/Day/Hour of Element: ' + mo.hanhKy + '</span></p>';
+    h += '<table><tr><th>Pillar</th><th>Stem-Branch</th><th>Na Yin</th><th>Relation to Mo-Long</th><th>Grade</th></tr>' +
+      trus.map(function (t) { return '<tr><td>' + t.tru + '</td><td>' + t.canChi + '</td><td>' + t.napAm + '</td><td>' + t.quanHe + '</td><td>' + t.nhanMuc + '</td></tr>'; }).join('') + '</table>';
+    h += '<p>Mo-Long Rating (Annual + "3 vs 1"): <strong>' + ml.nhanLoai + '</strong></p>';
+  } else {
+    h += '<p>Sơn <strong>' + ml.son + '</strong> (chính vận ' + ml.hanhSon + ') → Biến vận Mộ khố: <strong>' + mo.canChi + ' – ' + mo.napAm + ' (' + mo.hanh + ')</strong>' +
+      (mo.daTrungBien ? ' <span class="tag tag-warn">Sau Đông Chí: Kim sơn trùng biến → can ' + mo.canDungTinh + '</span>' : '') +
+      '<br><span class="warning">Kỵ dùng năm/tháng/ngày/giờ hành ' + mo.hanhKy + '</span></p>';
+    h += '<table><tr><th>Trụ</th><th>Can Chi</th><th>Nạp âm</th><th>Quan hệ với Mộ Long</th><th>Mức</th></tr>' +
+      trus.map(function (t) { return '<tr><td>' + t.tru + '</td><td>' + t.canChi + '</td><td>' + t.napAm + '</td><td>' + t.quanHe + '</td><td>' + t.nhanMuc + '</td></tr>'; }).join('') + '</table>';
+    h += '<p>Xếp loại Mộ Long (Niên + "3 chọi 1"): <strong>' + ml.nhanLoai + '</strong></p>';
+  }
+  var sub2 = APP_LANG === "en"
+    ? "(2) Below-ground / Earthwork activity (Combined (1) + Mo-Long)"
+    : "(2) Dụng sự phía dưới – có động nền/khí mạch (gộp (1) + Mộ Long)";
+  h += boxKetLuan(sub2, gop(A, diemMoLong(trus)), nguong);
+  return h + '</div>';
+}
+function fmtNgay(t) { return ("0" + t.getDate()).slice(-2) + "/" + ("0" + (t.getMonth() + 1)).slice(-2) + "/" + t.getFullYear(); }
+function quetThoiGian() {
+  var out = document.getElementById("quetResult");
+  var huong = document.getElementById("huongSelect").value;
+  if (!huong) {
+    alert(APP_LANG === "en" ? "Please select a Direction or Mountain in Step 2!" : "Vui lòng chọn Phương hoặc Sơn ở mục 2!");
+    return;
+  }
+  var sons = getSons(huong), nguyen = document.getElementById("nguyenSelect").value;
+  var loai = document.getElementById("loaiSelect").value;
+  var nguong = parseInt(document.getElementById("nguongInput").value, 10) || 60;
+  var y0 = parseInt(document.getElementById("namTu").value, 10), y1 = parseInt(document.getElementById("namDen").value, 10);
+  if (isNaN(y0) || isNaN(y1) || y1 < y0) {
+    out.innerHTML = '<div class="empty-notice">' + (APP_LANG === "en" ? "Invalid year range." : "Khoảng năm không hợp lệ.") + '</div>';
+    return;
+  }
+  var rows = [], nData = 0, thieuTK = false;
+  Object.keys(yearData).forEach(function (key) {
+    var d = yearData[key];
+    if (!d || d.status === "input here") return;
+    nData++;
+    for (var Y = y0; Y <= y1; Y++) {
+      if (getYearCanChi(Y) !== d.name) continue;
+      var changs = TrachCat.changCuaNam(Y);
+      if (!changs.length) { thieuTK = true; continue; }
+      changs.forEach(function (ch) {
+        var tk = resolveTamKyInfo(d, ch.ten);
+        sons.forEach(function (son) {
+          var A = diemFeature1(analyzeSonCore(d, son, ch.thang, nguyen, tk, ch.ten), loai);
+          var m = TrachCat.danhGiaNienThang(son, d.name, ch.thang, ch.ten);
+          if (!m) return;
+          var B = gop(A, diemMoLong([m.nien, m.thang])), kA = ketLuan(A, nguong), kB = ketLuan(B, nguong);
+          if (kA.good && kB.good) rows.push({ Y: Y, nam: d.name, thang: ch.thang, tiet: ch.ten, tu: ch.tu, den: ch.den, son: son, pA: kA.p, pB: kB.p, mo: m.moLong });
+        });
+      });
+    }
+  });
+  var h = '<p class="note">' + (APP_LANG === "en"
+    ? ('Scanned ' + nData + ' loaded almanac(s), years ' + y0 + '–' + y1 + ', threshold ' + nguong + '%. Filtered at Solar Term level (Year + Month); refine exact Day/Hour in Step 5 and avoid Mo-Long taboo elements.')
+    : ('Đã quét ' + nData + ' niên biểu có dữ liệu, năm ' + y0 + '–' + y1 + ', ngưỡng ' + nguong + '%. Kết quả ở cấp chặng Tiết Khí (Niên + Tháng); chọn ngày giờ cụ thể bằng mục 5 và tránh hành kỵ của Mộ Long.')) + '</p>';
+  if (thieuTK) h += '<div class="empty-notice">' + (APP_LANG === "en" ? "Some years are outside tietkhi_core.js range." : "Một số năm nằm ngoài phạm vi dữ liệu của tietkhi_core.js nên không quét được.") + '</div>';
+  if (!nData) h += '<div class="empty-notice">' + (APP_LANG === "en" ? "No almanac data loaded." : "Chưa có niên biểu nào được nạp dữ liệu.") + '</div>';
+  else if (!rows.length) h += '<div class="empty-notice">' + (APP_LANG === "en" ? "No periods satisfy both (1) and (2). Try expanding the year range or lowering the threshold." : "Không có chặng nào thỏa mãn cả (1) và (2). Có thể mở rộng khoảng năm, đổi loại dụng sự hoặc hạ ngưỡng.") + '</div>';
+  else {
+    var thRow = APP_LANG === "en"
+      ? '<tr><th>Year</th><th>Jiazi</th><th>Month</th><th>Solar Term (From – To)</th><th>Mountain</th><th>(1) Ausp.</th><th>(2) Ausp.</th><th>Mo-Long / Taboo Element</th></tr>'
+      : '<tr><th>Năm DL</th><th>Năm</th><th>Tháng</th><th>Tiết Khí (từ – đến)</th><th>Sơn</th><th>(1) cát</th><th>(2) cát</th><th>Mộ Long / hành kỵ</th></tr>';
+    h += '<table>' + thRow +
+      rows.slice(0, 300).map(function (r) {
+        return '<tr><td>' + r.Y + '</td><td>' + r.nam + '</td><td>' + r.thang + '</td><td>' + r.tiet + ' (' + fmtNgay(r.tu) + ' – ' + fmtNgay(r.den) + ')</td><td><strong>' + r.son + '</strong></td><td>' + r.pA + '%</td><td>' + r.pB + '%</td><td>' + r.mo.canChi + ' ' + r.mo.napAm + ' – ' + (APP_LANG === "en" ? "avoid " : "kỵ ") + r.mo.hanhKy + '</td></tr>';
+      }).join('') + '</table>';
+  }
+  out.innerHTML = h;
+}
+(function () { var y = new Date().getFullYear(); document.getElementById("namTu").value = y; document.getElementById("namDen").value = y + 59; })();
+
+// ====================== MENU ON/OFF & RENDER DATA NIÊN BIỂU THUẦN (DẠNG SÁCH GIẤY) ======================
+var isRawNienBieuOn = false;
+
+function initRawToggleState() {
+  try {
+    var saved = localStorage.getItem("tc_show_raw_nb");
+    if (saved === "1") isRawNienBieuOn = true;
+  } catch (e) {}
+  var cb = document.getElementById("toggleRawNienBieu");
+  var badge = document.getElementById("rawToggleStateText");
+  if (cb) cb.checked = isRawNienBieuOn;
+  if (badge) badge.textContent = isRawNienBieuOn ? "ON" : "OFF";
+}
+
+function toggleRawView(checked) {
+  isRawNienBieuOn = !!checked;
+  var badge = document.getElementById("rawToggleStateText");
+  if (badge) badge.textContent = isRawNienBieuOn ? "ON" : "OFF";
+  try { localStorage.setItem("tc_show_raw_nb", isRawNienBieuOn ? "1" : "0"); } catch (e) {}
+  var currentKey = document.getElementById("yearSelect").value;
+  if (currentKey) renderYearData(currentKey);
+}
+
+function escHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function formatKeyValPairs(obj, excludeSubstr) {
+  if (!obj) return "";
+  return Object.keys(obj).filter(function (k) {
+    return !excludeSubstr || k.toLowerCase().indexOf(excludeSubstr.toLowerCase()) === -1;
+  }).map(function (k) {
+    return "<strong>" + escHtml(trTerm(k)) + ":</strong> " + escHtml(trTerm(obj[k]));
+  }).join(" &nbsp;–&nbsp; ");
+}
+
+function renderMonthMatrixTable(obj, tableClass) {
+  if (!obj) return '<div class="note">' + (APP_LANG === "en" ? "No monthly matrix data." : "Không có dữ liệu bảng tháng.") + '</div>';
+  var thangHeaders = APP_LANG === "en"
+    ? ["M1","M2","M3","M4","M5","M6","M7","M8","M9","M10","M11","M12"]
+    : ["Giêng","Hai","Ba","Tư","Năm","Sáu","Bảy","Tám","Chín","Mười","Một","Chạp"];
+  var html = '<div class="nb-table-wrap"><table class="nb-table ' + (tableClass || '') + '"><thead><tr><th>' + (APP_LANG === "en" ? "Month" : "Tháng") + '</th>';
+  thangHeaders.forEach(function (th) { html += '<th>' + th + '</th>'; });
+  html += '</tr></thead><tbody>';
+
+  Object.keys(obj).forEach(function (rowKey) {
+    var val = obj[rowKey];
+    if (!Array.isArray(val)) return;
+    html += '<tr><td class="row-label">' + escHtml(trTerm(rowKey)) + '</td>';
+    for (var i = 0; i < 12; i++) {
+      var cellVal = (val[i] !== undefined && val[i] !== null) ? String(val[i]).trim() : "";
+      if (cellVal === "") {
+        html += '<td><span class="nb-empty-cell">—</span></td>';
+      } else {
+        html += '<td>' + escHtml(trTerm(cellVal)) + '</td>';
+      }
+    }
+    html += '</tr>';
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+
+function buildBookStyleNienBieuHtml(d) {
+  var h = '<div class="nb-book-sheet">';
+  h += '<div class="nb-sheet-title">';
+  h += '<div class="tt-main">' + (APP_LANG === "en" ? "GRAND DUKE (THÁI TUẾ) " : "THÁI TUẾ ") + escHtml((d.name || "").toUpperCase()) + '</div>';
+  h += '<div class="tt-sub">' + escHtml(d.meta || "") + '</div>';
+  h += '</div>';
+
+  h += '<div class="nb-sec"><div class="nb-sec-head cat-head">* ' + (APP_LANG === "en" ? "Groundbreaking, Facing & Renovation Auspicious Stars" : "Khai sơn, lập hướng, tu phương cát") + '</div>';
+  h += '<div class="nb-grid-3">';
+  var catOrder = ["Tuế đức","Tuế đức hợp","Tuế chi đức","Dương quý nhân","Âm quý nhân","Tuế Lộc","Tuế Mã","Tấu thư","Bác sĩ"];
+  var catObj = d.cat || {};
+  var catKeys = catOrder.concat(Object.keys(catObj).filter(function (k) { return catOrder.indexOf(k) === -1; }));
+  catKeys.forEach(function (k) {
+    if (catObj[k] !== undefined) {
+      h += '<div class="nb-cell"><strong>' + escHtml(trTerm(k)) + ':</strong> ' + escHtml(trTerm(catObj[k])) + '</div>';
+    }
+  });
+  h += '</div></div>';
+
+  if (d.tamNguyenTuBach) {
+    h += '<div class="nb-sec"><div class="nb-sec-head cat-head">* ' + (APP_LANG === "en" ? "Three-Cycle Purple-White Flying Stars" : "Tam nguyên Tử bạch") + '</div>';
+    h += '<div class="nb-table-wrap"><table class="nb-table cat-tbl"><tbody>';
+    ["Thượng","Trung","Hạ"].forEach(function (ng) {
+      var row = d.tamNguyenTuBach[ng] || {};
+      h += '<tr><td class="row-label">' + (APP_LANG === "en" ? (trTerm(ng) + " Cycle:") : (ng + " nguyên:")) + '</td>';
+      ["1 bạch","6 bạch","8 bạch","9 tử"].forEach(function (sao) {
+        h += '<td><strong>' + trTerm(sao) + ':</strong> ' + escHtml(trTerm(row[sao] || "—")) + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div></div>';
+  }
+
+  if (d.caiSonHoangDao) {
+    h += '<div class="nb-sec"><div class="nb-sec-head cat-head">* ' + (APP_LANG === "en" ? "Yellow-Path Governing Mountains" : "Cai sơn Hoàng đạo") + '</div>';
+    h += '<div class="nb-text-block">';
+    h += '<p><strong>' + trTerm("Tham lang") + ':</strong> ' + escHtml(trTerm(d.caiSonHoangDao["Tham lang"] || "")) + ' &nbsp;–&nbsp; <strong>' + trTerm("Cự Môn") + ':</strong> ' + escHtml(trTerm(d.caiSonHoangDao["Cự Môn"] || "")) + '</p>';
+    h += '<p><strong>' + trTerm("Vũ khúc") + ':</strong> ' + escHtml(trTerm(d.caiSonHoangDao["Vũ khúc"] || "")) + ' &nbsp;–&nbsp; <strong>' + trTerm("Văn khúc") + ':</strong> ' + escHtml(trTerm(d.caiSonHoangDao["Văn khúc"] || "")) + '</p>';
+    h += '</div></div>';
+  }
+
+  if (d.thongThienKhieu) {
+    var tt12 = get12CatSonGuide(d.thongThienKhieu);
+    h += '<div class="nb-sec"><div class="nb-sec-head cat-head">* ' + (APP_LANG === "en" ? "Heaven-Connecting Apertures (Thông Thiên Khiếu)" : "Thông thiên khiếu") + '</div>';
+    h += '<div class="nb-text-block">';
+    h += '<p><strong>' + trTerm("Trước phương tam hợp") + ':</strong> ' + escHtml(trTerm(d.thongThienKhieu["Trước phương tam hợp"] || "")) + '</p>';
+    h += '<p><strong>' + trTerm("Sau phương tam hợp") + ':</strong> ' + escHtml(trTerm(d.thongThienKhieu["Sau phương tam hợp"] || "")) + '</p>';
+    if (tt12) h += '<p>• <strong>' + (APP_LANG === "en" ? "12 Auspicious Mountains for Year/Month/Day/Hour:" : "12 cát sơn nên dùng năm, tháng, ngày, giờ:") + '</strong> ' + escHtml(tt12) + '</p>';
+    h += '</div></div>';
+  }
+
+  if (d.tauMaLucNham) {
+    var tm = d.tauMaLucNham;
+    var tm12 = get12CatSonGuide(tm);
+    h += '<div class="nb-sec"><div class="nb-sec-head cat-head">* ' + (APP_LANG === "en" ? "Galloping Horse Liu Ren (Tẩu Mã Lục Nhâm)" : "Tấu mã lục Nhâm") + '</div>';
+    h += '<div class="nb-grid-3">';
+    ["Thần hậu","Công tào","Thiên cương","Thắng quang","Truyền tổng","Truyền tống","Hà khôi"].forEach(function (k) {
+      if (tm[k] !== undefined) {
+        h += '<div class="nb-cell"><strong>' + escHtml(trTerm(k)) + ':</strong> ' + escHtml(trTerm(tm[k])) + '</div>';
+      }
+    });
+    h += '</div>';
+    if (tm12) {
+      h += '<div class="nb-text-block" style="margin-top:6px;"><p>• <strong>' + (APP_LANG === "en" ? "12 Auspicious Mountains for Year/Month/Day/Hour:" : "12 cát sơn nên dùng năm, tháng, ngày, giờ:") + '</strong> ' + escHtml(tm12) + '</p></div>';
+    }
+    h += '</div>';
+  }
+
+  if (d.tuLoiTamNguyen) {
+    h += '<div class="nb-sec"><div class="nb-sec-head cat-head">* ' + (APP_LANG === "en" ? "Four Benefits of Three Cycles" : "Tứ lợi tam nguyên") + '</div>';
+    h += '<div class="nb-text-block"><p>' + formatKeyValPairs(d.tuLoiTamNguyen) + '</p></div></div>';
+  }
+
+  if (d.hung) {
+    var hg = d.hung;
+    if (hg.chung) {
+      h += '<div class="nb-sec"><div class="nb-sec-head hung-head">* ' + (APP_LANG === "en" ? "General Annual Afflictions" : "Khai sơn, lập hướng, tu phương hung") + '</div>';
+      h += '<div class="nb-text-block"><p>' + formatKeyValPairs(hg.chung) + '</p></div></div>';
+    }
+    if (hg.khaiSonHung) {
+      h += '<div class="nb-sec"><div class="nb-sec-head hung-head">* ' + (APP_LANG === "en" ? "Groundbreaking Afflictions (Khai Sơn Hung)" : "Khai sơn hung") + '</div>';
+      h += '<div class="nb-text-block">';
+      if (hg.khaiSonHung["Niên khắc sơn gia"] !== undefined) {
+        h += '<p><strong>' + trTerm("Niên khắc sơn gia") + ':</strong> ' + escHtml(trTerm(hg.khaiSonHung["Niên khắc sơn gia"])) + '</p>';
+      }
+      if (hg.khaiSonHung["Âm phủ Thái tuế"] !== undefined) {
+        h += '<p><strong>* ' + trTerm("Âm phủ Thái tuế") + ':</strong> ' + escHtml(trTerm(hg.khaiSonHung["Âm phủ Thái tuế"])) + '</p>';
+      }
+      var ksRemain = ["Lục hại","Tử phù","Cứu thoái"].filter(function (k) { return hg.khaiSonHung[k] !== undefined; })
+        .map(function (k) { return "<strong>" + trTerm(k) + ":</strong> " + escHtml(trTerm(hg.khaiSonHung[k])); }).join(" &nbsp;–&nbsp; ");
+      if (ksRemain) h += '<p>' + ksRemain + '</p>';
+      h += '</div></div>';
+    }
+    if (hg.lapHuongHung) {
+      h += '<div class="nb-sec"><div class="nb-sec-head hung-head">* ' + (APP_LANG === "en" ? "Facing Alignment Afflictions (Lập Hướng Hung)" : "Lập hướng hung") + '</div>';
+      h += '<div class="nb-text-block"><p>' + formatKeyValPairs(hg.lapHuongHung) + '</p></div></div>';
+    }
+    if (hg.tuPhuongHung) {
+      h += '<div class="nb-sec"><div class="nb-sec-head hung-head">* ' + (APP_LANG === "en" ? "Sector Renovation Afflictions (Tu Phương Hung)" : "Tu phương hung") + '</div>';
+      h += '<div class="nb-text-block"><p>' + formatKeyValPairs(hg.tuPhuongHung) + '</p></div></div>';
+    }
+  }
+
+  if (d.thangCat) {
+    h += '<div class="nb-sec"><div class="nb-sec-head cat-head">' + (APP_LANG === "en" ? "MONTHLY AUSPICIOUS SECTORS (12 LUNAR MONTHS)" : "KHAI SƠN, LẬP HƯỚNG, TU PHƯƠNG CÁT (12 THÁNG)") + '</div>';
+    h += renderMonthMatrixTable(d.thangCat, "cat-tbl");
+    if (d.thangCat["Tam Kỳ"]) {
+      var tkObj = d.thangCat["Tam Kỳ"];
+      var tiets = ["Lập Xuân","Xuân Phân","Lập Hạ","Hạ Chí","Lập Thu","Thu Phân","Lập Đông","Đông Chí"];
+      h += '<div class="nb-table-wrap" style="margin-top:8px;"><table class="nb-table cat-tbl"><thead><tr><th>' + (APP_LANG === "en" ? "Three Wonders" : "Tam Kỳ") + '</th>';
+      tiets.forEach(function (t) { h += '<th>' + t + '</th>'; });
+      h += '</tr></thead><tbody>';
+      ["Ất","Bính","Đinh"].forEach(function (ky) {
+        h += '<tr><td class="row-label">' + ky + '</td>';
+        tiets.forEach(function (t) {
+          var v = (tkObj[t] && tkObj[t][ky]) ? tkObj[t][ky] : "";
+          h += '<td>' + (v ? escHtml(trTerm(v)) : '<span class="nb-empty-cell">—</span>') + '</td>';
+        });
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    h += '</div>';
+  }
+
+  if (d.khaiSonHungThang) {
+    h += '<div class="nb-sec"><div class="nb-sec-head hung-head">' + (APP_LANG === "en" ? "MONTHLY GROUNDBREAKING AFFLICTIONS (12 MONTHS)" : "KHAI SƠN HUNG (12 THÁNG)") + '</div>';
+    h += renderMonthMatrixTable(d.khaiSonHungThang, "hung-tbl");
+    h += '</div>';
+  }
+
+  if (d.tuPhuongHungThang) {
+    h += '<div class="nb-sec"><div class="nb-sec-head hung-head">' + (APP_LANG === "en" ? "MONTHLY RENOVATION AFFLICTIONS (12 MONTHS)" : "TU PHƯƠNG HUNG (12 THÁNG)") + '</div>';
+    h += renderMonthMatrixTable(d.tuPhuongHungThang, "hung-tbl");
+    h += '</div>';
+  }
+
+  h += '</div>';
+  return h;
+}
+
+// ====================== RENDER DATA GỐC ======================
+function renderYearData(yearKey) {
+  var d = yearData[yearKey];
+  if (!d) return;
+  document.getElementById("currentYearName").textContent = d.name;
+  var container = document.getElementById("detailDataContainer");
+  if (d.status === "input here") {
+    document.getElementById("yearMeta").textContent = "";
+    container.innerHTML =
+      '<div class="empty-notice">⏳ ' + (APP_LANG === "en" ? ('Data for year <strong>' + d.name + '</strong> is pending entry.') : ('Năm <strong>' + d.name + '</strong> đang chờ nhập liệu.')) + '</div>';
+    return;
+  }
+  document.getElementById("yearMeta").textContent = d.meta || "";
+  if (isRawNienBieuOn) {
+    container.innerHTML = buildBookStyleNienBieuHtml(d);
+  } else {
+    container.innerHTML = APP_LANG === "en"
+      ? "<p class='note'>Almanac dataset loaded. Use the lookup form above to analyze sectors, or switch <strong>View Raw Almanac (ON)</strong> at top right to inspect the full classical chart.</p>"
+      : "<p class='note'>Dữ liệu chi tiết đã được load. Sử dụng form phía trên để phân tích, hoặc bật công tắc <strong>Xem Data Niên Biểu (ON)</strong> ở góc phải để đối chiếu toàn bộ bảng dữ liệu gốc với sách giấy.</p>";
+  }
+}
+
+// ====================== KHỞI TẠO ======================
+function initYearDropdown(preserveKey) {
+  var select = document.getElementById("yearSelect");
+  select.innerHTML = "";
+  var keys = Object.keys(yearData);
+  var curCanChi = getYearCanChi(new Date().getFullYear());
+  keys.forEach(function (key) {
+    var val = yearData[key];
+    var opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = val.status === "input here"
+      ? val.name + (APP_LANG === "en" ? " (No data)" : " (Chưa có data)")
+      : val.name + " ✓";
+    select.appendChild(opt);
+  });
+  var targetKey = preserveKey && yearData[preserveKey]
+    ? preserveKey
+    : (keys.find(function (k) { return yearData[k].name === curCanChi && yearData[k].status !== "input here"; })
+      || keys.find(function (k) { return yearData[k].status !== "input here"; })
+      || keys[0]);
+  if (targetKey) {
+    select.value = targetKey;
+    renderYearData(targetKey);
+  }
+}
+
+// Cầu nối cho các module ngoài (module_*.js) dùng chung dữ liệu & hàm lõi
+Object.assign(TraCuuApp, {
+  getYearData: function () { return yearData; },
+  analyzeSonCore: analyzeSonCore, matchSon: matchSon, getSons: getSons,
+  resolveTamKyInfo: resolveTamKyInfo, getYearCanChi: getYearCanChi,
+  traCuu: traCuu, quetThoiGian: quetThoiGian
+});
+loadNienBieu();
+</script>
+
+<!-- ===== MODULE CHUYÊN TRÁCH (cùng Repository) ===== -->
+<script src="dothien.js" defer></script>
+<script src="tamsat.js" defer></script>
+<script src="hoangtuyen.js" defer></script>
+<script src="pvtt.js" defer></script>
+<script src="module_molong.js" defer></script>
+<script src="module_xuat.js" defer></script>
+</body>
+</html>
