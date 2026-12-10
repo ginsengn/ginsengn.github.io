@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#161936">
+<title>Geomancy — Hướng Dẫn &amp; Giới Thiệu Cổ Pháp Trạch Cát (Guide &amp; Introduction)</title>
+<style>
+:root{
+  --fs:16px;
+  --cat:#15803d; --cat-bg:#dcfce7;
+  --hung:#be123c; --hung-bg:#ffe4e9;
+  --warn:#b45309; --warn-bg:#fef3c7;
+  --info:#0369a1; --info-bg:#e0f2fe;
+  --bg:#f2efe9; --card:#fffefa; --border:#e2dccd;
+  --ink:#1e1c2a; --muted:#5c596b;
+  --primary:#3b3fd8; --primary-d:#282bb5;
+  --gold:#c59124; --gold-soft:#fdf6e7;
+  --navy:#161936;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(22,25,54,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(59,63,216,.09) 0%, transparent 42%),
+    radial-gradient(circle at 92% 18%, rgba(197,145,36,.13) 0%, transparent 38%);
+  background-attachment:fixed;
+  color:var(--ink);
+  line-height:1.65;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  max-width:980px;
+  margin:auto;
+}
+
+/* ===== TOP NAVIGATION BAR ===== */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,254,250,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:8px 12px;
+  margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+  position:sticky;
+  top:max(6px,env(safe-area-inset-top));
+  z-index:40;
+}
+.btn-back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+  background:var(--navy);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  padding:7px 14px;
+  border-radius:999px;
+  min-height:36px;
+  transition:transform .12s, background .15s;
+}
+.btn-back:hover{background:var(--primary)}
+.btn-back:active{transform:scale(.97)}
+
+.lang-switch{
+  display:inline-flex;
+  background:#ece8f6;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--border);
+}
+.lang-btn{
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:.76rem;
+  font-weight:700;
+  padding:5px 11px;
+  border-radius:999px;
+  min-height:30px;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.lang-btn.active{
+  background:var(--navy);
+  color:#fff;
+  box-shadow:0 2px 6px rgba(22,25,54,.25);
+}
+
+/* ===== HERO SECTION ===== */
+.hero{
+  background:linear-gradient(135deg, #131633 0%, #2b309e 58%, #5b3ec4 100%);
+  color:#fff;
+  border-radius:18px;
+  padding:22px 18px;
+  margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(22,25,54,.18);
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+}
+.hero::after{
+  content:"☯";
+  position:absolute;
+  right:-12px;
+  bottom:-36px;
+  font-size:9rem;
+  opacity:.07;
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.24);
+  color:#fde68a;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.4px;
+  padding:4px 11px;
+  border-radius:999px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(1.25rem,4.6vw,1.78rem);
+  line-height:1.28;
+  margin-bottom:8px;
+  color:#fff;
+  font-weight:800;
+}
+.hero-lead{
+  color:#e2e5ff;
+  font-size:.9rem;
+  line-height:1.55;
+  max-width:820px;
+}
+
+/* ===== QUICK 30-SEC SUMMARY CARD ===== */
+.tldr-card{
+  background:linear-gradient(135deg, #fffdf6 0%, #f5f3ff 100%);
+  border:2px solid #c7c9ff;
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.tldr-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:1.05rem;
+  font-weight:800;
+  color:var(--navy);
+  margin-bottom:10px;
+}
+.tldr-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.tldr-item{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 12px;
+}
+.tldr-item strong{
+  display:block;
+  color:var(--primary);
+  font-size:.86rem;
+  margin-bottom:4px;
+}
+.tldr-item p{
+  font-size:.83rem;
+  color:var(--ink);
+  line-height:1.45;
+}
+
+/* ===== TABLE OF CONTENTS PILLS ===== */
+.toc-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:14px;
+}
+.toc-pill{
+  text-decoration:none;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--navy);
+  font-size:.79rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  box-shadow:0 2px 6px rgba(0,0,0,.03);
+  transition:all .15s;
+}
+.toc-pill:hover{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
+}
+
+/* ===== EXPANDABLE PARTS (ACCORDION CARDS) ===== */
+.part-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.part-header{
+  width:100%;
+  background:transparent;
+  border:none;
+  padding:15px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  cursor:pointer;
+  color:var(--navy);
+}
+.part-header-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.part-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:32px;
+  height:32px;
+  padding:0 8px;
+  border-radius:10px;
+  background:linear-gradient(135deg, var(--primary), #6347d1);
+  color:#fff;
+  font-size:.8rem;
+  font-weight:800;
+  flex-shrink:0;
+}
+.part-title-wrap{min-width:0}
+.part-title{
+  font-size:1.02rem;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.3;
+}
+.part-sub{
+  font-size:.78rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+.part-chevron{
+  font-size:.9rem;
+  color:var(--muted);
+  transition:transform .22s ease;
+  flex-shrink:0;
+}
+.part-card.open .part-chevron{transform:rotate(180deg)}
+.part-body{
+  display:none;
+  padding:0 16px 16px;
+  border-top:1px dashed var(--border);
+  padding-top:14px;
+  font-size:.92rem;
+}
+.part-card.open .part-body{display:block}
+
+/* ===== INNER CONTENT COMPONENTS ===== */
+.p-block{margin-bottom:10px}
+.p-block:last-child{margin-bottom:0}
+
+.concept-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:10px 0;
+}
+.concept-box{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+}
+.concept-box.son{border-left:4px solid #3b3fd8}
+.concept-box.huong{border-left:4px solid #c59124}
+.concept-box.cat{border-left:4px solid var(--cat);background:#f7fef9}
+.concept-box.hung{border-left:4px solid var(--hung);background:#fff8f9}
+.concept-box h4{
+  font-size:.93rem;
+  font-weight:800;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+.concept-box p{font-size:.86rem;line-height:1.52}
+
+.pillar-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:10px 0;
+}
+.pillar-item{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  position:relative;
+}
+.pillar-tag{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:800;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:6px;
+}
+.pillar-item.ks .pillar-tag{background:#e0e7ff;color:#3730a3}
+.pillar-item.lh .pillar-tag{background:#dcfce7;color:#166534}
+.pillar-item.tp .pillar-tag{background:#f3e8ff;color:#6b21a8}
+.pillar-item h4{font-size:.94rem;font-weight:800;margin-bottom:5px;color:var(--navy)}
+.pillar-item p{font-size:.84rem;line-height:1.5}
+
+.callout{
+  background:var(--gold-soft);
+  border-left:4px solid var(--gold);
+  padding:11px 13px;
+  border-radius:10px;
+  margin:10px 0;
+  font-size:.87rem;
+  color:#5c4108;
+}
+.callout.info{
+  background:var(--info-bg);
+  border-left-color:var(--info);
+  color:#0c4a6e;
+}
+.callout.warn{
+  background:var(--hung-bg);
+  border-left-color:var(--hung);
+  color:#881337;
+}
+
+.clean-list{
+  padding-left:18px;
+  margin:8px 0;
+}
+.clean-list li{
+  margin-bottom:6px;
+  font-size:.9rem;
+}
+
+.cta-footer{
+  background:linear-gradient(135deg, #1b1f3b, #31359c);
+  color:#fff;
+  border-radius:16px;
+  padding:18px;
+  text-align:center;
+  margin-top:16px;
+  box-shadow:var(--shadow);
+}
+.cta-footer h3{font-size:1.08rem;margin-bottom:6px;color:#fff}
+.cta-footer p{font-size:.85rem;color:#d9dcff;margin-bottom:14px}
+.btn-cta-main{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:linear-gradient(135deg, #f59e0b, #fbbf24);
+  color:#181304;
+  text-decoration:none;
+  font-weight:800;
+  font-size:.92rem;
+  padding:12px 22px;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(245,158,11,.35);
+}
+
+/* ===== FLOATING FONT ZOOM ===== */
+.fab-dock{
+  position:fixed;
+  right:max(12px,env(safe-area-inset-right));
+  bottom:max(14px,env(safe-area-inset-bottom));
+  z-index:50;
+}
+.fab-zoom{
+  display:flex;
+  gap:3px;
+  background:rgba(22,25,54,.94);
+  backdrop-filter:blur(8px);
+  padding:4px;
+  border-radius:999px;
+  box-shadow:0 6px 20px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.14);
+}
+.fab-zoom button{
+  min-height:40px;
+  min-width:40px;
+  padding:0 10px;
+  border-radius:999px;
+  background:transparent;
+  color:#fff;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+  font-size:.95rem;
+}
+.fab-zoom button:hover{background:rgba(255,255,255,.18)}
+
+@media (max-width:720px){
+  .tldr-grid,.concept-grid,.pillar-3{grid-template-columns:1fr}
+  body{padding-left:10px;padding-right:10px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121326;--card:#1b1d38;--border:#313466;--ink:#ecebf5;--muted:#a6a5c2}
+  body{background-image:none}
+  .topbar{background:rgba(27,29,56,.92)}
+  .lang-switch{background:#262950}
+  .tldr-card{background:linear-gradient(135deg,#1d2040,#25224a);border-color:#44488a}
+  .tldr-title,.part-title,.concept-box h4,.pillar-item h4{color:#eef0ff}
+  .tldr-item,.concept-box,.pillar-item{background:#222547;border-color:#34386e}
+  .concept-box.cat{background:#173326}
+  .concept-box.hung{background:#381924}
+  .toc-pill{background:#1f2242;color:#e0e2ff}
+  .callout{background:#332813;color:#fde68a}
+  .callout.info{background:#142f47;color:#bae6fd}
+  .callout.warn{background:#3d1824;color:#fecdd3}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<div class="topbar">
+  <a href="nien_bieu_basic.html" class="btn-back" data-i18n="btnBack">← Quay lại Tra cứu</a>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" id="btnLangVi" onclick="setLang('vi')">VI</button>
+    <button type="button" class="lang-btn" id="btnLangEn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge" data-i18n="badge">☯ Geomancy · Classical Knowledge Base</div>
+  <h1 data-i18n="heroTitle">Cẩm Nang Cổ Pháp Trạch Cát &amp; Hướng Dẫn Sử Dụng DApp</h1>
+  <p class="hero-lead" data-i18n="heroLead">
+    Tài liệu giải thích hệ thống thuật toán từ điển tịch <strong>Hiệp Kỷ Biện Phương Thư</strong> — giúp Pioneer hiểu rõ bản chất Phong Thủy chính thống, phạm vi ứng dụng thực tiễn và cách đọc các tầng dữ liệu Cát – Hung trong ứng dụng.
+  </p>
+</div>
+
+<!-- 30-SECOND TL;DR SUMMARY -->
+<div class="tldr-card">
+  <div class="tldr-title" data-i18n="tldrTitle">⚡ Tóm Tắt Nhanh Trong 30 Giây (Dành cho người bận rộn)</div>
+  <div class="tldr-grid">
+    <div class="tldr-item">
+      <strong data-i18n="tldr1Title">1. DApp này làm gì?</strong>
+      <p data-i18n="tldr1Desc">Kiểm tra xem một <strong>Phương vị / Sơn hướng</strong> (như hướng nhà, vị trí sửa chữa, huyệt mộ) trong <strong>Năm – Tháng – Tiết Khí</strong> cụ thể đang hội tụ <strong>Cát khí</strong> hay phạm <strong>Hung sát</strong>.</p>
+    </div>
+    <div class="tldr-item">
+      <strong data-i18n="tldr2Title">2. Dựa trên nền tảng nào?</strong>
+      <p data-i18n="tldr2Desc">Trích xuất nguyên bản <strong>Niên Biểu 60 Hoa Giáp</strong> của bộ <em>Hiệp Kỷ Biện Phương Thư</em> (tích hợp Tam Nguyên Tử Bạch, Thái Tuế, Tam Sát, Tam Kỳ &amp; Mộ Long Biến Vận).</p>
+    </div>
+    <div class="tldr-item">
+      <strong data-i18n="tldr3Title">3. Dùng vào việc gì?</strong>
+      <p data-i18n="tldr3Desc">Chọn thời điểm &amp; phương vị an toàn trước khi <strong>Động thổ (Khai Sơn)</strong>, <strong>Đặt hướng (Lập Hướng)</strong>, hoặc <strong>Sửa chữa nhà cửa (Tu Phương)</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK JUMP PILLS -->
+<div class="toc-bar">
+  <a href="#part1" class="toc-pill" data-i18n="toc1">Phần 1: Cổ Pháp &amp; Phạm Vi</a>
+  <a href="#part2" class="toc-pill" data-i18n="toc2">Phần 2: Niên Biểu là gì?</a>
+  <a href="#part3" class="toc-pill" data-i18n="toc3">Phần 3: Sơn &amp; Hướng</a>
+  <a href="#part4" class="toc-pill" data-i18n="toc4">Phần 4: Khai Sơn · Lập Hướng · Tu Phương</a>
+  <a href="#part5" class="toc-pill" data-i18n="toc5">Phần 5: Cát Khí &amp; Hung Thần</a>
+  <a href="#part6" class="toc-pill" data-i18n="toc6">Phần 6: Mộ – Long Biến Vận</a>
+</div>
+
+<!-- ==================== PART 1 ==================== -->
+<div class="part-card open" id="part1">
+  <button type="button" class="part-header" onclick="togglePart('part1')">
+    <div class="part-header-left">
+      <span class="part-num">01</span>
+      <div class="part-title-wrap">
+        <div class="part-title" data-i18n="p1Title">Cổ Pháp Hiệp Kỷ Biện Phương Thư, Phạm Vi &amp; Đối Tượng Sử Dụng</div>
+        <div class="part-sub" data-i18n="p1Sub">Nguồn gốc học thuật chính thống · Ai nên dùng · Giới hạn thực tiễn</div>
+      </div>
+    </div>
+    <span class="part-chevron">▼</span>
+  </button>
+  <div class="part-body">
+    <p class="p-block" data-i18n="p1_1">
+      <strong>1. Phong Thủy Trạch Cát chính thống là gì?</strong><br>
+      Trong hệ thống Địa Lý Phong Thủy phương Đông cổ điển, <strong>Trạch Cát (Date &amp; Directional Selection)</strong> không phải là mê tín hay bói toán mơ hồ, mà là bộ môn tính toán sự giao cảm giữa <strong>Thời Gian (Thiên Vận — Can Chi, Tiết Khí)</strong> và <strong>Không Gian (Địa Lý — Phương vị, Sơn hướng)</strong>. Mục tiêu cốt lõi là chọn thời điểm trường khí tại một phương vị đạt trạng thái hài hòa, sinh vượng nhất để tiến hành các công việc trọng đại, đồng thời né tránh các luồng xung sát cực đoan của tự nhiên.
+    </p>
+    <p class="p-block" data-i18n="p1_2">
+      <strong>2. Nguồn gốc Cổ Pháp: Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書)</strong><br>
+      Toàn bộ dữ liệu và logic của ứng dụng <strong>Geomancy</strong> được xây dựng dựa trên bộ đại điển <em>Hiệp Kỷ Biện Phương Thư</em> (do Khâm Thiên Giám triều Thanh biên soạn và hiệu đính từ hàng trăm thư tịch cổ). Đây được giới nghiên cứu Phong Thủy chính thống coi là bộ "bách khoa toàn thư chuẩn mực nhất" giúp gạn đục khơi trong, loại bỏ các thần sát tạp nham và giữ lại hệ thống quy tắc có căn cứ thiên văn – lịch pháp rõ ràng.
+    </p>
+    <p class="p-block" data-i18n="p1_3">
+      <strong>3. Những ai cần tham khảo &amp; Nhu cầu thực tiễn:</strong>
+    </p>
+    <ul class="clean-list">
+      <li data-i18n="p1_li1"><strong>Gia chủ chuẩn bị xây dựng / sửa chữa:</strong> Cần kiểm tra nhanh phương vị dự kiến động thổ, mở cửa, sửa bếp, đặt bàn thờ trong năm/tháng hiện tại có phạm Thái Tuế, Tam Sát hay Ngũ Hoàng không.</li>
+      <li data-i18n="p1_li2"><strong>Kiến trúc sư &amp; Nhà thầu thi công:</strong> Muốn lập tiến độ thi công các hạng mục quan trọng theo từng chặng Tiết Khí để công trình thuận lợi, tránh rủi ro bất trắc.</li>
+      <li data-i18n="p1_li3"><strong>Người nghiên cứu Phong Thủy &amp; Dịch học:</strong> Cần một công cụ tra cứu nhanh, chính xác toàn bộ bảng Niên Biểu 60 Hoa Giáp (cả phần Cát và Hung theo từng tháng) mà không phải lật giở sách giấy dày hàng nghìn trang.</li>
+    </ul>
+    <div class="callout info" data-i18n="p1_scope">
+      <strong>📌 Phạm vi ứng dụng của DApp (Trung Dụng Sự):</strong> Công cụ này giải quyết trọn vẹn tầng <strong>Khí vận chung của Trời – Đất theo Năm, Tháng, Tiết Khí và 24 Sơn hướng</strong> (gọi là <em>Trung Dụng Sự</em>). Khi đi vào thi công thực tế một công trình lớn, bạn cần kết hợp thêm việc khảo sát thực địa (Loan Đầu) và đối chiếu Bát Tự tuổi mệnh của gia chủ (Tiểu Dụng Sự).
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 2 ==================== -->
+<div class="part-card open" id="part2">
+  <button type="button" class="part-header" onclick="togglePart('part2')">
+    <div class="part-header-left">
+      <span class="part-num">02</span>
+      <div class="part-title-wrap">
+        <div class="part-title" data-i18n="p2Title">Niên Biểu (60 Hoa Giáp) Là Gì?</div>
+        <div class="part-sub" data-i18n="p2Sub">Bản đồ phân bố trường khí Cát – Hung theo chu kỳ 60 năm</div>
+      </div>
+    </div>
+    <span class="part-chevron">▼</span>
+  </button>
+  <div class="part-body">
+    <p class="p-block" data-i18n="p2_1">
+      <strong>Niên Biểu</strong> là hệ thống bảng tra cứu chuẩn hóa cho từng năm trong chu kỳ <strong>60 Hoa Giáp</strong> (từ Giáp Tý đến Quý Hợi). Mỗi năm mang một tổ hợp Thiên Can – Địa Chi và Nạp Âm Ngũ Hành riêng biệt, kéo theo sự dịch chuyển toàn bộ các trường năng lượng trên la bàn 24 Sơn:
+    </p>
+    <ul class="clean-list">
+      <li data-i18n="p2_li1"><strong>Tầng Năm (Niên Thần):</strong> Xác định vị trí cố định trong suốt cả năm của các đại cát tinh (Tuế Đức, Tuế Lộc, Tuế Mã, Quý Nhân, Tam Nguyên Tử Bạch, Thông Thiên Khiếu, Tẩu Mã Lục Nhâm) và các đại hung sát (Thái Tuế, Tuế Phá, Tam Sát, Âm Phủ, Niên Khắc Sơn Gia...).</li>
+      <li data-i18n="p2_li2"><strong>Tầng Tháng &amp; Tiết Khí (Nguyệt Thần &amp; Tam Kỳ):</strong> Chi tiết hóa sự biến đổi của Thiên Đạo, Thiên Đức, Nguyệt Đức, Tử Bạch phi tinh qua từng tháng âm lịch (từ tháng Giêng đến tháng Chạp) và sự xuất hiện của <strong>Tam Kỳ (Ất – Bính – Đinh)</strong> tại 8 mốc Tiết Khí lớn.</li>
+    </ul>
+    <div class="callout" data-i18n="p2_tip">
+      <strong>💡 Mẹo sử dụng trên DApp:</strong> Bạn có thể bật công tắc <strong>"📖 Xem Data Niên Biểu (ON)"</strong> ở phần cuối trang chính để xem nguyên bản toàn bộ các bảng dữ liệu Niên Biểu được trình bày y hệt sách giấy cổ điển.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 3 ==================== -->
+<div class="part-card open" id="part3">
+  <button type="button" class="part-header" onclick="togglePart('part3')">
+    <div class="part-header-left">
+      <span class="part-num">03</span>
+      <div class="part-title-wrap">
+        <div class="part-title" data-i18n="p3Title">Phân Biệt "Sơn" Và "Hướng" Trên La Kinh</div>
+        <div class="part-sub" data-i18n="p3Sub">Trục Tọa – Hướng (180 độ) · Hệ thống 8 Phương &amp; 24 Sơn</div>
+      </div>
+    </div>
+    <span class="part-chevron">▼</span>
+  </button>
+  <div class="part-body">
+    <p class="p-block" data-i18n="p3_1">
+      Trong Phong Thủy, một ngôi nhà hay một phần mộ luôn được xác định bởi một đường trục thẳng xuyên tâm chia làm hai đầu đối diện nhau 180°:
+    </p>
+    <div class="concept-grid">
+      <div class="concept-box son">
+        <h4 data-i18n="p3_sonTitle">⛰️ SƠN (Tọa Sơn / Sitting)</h4>
+        <p data-i18n="p3_sonDesc">Là <strong>phía sau lưng</strong> của ngôi nhà hoặc phần mộ (nơi tựa lưng, chủ về nhân đinh, sức khỏe, sự ổn định và hậu thuẫn).<br><em>Ví dụ:</em> Nhà tựa lưng về phía Bắc, mặt quay về phía Nam thì gọi là <strong>Tọa Bắc (Sơn Khảm)</strong>.</p>
+      </div>
+      <div class="concept-box huong">
+        <h4 data-i18n="p3_huongTitle">🧭 HƯỚNG (Triều Hướng / Facing)</h4>
+        <p data-i18n="p3_huongDesc">Là <strong>phía trước mặt</strong> của ngôi nhà hoặc cửa chính (nơi đón ánh sáng, gió và sinh khí đi vào, chủ về tài lộc, giao tiếp và phát triển).<br><em>Ví dụ:</em> Mặt nhà quay về phía Nam thì gọi là <strong>Hướng Nam (Hướng Ly)</strong>.</p>
+      </div>
+    </div>
+    <p class="p-block" data-i18n="p3_2">
+      <strong>8 Phương và 24 Sơn là gì?</strong><br>
+      Vòng tròn la bàn 360° được chia thành <strong>8 Phương (Bát Quái)</strong>, mỗi phương chiếm 45°. Mỗi phương lại chia nhỏ thành <strong>3 Sơn</strong> (mỗi sơn chiếm 15°), tạo thành hệ thống <strong>24 Sơn Hướng</strong> cực kỳ tinh vi (gồm 8 Can, 12 Chi và 4 Quái Càn – Khôn – Cấn – Tốn). Khi bạn chọn một Phương trên DApp (ví dụ: Phương Bắc), hệ thống sẽ tự động phân tích cả 3 Sơn thuộc phương đó là <strong>Nhâm – Tý – Quý</strong>.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== PART 4 ==================== -->
+<div class="part-card open" id="part4">
+  <button type="button" class="part-header" onclick="togglePart('part4')">
+    <div class="part-header-left">
+      <span class="part-num">04</span>
+      <div class="part-title-wrap">
+        <div class="part-title" data-i18n="p4Title">Khai Sơn · Lập Hướng · Tu Phương Là Gì?</div>
+        <div class="part-sub" data-i18n="p4Sub">3 nhóm hành động cốt lõi quyết định cách dùng bảng Cát – Hung</div>
+      </div>
+    </div>
+    <span class="part-chevron">▼</span>
+  </button>
+  <div class="part-body">
+    <p class="p-block" data-i18n="p4_1">
+      Trong <em>Hiệp Kỷ Biện Phương Thư</em>, mỗi hung sát chỉ phát tác khi bạn thực hiện đúng hành động kích hoạt nó. Vì vậy, kết quả phân tích của DApp chia làm 3 mục riêng biệt:
+    </p>
+    <div class="pillar-3">
+      <div class="pillar-item ks">
+        <span class="pillar-tag" data-i18n="p4_ksTag">1. KHAI SƠN</span>
+        <h4 data-i18n="p4_ksTitle">Động Thổ &amp; Khai Phá</h4>
+        <p data-i18n="p4_ksDesc">Là các việc <strong>đào đất, cuốc nền, ép cọc, mở móng nhà mới, đào huyệt mộ</strong>. Khi Khai Sơn, ta xét sơn vị của khu đất/tọa sơn xem có phạm <em>Niên Khắc Sơn Gia, Âm Phủ Thái Tuế, Nguyệt Kiến, Nguyệt Phá</em> hay không.</p>
+      </div>
+      <div class="pillar-item lh">
+        <span class="pillar-tag" data-i18n="p4_lhTag">2. LẬP HƯỚNG</span>
+        <h4 data-i18n="p4_lhTitle">Định Hướng Nhà &amp; Cửa</h4>
+        <p data-i18n="p4_lhDesc">Là việc <strong>xác định trục hướng chính của công trình, dựng cửa chính, đặt cổng hoặc đặt bàn thờ/bếp</strong> theo một hướng cố định. Khi Lập Hướng, trọng tâm là tránh các sát tinh chiếu thẳng vào hướng như <em>Tuế Phá, Tuần Sơn La Hầu, Bệnh Phù</em>.</p>
+      </div>
+      <div class="pillar-item tp">
+        <span class="pillar-tag" data-i18n="p4_tpTag">3. TU PHƯƠNG</span>
+        <h4 data-i18n="p4_tpTitle">Sửa Chữa Phương Vị</h4>
+        <p data-i18n="p4_tpDesc">Là việc <strong>đục tường, sửa chữa, cơi nới, khoan cắt hoặc động chạm tại một góc/phương vị cụ thể</strong> trong khuôn viên nhà đang ở. Khi Tu Phương, cần tránh <em>Tam Sát, Đại Tướng Quân, Ngũ Quỷ, Độc Hỏa, Bạch Hổ...</em> tại đúng góc thi công đó.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 5 ==================== -->
+<div class="part-card open" id="part5">
+  <button type="button" class="part-header" onclick="togglePart('part5')">
+    <div class="part-header-left">
+      <span class="part-num">05</span>
+      <div class="part-title-wrap">
+        <div class="part-title" data-i18n="p5Title">Cát Khí (Cát Thần) &amp; Hung Khí (Hung Thần)</div>
+        <div class="part-sub" data-i18n="p5Sub">Cách đọc các thẻ màu Xanh – Đỏ và nguyên tắc cân bằng Cát/Hung</div>
+      </div>
+    </div>
+    <span class="part-chevron">▼</span>
+  </button>
+  <div class="part-body">
+    <div class="concept-grid">
+      <div class="concept-box cat">
+        <h4 data-i18n="p5_catTitle">🟢 Cát Khí / Cát Thần (Thẻ Xanh)</h4>
+        <p data-i18n="p5_catDesc">Là những trường khí thuận hòa, sinh trợ và giải ách hội tụ tại sơn/phương đó trong năm, tháng hoặc tiết khí:<br>• <strong>Nhật/Nguyệt/Tuế Đức, Thiên Đức, Nguyệt Đức:</strong> Các phúc tinh hóa giải hung sát nhỏ.<br>• <strong>Tam Nguyên Tử Bạch (1 Bạch, 6 Bạch, 8 Bạch, 9 Tử):</strong> Các vượng tinh chủ về tài lộc, quý nhân, thăng tiến.<br>• <strong>Tam Kỳ (Ất, Bính, Đinh), Thông Thiên Khiếu, Tẩu Mã Lục Nhâm:</strong> Các cách cục đặc biệt quý giá giúp khuếch đại cát khí khi chọn đúng năm/tháng/ngày/giờ tương ứng.</p>
+      </div>
+      <div class="concept-box hung">
+        <h4 data-i18n="p5_hungTitle">🔴 Hung Khí / Hung Thần (Thẻ Đỏ)</h4>
+        <p data-i18n="p5_hungDesc">Là những luồng xung khắc, phá hoại hoặc bế tắc khí trường cần né tránh:<br>• <strong>Hung sát nặng (Đại Hung):</strong> <em>Thái Tuế, Tuế Phá, Tam Sát, Niên Khắc Sơn Gia, Nguyệt Phá, Tuần Sơn La Hầu</em> — tuyệt đối tránh động thổ hoặc lập hướng trực diện.<br>• <strong>Hung sát thứ cấp (Tiểu Hung):</strong> <em>Tử Phù, Bệnh Phù, Bạch Hổ, Tang Môn, Kiếp Sát...</em> — gây trắc trở nhẹ, có thể dùng đại cát tinh (như Thiên Đức, Nguyệt Đức, Tam Kỳ) để chế hóa nếu không phạm Đại Hung.</p>
+      </div>
+    </div>
+    <div class="callout warn" data-i18n="p5_rule">
+      <strong>⚖️ Nguyên tắc vàng trong Cổ Pháp:</strong> <em>"Cát bất địch Hung"</em> (Cát tinh khó chống lại Đại Hung sát). Trong ứng dụng, nếu một sơn/phương phạm phải các <strong>Hung sát nặng</strong>, hệ thống sẽ cảnh báo đỏ ngay cả khi có nhiều sao tốt đi kèm. Ngược lại, nếu không phạm Đại Hung và tỷ lệ Cát đạt từ <strong>60% trở lên</strong>, thời điểm đó được coi là <strong>Bình hòa / Ổn thỏa</strong> để dụng sự.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PART 6 ==================== -->
+<div class="part-card open" id="part6">
+  <button type="button" class="part-header" onclick="togglePart('part6')">
+    <div class="part-header-left">
+      <span class="part-num">06</span>
+      <div class="part-title-wrap">
+        <div class="part-title" data-i18n="p6Title">Tầng Dụng Nâng Cao: Mộ – Long Biến Vận Là Gì?</div>
+        <div class="part-sub" data-i18n="p6Sub">Phân biệt dụng sự phía trên mặt đất vs. động khí mạch nền đất</div>
+      </div>
+    </div>
+    <span class="part-chevron">▼</span>
+  </button>
+  <div class="part-body">
+    <p class="p-block" data-i18n="p6_1">
+      Đây là điểm tinh túy giúp ứng dụng <strong>Geomancy</strong> vượt trội so với các bảng tra cứu thông thường. Cổ pháp phân biệt rất rõ hai mức độ tác động của con người lên công trình:
+    </p>
+    <ul class="clean-list">
+      <li data-i18n="p6_li1"><strong>(1) Dụng sự phía trên (Không động nền đất):</strong> Các việc như sơn sửa bề mặt, kê đặt nội thất, mở cửa trên tường có sẵn, nhập trạch... chỉ chịu tác động của <strong>Niên Biểu (Tầng 1)</strong>.</li>
+      <li data-i18n="p6_li2"><strong>(2) Dụng sự phía dưới (Có động nền / khí mạch đất):</strong> Khi đào móng sâu, ép cọc, sửa chữa kết cấu nền móng hoặc an táng, hành động này chạm trực tiếp vào <strong>Địa Khí (Long Mạch)</strong>. Lúc này bắt buộc phải xét thêm tầng <strong>Mộ – Long Biến Vận</strong>.</li>
+    </ul>
+    <p class="p-block" data-i18n="p6_2">
+      <strong>Nguyên lý hoạt động của Mộ – Long Biến Vận:</strong><br>
+      Mỗi trong 24 Sơn đều mang một Ngũ Hành chính vận và biến hóa theo quy luật <em>Ngũ Hành Mộ Khố</em> (kèm quy tắc <strong>Kim sơn trùng biến sau tiết Đông Chí</strong>) để tìm ra <strong>Can Chi &amp; Nạp Âm của Mộ Long</strong>. Hệ thống sẽ đối chiếu Ngũ Hành Nạp Âm của 4 trụ thời điểm bạn chọn (<strong>Năm – Tháng – Ngày – Giờ</strong>) với hành của Mộ Long:
+    </p>
+    <ul class="clean-list">
+      <li data-i18n="p6_li3">Nếu các trụ thời gian <strong>Sinh nhập</strong> hoặc <strong>Tỷ hòa</strong> với Mộ Long: Khí mạch nền đất được bồi đắp vững chắc (Đại Cát).</li>
+      <li data-i18n="p6_li4">Nếu các trụ thời gian <strong>Khắc nhập</strong> Mộ Long (ví dụ Mộ Long hành Mộc mà chọn ngày giờ Nạp Âm hành Kim): Phạm vào đại kỵ khắc tổn long mạch, cần lập tức đổi sang thời điểm khác.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="cta-footer">
+  <h3 data-i18n="ctaTitle">Sẵn Sàng Trải Nghiệm Tra Cứu Thực Tế?</h3>
+  <p data-i18n="ctaDesc">Quay lại màn hình chính, chọn Năm Hoa Giáp, Phương/Sơn và Thời điểm dự kiến để hệ thống phân tích tự động trong 1 giây.</p>
+  <a href="nien_bieu_basic.html" class="btn-cta-main" data-i18n="ctaBtn">🧭 Mở Công Cụ Tra Cứu Geomancy Ngay</a>
+</div>
+
+<!-- FLOATING ZOOM -->
+<div class="fab-dock">
+  <div class="fab-zoom" role="group" aria-label="Font size">
+    <button type="button" onclick="setFont(-1)" aria-label="Decrease font">A−</button>
+    <button type="button" onclick="setFont(0)" aria-label="Default font">A</button>
+    <button type="button" onclick="setFont(1)" aria-label="Increase font">A+</button>
+  </div>
+</div>
+
+<script>
+// ===== FONT SIZE =====
+var MIN_FS = 13, MAX_FS = 26, DEF_FS = 16, curFs = DEF_FS;
+function applyFs() { document.documentElement.style.setProperty("--fs", curFs + "px"); }
+try {
+  var savedFs = parseInt(localStorage.getItem("tc_fs"), 10);
+  if (savedFs >= MIN_FS && savedFs <= MAX_FS) curFs = savedFs;
+} catch (e) {}
+applyFs();
+function setFont(d) {
+  curFs = d === 0 ? DEF_FS : Math.min(MAX_FS, Math.max(MIN_FS, curFs + d * 2));
+  applyFs();
+  try { localStorage.setItem("tc_fs", curFs); } catch (e) {}
+}
+
+// ===== ACCORDION TOGGLE =====
+function togglePart(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle("open");
+}
+
+// ===== BILINGUAL DICTIONARY (VI / EN) =====
+var CUR_LANG = "vi";
+try {
+  var savedLang = localStorage.getItem("tc_lang");
+  if (savedLang === "en" || savedLang === "vi") CUR_LANG = savedLang;
+} catch (e) {}
+
+const GUIDE_I18N = {
+  vi: {
+    btnBack: "← Quay lại Tra cứu",
+    badge: "☯ Geomancy · Classical Knowledge Base",
+    heroTitle: "Cẩm Nang Cổ Pháp Trạch Cát & Hướng Dẫn Sử Dụng DApp",
+    heroLead: "Tài liệu giải thích hệ thống thuật toán từ điển tịch <strong>Hiệp Kỷ Biện Phương Thư</strong> — giúp Pioneer hiểu rõ bản chất Phong Thủy chính thống, phạm vi ứng dụng thực tiễn và cách đọc các tầng dữ liệu Cát – Hung trong ứng dụng.",
+    tldrTitle: "⚡ Tóm Tắt Nhanh Trong 30 Giây (Dành cho người bận rộn)",
+    tldr1Title: "1. DApp này làm gì?",
+    tldr1Desc: "Kiểm tra xem một <strong>Phương vị / Sơn hướng</strong> (như hướng nhà, vị trí sửa chữa, huyệt mộ) trong <strong>Năm – Tháng – Tiết Khí</strong> cụ thể đang hội tụ <strong>Cát khí</strong> hay phạm <strong>Hung sát</strong>.",
+    tldr2Title: "2. Dựa trên nền tảng nào?",
+    tldr2Desc: "Trích xuất nguyên bản <strong>Niên Biểu 60 Hoa Giáp</strong> của bộ <em>Hiệp Kỷ Biện Phương Thư</em> (tích hợp Tam Nguyên Tử Bạch, Thái Tuế, Tam Sát, Tam Kỳ &amp; Mộ Long Biến Vận).",
+    tldr3Title: "3. Dùng vào việc gì?",
+    tldr3Desc: "Chọn thời điểm &amp; phương vị an toàn trước khi <strong>Động thổ (Khai Sơn)</strong>, <strong>Đặt hướng (Lập Hướng)</strong>, hoặc <strong>Sửa chữa nhà cửa (Tu Phương)</strong>.",
+    toc1: "Phần 1: Cổ Pháp & Phạm Vi",
+    toc2: "Phần 2: Niên Biểu là gì?",
+    toc3: "Phần 3: Sơn & Hướng",
+    toc4: "Phần 4: Khai Sơn · Lập Hướng · Tu Phương",
+    toc5: "Phần 5: Cát Khí & Hung Thần",
+    toc6: "Phần 6: Mộ – Long Biến Vận",
+
+    p1Title: "Cổ Pháp Hiệp Kỷ Biện Phương Thư, Phạm Vi & Đối Tượng Sử Dụng",
+    p1Sub: "Nguồn gốc học thuật chính thống · Ai nên dùng · Giới hạn thực tiễn",
+    p1_1: "<strong>1. Phong Thủy Trạch Cát chính thống là gì?</strong><br>Trong hệ thống Địa Lý Phong Thủy phương Đông cổ điển, <strong>Trạch Cát (Date &amp; Directional Selection)</strong> không phải là mê tín hay bói toán mơ hồ, mà là bộ môn tính toán sự giao cảm giữa <strong>Thời Gian (Thiên Vận — Can Chi, Tiết Khí)</strong> và <strong>Không Gian (Địa Lý — Phương vị, Sơn hướng)</strong>. Mục tiêu cốt lõi là chọn thời điểm trường khí tại một phương vị đạt trạng thái hài hòa, sinh vượng nhất để tiến hành các công việc trọng đại, đồng thời né tránh các luồng xung sát cực đoan của tự nhiên.",
+    p1_2: "<strong>2. Nguồn gốc Cổ Pháp: Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書)</strong><br>Toàn bộ dữ liệu và logic của ứng dụng <strong>Geomancy</strong> được xây dựng dựa trên bộ đại điển <em>Hiệp Kỷ Biện Phương Thư</em> (do Khâm Thiên Giám triều Thanh biên soạn và hiệu đính từ hàng trăm thư tịch cổ). Đây được giới nghiên cứu Phong Thủy chính thống coi là bộ \"bách khoa toàn thư chuẩn mực nhất\" giúp gạn đục khơi trong, loại bỏ các thần sát tạp nham và giữ lại hệ thống quy tắc có căn cứ thiên văn – lịch pháp rõ ràng.",
+    p1_3: "<strong>3. Những ai cần tham khảo &amp; Nhu cầu thực tiễn:</strong>",
+    p1_li1: "<strong>Gia chủ chuẩn bị xây dựng / sửa chữa:</strong> Cần kiểm tra nhanh phương vị dự kiến động thổ, mở cửa, sửa bếp, đặt bàn thờ trong năm/tháng hiện tại có phạm Thái Tuế, Tam Sát hay Ngũ Hoàng không.",
+    p1_li2: "<strong>Kiến trúc sư &amp; Nhà thầu thi công:</strong> Muốn lập tiến độ thi công các hạng mục quan trọng theo từng chặng Tiết Khí để công trình thuận lợi, tránh rủi ro bất trắc.",
+    p1_li3: "<strong>Người nghiên cứu Phong Thủy &amp; Dịch học:</strong> Cần một công cụ tra cứu nhanh, chính xác toàn bộ bảng Niên Biểu 60 Hoa Giáp (cả phần Cát và Hung theo từng tháng) mà không phải lật giở sách giấy dày hàng nghìn trang.",
+    p1_scope: "<strong>📌 Phạm vi ứng dụng của DApp (Trung Dụng Sự):</strong> Công cụ này giải quyết trọn vẹn tầng <strong>Khí vận chung của Trời – Đất theo Năm, Tháng, Tiết Khí và 24 Sơn hướng</strong> (gọi là <em>Trung Dụng Sự</em>). Khi đi vào thi công thực tế một công trình lớn, bạn cần kết hợp thêm việc khảo sát thực địa (Loan Đầu) và đối chiếu Bát Tự tuổi mệnh của gia chủ (Tiểu Dụng Sự).",
+
+    p2Title: "Niên Biểu (60 Hoa Giáp) Là Gì?",
+    p2Sub: "Bản đồ phân bố trường khí Cát – Hung theo chu kỳ 60 năm",
+    p2_1: "<strong>Niên Biểu</strong> là hệ thống bảng tra cứu chuẩn hóa cho từng năm trong chu kỳ <strong>60 Hoa Giáp</strong> (từ Giáp Tý đến Quý Hợi). Mỗi năm mang một tổ hợp Thiên Can – Địa Chi và Nạp Âm Ngũ Hành riêng biệt, kéo theo sự dịch chuyển toàn bộ các trường năng lượng trên la bàn 24 Sơn:",
+    p2_li1: "<strong>Tầng Năm (Niên Thần):</strong> Xác định vị trí cố định trong suốt cả năm của các đại cát tinh (Tuế Đức, Tuế Lộc, Tuế Mã, Quý Nhân, Tam Nguyên Tử Bạch, Thông Thiên Khiếu, Tẩu Mã Lục Nhâm) và các đại hung sát (Thái Tuế, Tuế Phá, Tam Sát, Âm Phủ, Niên Khắc Sơn Gia...).",
+    p2_li2: "<strong>Tầng Tháng &amp; Tiết Khí (Nguyệt Thần &amp; Tam Kỳ):</strong> Chi tiết hóa sự biến đổi của Thiên Đạo, Thiên Đức, Nguyệt Đức, Tử Bạch phi tinh qua từng tháng âm lịch (từ tháng Giêng đến tháng Chạp) và sự xuất hiện của <strong>Tam Kỳ (Ất – Bính – Đinh)</strong> tại 8 mốc Tiết Khí lớn.",
+    p2_tip: "<strong>💡 Mẹo sử dụng trên DApp:</strong> Bạn có thể bật công tắc <strong>\"📖 Xem Data Niên Biểu (ON)\"</strong> ở phần cuối trang chính để xem nguyên bản toàn bộ các bảng dữ liệu Niên Biểu được trình bày y hệt sách giấy cổ điển.",
+
+    p3Title: "Phân Biệt \"Sơn\" Và \"Hướng\" Trên La Kinh",
+    p3Sub: "Trục Tọa – Hướng (180 độ) · Hệ thống 8 Phương & 24 Sơn",
+    p3_1: "Trong Phong Thủy, một ngôi nhà hay một phần mộ luôn được xác định bởi một đường trục thẳng xuyên tâm chia làm hai đầu đối diện nhau 180°:",
+    p3_sonTitle: "⛰️ SƠN (Tọa Sơn / Sitting)",
+    p3_sonDesc: "Là <strong>phía sau lưng</strong> của ngôi nhà hoặc phần mộ (nơi tựa lưng, chủ về nhân đinh, sức khỏe, sự ổn định và hậu thuẫn).<br><em>Ví dụ:</em> Nhà tựa lưng về phía Bắc, mặt quay về phía Nam thì gọi là <strong>Tọa Bắc (Sơn Khảm)</strong>.",
+    p3_huongTitle: "🧭 HƯỚNG (Triều Hướng / Facing)",
+    p3_huongDesc: "Là <strong>phía trước mặt</strong> của ngôi nhà hoặc cửa chính (nơi đón ánh sáng, gió và sinh khí đi vào, chủ về tài lộc, giao tiếp và phát triển).<br><em>Ví dụ:</em> Mặt nhà quay về phía Nam thì gọi là <strong>Hướng Nam (Hướng Ly)</strong>.",
+    p3_2: "<strong>8 Phương và 24 Sơn là gì?</strong><br>Vòng tròn la bàn 360° được chia thành <strong>8 Phương (Bát Quái)</strong>, mỗi phương chiếm 45°. Mỗi phương lại chia nhỏ thành <strong>3 Sơn</strong> (mỗi sơn chiếm 15°), tạo thành hệ thống <strong>24 Sơn Hướng</strong> cực kỳ tinh vi (gồm 8 Can, 12 Chi và 4 Quái Càn – Khôn – Cấn – Tốn). Khi bạn chọn một Phương trên DApp (ví dụ: Phương Bắc), hệ thống sẽ tự động phân tích cả 3 Sơn thuộc phương đó là <strong>Nhâm – Tý – Quý</strong>.",
+
+    p4Title: "Khai Sơn · Lập Hướng · Tu Phương Là Gì?",
+    p4Sub: "3 nhóm hành động cốt lõi quyết định cách dùng bảng Cát – Hung",
+    p4_1: "Trong <em>Hiệp Kỷ Biện Phương Thư</em>, mỗi hung sát chỉ phát tác khi bạn thực hiện đúng hành động kích hoạt nó. Vì vậy, kết quả phân tích của DApp chia làm 3 mục riêng biệt:",
+    p4_ksTag: "1. KHAI SƠN",
+    p4_ksTitle: "Động Thổ & Khai Phá",
+    p4_ksDesc: "Là các việc <strong>đào đất, cuốc nền, ép cọc, mở móng nhà mới, đào huyệt mộ</strong>. Khi Khai Sơn, ta xét sơn vị của khu đất/tọa sơn xem có phạm <em>Niên Khắc Sơn Gia, Âm Phủ Thái Tuế, Nguyệt Kiến, Nguyệt Phá</em> hay không.",
+    p4_lhTag: "2. LẬP HƯỚNG",
+    p4_lhTitle: "Định Hướng Nhà & Cửa",
+    p4_lhDesc: "Là việc <strong>xác định trục hướng chính của công trình, dựng cửa chính, đặt cổng hoặc đặt bàn thờ/bếp</strong> theo một hướng cố định. Khi Lập Hướng, trọng tâm là tránh các sát tinh chiếu thẳng vào hướng như <em>Tuế Phá, Tuần Sơn La Hầu, Bệnh Phù</em>.",
+    p4_tpTag: "3. TU PHƯƠNG",
+    p4_tpTitle: "Sửa Chữa Phương Vị",
+    p4_tpDesc: "Là việc <strong>đục tường, sửa chữa, cơi nới, khoan cắt hoặc động chạm tại một góc/phương vị cụ thể</strong> trong khuôn viên nhà đang ở. Khi Tu Phương, cần tránh <em>Tam Sát, Đại Tướng Quân, Ngũ Quỷ, Độc Hỏa, Bạch Hổ...</em> tại đúng góc thi công đó.",
+
+    p5Title: "Cát Khí (Cát Thần) & Hung Khí (Hung Thần)",
+    p5Sub: "Cách đọc các thẻ màu Xanh – Đỏ và nguyên tắc cân bằng Cát/Hung",
+    p5_catTitle: "🟢 Cát Khí / Cát Thần (Thẻ Xanh)",
+    p5_catDesc: "Là những trường khí thuận hòa, sinh trợ và giải ách hội tụ tại sơn/phương đó trong năm, tháng hoặc tiết khí:<br>• <strong>Nhật/Nguyệt/Tuế Đức, Thiên Đức, Nguyệt Đức:</strong> Các phúc tinh hóa giải hung sát nhỏ.<br>• <strong>Tam Nguyên Tử Bạch (1 Bạch, 6 Bạch, 8 Bạch, 9 Tử):</strong> Các vượng tinh chủ về tài lộc, quý nhân, thăng tiến.<br>• <strong>Tam Kỳ (Ất, Bính, Đinh), Thông Thiên Khiếu, Tẩu Mã Lục Nhâm:</strong> Các cách cục đặc biệt quý giá giúp khuếch đại cát khí khi chọn đúng năm/tháng/ngày/giờ tương ứng.",
+    p5_hungTitle: "🔴 Hung Khí / Hung Thần (Thẻ Đỏ)",
+    p5_hungDesc: "Là những luồng xung khắc, phá hoại hoặc bế tắc khí trường cần né tránh:<br>• <strong>Hung sát nặng (Đại Hung):</strong> <em>Thái Tuế, Tuế Phá, Tam Sát, Niên Khắc Sơn Gia, Nguyệt Phá, Tuần Sơn La Hầu</em> — tuyệt đối tránh động thổ hoặc lập hướng trực diện.<br>• <strong>Hung sát thứ cấp (Tiểu Hung):</strong> <em>Tử Phù, Bệnh Phù, Bạch Hổ, Tang Môn, Kiếp Sát...</em> — gây trắc trở nhẹ, có thể dùng đại cát tinh (như Thiên Đức, Nguyệt Đức, Tam Kỳ) để chế hóa nếu không phạm Đại Hung.",
+    p5_rule: "<strong>⚖️ Nguyên tắc vàng trong Cổ Pháp:</strong> <em>\"Cát bất địch Hung\"</em> (Cát tinh khó chống lại Đại Hung sát). Trong ứng dụng, nếu một sơn/phương phạm phải các <strong>Hung sát nặng</strong>, hệ thống sẽ cảnh báo đỏ ngay cả khi có nhiều sao tốt đi kèm. Ngược lại, nếu không phạm Đại Hung và tỷ lệ Cát đạt từ <strong>60% trở lên</strong>, thời điểm đó được coi là <strong>Bình hòa / Ổn thỏa</strong> để dụng sự.",
+
+    p6Title: "Tầng Dụng Nâng Cao: Mộ – Long Biến Vận Là Gì?",
+    p6Sub: "Phân biệt dụng sự phía trên mặt đất vs. động khí mạch nền đất",
+    p6_1: "Đây là điểm tinh túy giúp ứng dụng <strong>Geomancy</strong> vượt trội so với các bảng tra cứu thông thường. Cổ pháp phân biệt rất rõ hai mức độ tác động của con người lên công trình:",
+    p6_li1: "<strong>(1) Dụng sự phía trên (Không động nền đất):</strong> Các việc như sơn sửa bề mặt, kê đặt nội thất, mở cửa trên tường có sẵn, nhập trạch... chỉ chịu tác động của <strong>Niên Biểu (Tầng 1)</strong>.",
+    p6_li2: "<strong>(2) Dụng sự phía dưới (Có động nền / khí mạch đất):</strong> Khi đào móng sâu, ép cọc, sửa chữa kết cấu nền móng hoặc an táng, hành động này chạm trực tiếp vào <strong>Địa Khí (Long Mạch)</strong>. Lúc này bắt buộc phải xét thêm tầng <strong>Mộ – Long Biến Vận</strong>.",
+    p6_2: "<strong>Nguyên lý hoạt động của Mộ – Long Biến Vận:</strong><br>Mỗi trong 24 Sơn đều mang một Ngũ Hành chính vận và biến hóa theo quy luật <em>Ngũ Hành Mộ Khố</em> (kèm quy tắc <strong>Kim sơn trùng biến sau tiết Đông Chí</strong>) để tìm ra <strong>Can Chi &amp; Nạp Âm của Mộ Long</strong>. Hệ thống sẽ đối chiếu Ngũ Hành Nạp Âm của 4 trụ thời điểm bạn chọn (<strong>Năm – Tháng – Ngày – Giờ</strong>) với hành của Mộ Long:",
+    p6_li3: "Nếu các trụ thời gian <strong>Sinh nhập</strong> hoặc <strong>Tỷ hòa</strong> với Mộ Long: Khí mạch nền đất được bồi đắp vững chắc (Đại Cát).",
+    p6_li4: "Nếu các trụ thời gian <strong>Khắc nhập</strong> Mộ Long (ví dụ Mộ Long hành Mộc mà chọn ngày giờ Nạp Âm hành Kim): Phạm vào đại kỵ khắc tổn long mạch, cần lập tức đổi sang thời điểm khác.",
+
+    ctaTitle: "Sẵn Sàng Trải Nghiệm Tra Cứu Thực Tế?",
+    ctaDesc: "Quay lại màn hình chính, chọn Năm Hoa Giáp, Phương/Sơn và Thời điểm dự kiến để hệ thống phân tích tự động trong 1 giây.",
+    ctaBtn: "🧭 Mở Công Cụ Tra Cứu Geomancy Ngay"
+  },
+
+  en: {
+    btnBack: "← Back to Almanac Tool",
+    badge: "☯ Geomancy · Classical Knowledge Base",
+    heroTitle: "Classical Feng Shui Almanac & DApp User Guide",
+    heroLead: "A complete guide to the calculation system derived from <strong>Xieji Bianfang Shu (欽定協紀辨方書)</strong> — helping Pioneers understand orthodox Feng Shui principles, practical scope, and how to interpret Auspicious & Inauspicious layers in this DApp.",
+    tldrTitle: "⚡ 30-Second Quick Summary (For Busy Pioneers)",
+    tldr1Title: "1. What does this DApp do?",
+    tldr1Desc: "Evaluates whether a specific <strong>Direction or Mountain</strong> (house facing, renovation sector, burial site) in a given <strong>Year, Month & Solar Term</strong> gathers <strong>Auspicious Qi</strong> or triggers <strong>Inauspicious Afflictions</strong>.",
+    tldr2Title: "2. What is its methodology?",
+    tldr2Desc: "Built directly on the <strong>60 Jiazi Annual Almanac</strong> from <em>Xieji Bianfang Shu</em> (integrating Three-Cycle Purple-White Stars, Tai Sui, San Sha, Three Wonders & Mo-Long Transformation).",
+    tldr3Title: "3. Practical Use Cases?",
+    tldr3Desc: "Select safe timeframes and sectors before <strong>Groundbreaking (Khai Son)</strong>, <strong>Facing Alignment (Lap Huong)</strong>, or <strong>Sector Renovation (Tu Phuong)</strong>.",
+    toc1: "Part 1: Classical Method & Scope",
+    toc2: "Part 2: What is the Almanac?",
+    toc3: "Part 3: Mountain vs. Facing",
+    toc4: "Part 4: Groundbreaking · Facing · Renovation",
+    toc5: "Part 5: Auspicious vs. Inauspicious Qi",
+    toc6: "Part 6: Mo-Long Transformation",
+
+    p1Title: "Xieji Bianfang Shu Methodology, Practical Scope & Target Users",
+    p1Sub: "Orthodox classical lineage · Who should use it · Practical boundaries",
+    p1_1: "<strong>1. What is Orthodox Feng Shui Date &amp; Directional Selection?</strong><br>In classical Eastern Geomancy, <strong>Directional &amp; Date Selection (Trạch Cát / Ze Ri)</strong> is not superstition or vague fortune-telling. It is a systematic discipline calculating the resonance between <strong>Time (Celestial Qi — Stems, Branches &amp; 24 Solar Terms)</strong> and <strong>Space (Terrestrial Qi — 8 Directions &amp; 24 Mountains)</strong>. Its core goal is to initiate major undertakings when spatial energy is harmonious and supportive while avoiding severe natural clashes.",
+    p1_2: "<strong>2. Classical Lineage: Xieji Bianfang Shu (欽定協紀辨方書)</strong><br>All tables and algorithms in <strong>Geomancy</strong> are extracted from the imperial compendium <em>Xieji Bianfang Shu</em> (<em>The Imperially Endorsed Treatise on Harmonizing Times and Distinguishing Directions</em>). Compiled by the Imperial Astronomical Bureau from hundreds of ancient texts, it is universally recognized by orthodox scholars as the gold standard for filtering out folk superstitions and preserving astronomically grounded rules.",
+    p1_3: "<strong>3. Who needs this tool &amp; Practical applications:</strong>",
+    p1_li1: "<strong>Homeowners planning construction or remodeling:</strong> Quickly verify whether the sector for digging, installing doors, moving a stove, or placing an altar triggers Tai Sui, Three Killings (San Sha), or Annual Clashes.",
+    p1_li2: "<strong>Architects &amp; Builders:</strong> Schedule key construction phases across Solar Terms to ensure smooth execution and avoid seasonal directional taboos.",
+    p1_li3: "<strong>Feng Shui &amp; I-Ching Researchers:</strong> Instantly query the complete 60-Jiazi Annual &amp; Monthly Almanac matrices without manually flipping through thousand-page classical volumes.",
+    p1_scope: "<strong>📌 Practical Scope (Middle-Level Selection / Trung Dụng Sự):</strong> This DApp resolves the macro <strong>Heaven–Earth Spatial &amp; Temporal Qi across Years, Months, Solar Terms, and 24 Mountains</strong>. For major real-world projects, combine these results with physical landform assessment (Form School) and the homeowner's personal BaZi (Four Pillars).",
+
+    p2Title: "What is the 60-Jiazi Almanac (Niên Biểu)?",
+    p2Sub: "A 60-year cyclic map of Auspicious and Inauspicious directional energies",
+    p2_1: "The <strong>Almanac (Niên Biểu)</strong> is a standardized reference matrix for each year in the <strong>60-Year Sexagenary Cycle (60 Hoa Giáp)</strong>, from Jia-Zi to Gui-Hai. Each year carries a unique Heavenly Stem, Earthly Branch, and Na-Yin Five Element signature that shifts energy across the 24-Mountain compass:",
+    p2_li1: "<strong>Annual Layer:</strong> Maps the fixed year-long positions of major benevolent stars (Annual Virtue, Annual Prosperity, Sky Horse, Noblemen, Three-Cycle Purple-White Stars, Heaven-Connecting Apertures, Galloping Horse Liu Ren) and major afflictions (Tai Sui, Year Breaker, Three Killings, Yin-Realm Tai Sui, Annual Mountain Clash).",
+    p2_li2: "<strong>Monthly &amp; Solar Term Layer:</strong> Tracks monthly shifts of Heavenly Way, Heavenly Virtue, Monthly Virtue, and Flying Stars across all 12 lunar months, plus the activation of the <strong>Three Wonders (Yi – Bing – Ding)</strong> across the 8 major Solar Terms.",
+    p2_tip: "<strong>💡 Pro Tip inside the DApp:</strong> Toggle <strong>\"📖 View Raw Almanac (ON)\"</strong> at the bottom of the main screen to inspect the complete classical book-style tables for verification and deep study.",
+
+    p3Title: "Distinguishing \"Mountain (Sơn)\" vs. \"Facing (Hướng)\"",
+    p3Sub: "The 180° Sitting–Facing Axis · 8 Directions & 24 Mountains",
+    p3_1: "In Feng Shui, every building or burial site is defined by a straight central axis connecting two opposite 180° poles:",
+    p3_sonTitle: "⛰️ MOUNTAIN (Tọa Sơn / Sitting)",
+    p3_sonDesc: "The <strong>back / rear</strong> of a building or tomb (the backing support governing health, family harmony, and stability).<br><em>Example:</em> A house with its back to the North and front facing South is <strong>Sitting North (Kan Mountain)</strong>.",
+    p3_huongTitle: "🧭 FACING (Triều Hướng / Facing)",
+    p3_huongDesc: "The <strong>front / facade</strong> of a building or main entrance (receiving light, air, and incoming Qi, governing wealth, career, and growth).<br><em>Example:</em> A house opening toward the South is <strong>Facing South (Li Facing)</strong>.",
+    p3_2: "<strong>What are the 8 Directions &amp; 24 Mountains?</strong><br>The 360° compass is divided into <strong>8 Directions (Bagua)</strong> of 45° each. Each direction is subdivided into <strong>3 Mountains</strong> of 15° each, forming the <strong>24 Mountains</strong> system (8 Stems, 12 Branches, and 4 Trigrams: Qian, Kun, Gen, Xun). Selecting a Direction in the DApp (e.g., North) automatically analyzes all 3 constituent Mountains (<strong>Ren – Zi – Gui</strong>).",
+
+    p4Title: "What are Khai Sơn · Lập Hướng · Tu Phương?",
+    p4Sub: "3 distinct physical actions that determine which afflictions apply",
+    p4_1: "In <em>Xieji Bianfang Shu</em>, an inauspicious star only activates when you perform the specific physical action associated with it. Therefore, the DApp separates analysis into 3 categories:",
+    p4_ksTag: "1. KHAI SƠN",
+    p4_ksTitle: "Groundbreaking & Earthwork",
+    p4_ksDesc: "Includes <strong>digging soil, foundation excavation, piling, or opening a grave</strong>. Groundbreaking evaluates the <em>Sitting Mountain</em> against afflictions like <em>Annual Mountain Clash, Yin-Realm Tai Sui, Month Establisher, and Month Breaker</em>.",
+    p4_lhTag: "2. LẬP HƯỚNG",
+    p4_lhTitle: "Facing Alignment & Doors",
+    p4_lhDesc: "Includes <strong>setting the main orientation axis of a new structure, installing the main gate/door, or aligning an altar/stove</strong>. Facing Alignment focuses on avoiding direct frontal clashes like <em>Year Breaker, Patrolling Rahu, and Sickness Talisman</em>.",
+    p4_tpTag: "3. TU PHƯƠNG",
+    p4_tpTitle: "Sector Renovation & Repair",
+    p4_tpDesc: "Includes <strong>drilling walls, remodeling, extending, or disturbing a specific corner/sector</strong> inside an existing home. Renovation avoids sector-specific hazards like <em>Three Killings, Great General, Five Ghosts, Single Fire, and White Tiger</em>.",
+
+    p5Title: "Auspicious Qi (Cát Thần) vs. Inauspicious Qi (Hung Thần)",
+    p5Sub: "How to read Green/Red tags and the Classical Balance Rule",
+    p5_catTitle: "🟢 Auspicious Qi / Benevolent Stars (Green Tags)",
+    p5_catDesc: "Harmonious, supportive, and protective energies converging on a sector:<br>• <strong>Annual / Heavenly / Monthly Virtue:</strong> Harmonizing stars that neutralize minor afflictions.<br>• <strong>Three-Cycle Purple-White Stars (1-White, 6-White, 8-White, 9-Purple):</strong> Prosperous stars governing wealth, benefactors, and advancement.<br>• <strong>Three Wonders (Yi, Bing, Ding), Heaven-Connecting, Galloping Horse:</strong> Special formations that amplify good fortune when paired with matching Year/Month/Day/Hour pillars.",
+    p5_hungTitle: "🔴 Inauspicious Qi / Afflictions (Red Tags)",
+    p5_hungDesc: "Clashing, destructive, or stagnant energies to avoid:<br>• <strong>Major Afflictions (Đại Hung):</strong> <em>Tai Sui, Year Breaker (Sui Po), Three Killings (San Sha), Annual Mountain Clash, Month Breaker, Patrolling Rahu</em> — strictly avoid groundbreaking or direct facing.<br>• <strong>Secondary Afflictions (Tiểu Hung):</strong> <em>Death Talisman, Sickness Talisman, White Tiger, Funeral Door...</em> — minor obstacles that can be mitigated by major virtues when no Major Afflictions exist.",
+    p5_rule: "<strong>⚖️ Golden Rule of Classical Almanac:</strong> <em>\"Auspicious stars cannot override Major Afflictions.\"</em> If a sector triggers any <strong>Major Affliction</strong>, the DApp flags a red warning even if auspicious stars are present. Conversely, with zero Major Afflictions and an Auspicious ratio of <strong>60% or higher</strong>, the timeframe is considered <strong>Harmonious &amp; Favorable</strong>.",
+
+    p6Title: "Advanced Layer: What is Mo-Long (Tomb-Dragon) Transformation?",
+    p6Sub: "Above-ground remodeling vs. disturbing subterranean Earth Qi",
+    p6_1: "This specialized module elevates <strong>Geomancy</strong> far beyond basic almanac lookups. Classical Feng Shui distinguishes between two levels of physical interaction:",
+    p6_li1: "<strong>(1) Above-Ground Activity (No Earth Disturbance):</strong> Painting, interior arrangement, installing doors in existing frames, or moving in — governed solely by the <strong>Annual/Monthly Almanac (Layer 1)</strong>.",
+    p6_li2: "<strong>(2) Subterranean Activity (Earthwork / Dragon Vein Disturbance):</strong> Deep excavation, foundation piling, structural earthwork, or burial directly disturbs <strong>Terrestrial Qi (Dragon Vein)</strong> and requires evaluating <strong>Mo-Long Transformation</strong>.",
+    p6_2: "<strong>How Mo-Long Transformation Works:</strong><br>Each of the 24 Mountains transforms via the <em>Five-Element Tomb-Storage</em> rule (including the <strong>post-Winter Solstice double-shift rule for Metal mountains</strong>) to derive the <strong>Transformed Tomb-Dragon Stem-Branch &amp; Na-Yin Element</strong>. The DApp compares the Na-Yin Elements of your selected 4 Time Pillars (<strong>Year – Month – Day – Hour</strong>) against the Mo-Long Element:",
+    p6_li3: "If the Time Pillars <strong>Produce (Sinh nhập)</strong> or <strong>Harmonize (Tỷ hòa)</strong> with Mo-Long: Subterranean Qi is nourished and strengthened (Highly Auspicious).",
+    p6_li4: "If the Time Pillars <strong>Control/Clash (Khắc nhập)</strong> Mo-Long (e.g., Metal Day/Hour clashing against a Wood Mo-Long): Damages the earth vein and must be avoided.",
+
+    ctaTitle: "Ready to Run a Live Analysis?",
+    ctaDesc: "Return to the main screen, select the Jiazi Year, Direction/Mountain, and Target Date & Time for an instant multi-layer evaluation.",
+    ctaBtn: "🧭 Open Geomancy Lookup Tool Now"
+  }
+};
+
+function setLang(lang) {
+  if (lang !== "vi" && lang !== "en") return;
+  CUR_LANG = lang;
+  try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
+
+  document.getElementById("btnLangVi").classList.toggle("active", lang === "vi");
+  document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+
+  var dict = GUIDE_I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var k = el.getAttribute("data-i18n");
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+}
+
+setLang(CUR_LANG);
+</script>
+</body>
+</html>
